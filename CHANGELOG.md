@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.5] - 2026-12-26
+### Fixed
+- **Transparent Stark Reinforced Glass:** Converted `STARK_REINFORCED_GLASS` to `TransparentBlock` with full glass block properties (internal face culling, no suffocation/vision blocking), registered it on `BlockRenderLayer.TRANSLUCENT` via `BlockRenderLayerMap`, and replaced its opaque texture with a crisp 32×32 semi-transparent ARGB cyan-tinted Stark glass texture with titanium frame and diagonal glare highlights!
+
+---
+
 ## [7.2.4] - 2026-12-26
 ### Fixed
 - **Missing BlockItem Translation Keys:** Added `.useBlockPrefixedTranslationKey()` to `ModBlocks.registerBlock` and added `item.ironcraft.*` entries for `stark_elevator`, `stark_trophy_pedestal`, `stark_dume_bot`, and `stark_boost_ring` in `en_us.json` so zero raw translation keys appear anywhere in tooltips or Creative tabs.

@@ -121,8 +121,12 @@ public class ModBlocks {
     );
 
     public static final Block STARK_REINFORCED_GLASS = registerBlock("stark_reinforced_glass",
-        Block::new,
+        net.minecraft.block.TransparentBlock::new,
         AbstractBlock.Settings.create().strength(3.0f, 10.0f).nonOpaque().sounds(BlockSoundGroup.GLASS)
+            .allowsSpawning((s, w, p, t) -> false)
+            .solidBlock((s, w, p) -> false)
+            .suffocates((s, w, p) -> false)
+            .blockVision((s, w, p) -> false)
     );
 
     public static final Block STARK_LIGHT_PANEL = registerBlock("stark_light_panel",
