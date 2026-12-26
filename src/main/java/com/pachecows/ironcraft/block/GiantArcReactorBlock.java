@@ -22,7 +22,7 @@ import net.minecraft.world.World;
  * Giant Stark Industries Arc Reactor:
  * Wirelessly beams +2,500 AE/s to all players' personal Arc Reactors within 48 blocks!
  */
-public class GiantArcReactorBlock extends Block implements BlockEntityProvider {
+public class GiantArcReactorBlock extends DirectionalStarkBlock implements BlockEntityProvider {
     public GiantArcReactorBlock(Settings settings) {
         super(settings);
     }

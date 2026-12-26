@@ -24,7 +24,7 @@ import net.minecraft.world.World;
  * Stand on the pad and press SPACE (Jump) to go UP, or SHIFT (Sneak) to go DOWN (up to 48 blocks)!
  * Right-click also works as a fallback.
  */
-public class StarkElevatorBlock extends Block {
+public class StarkElevatorBlock extends DirectionalStarkBlock {
     public StarkElevatorBlock(Settings settings) {
         super(settings);
     }

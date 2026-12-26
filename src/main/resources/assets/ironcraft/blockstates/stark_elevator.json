@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "ironcraft:block/stark_elevator" }
+    "facing=north": { "model": "ironcraft:block/stark_elevator", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_elevator", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_elevator", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_elevator", "y": 270 }
   }
 }

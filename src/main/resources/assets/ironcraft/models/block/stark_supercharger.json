@@ -1,6 +1,15 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "ironcraft:block/stark_supercharger"
-  }
+    "0": "ironcraft:block/stark_supercharger",
+    "particle": "ironcraft:block/stark_supercharger"
+  },
+  "elements": [
+    { "from": [1.00, 0.00, 1.00], "to": [15.00, 3.50, 15.00], "faces": { "north": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "south": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "east": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "west": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "up": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "down": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" } } },
+    { "from": [4.50, 3.50, 4.50], "to": [11.50, 14.50, 11.50], "faces": { "north": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "south": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "east": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "west": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "up": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "down": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" } } },
+    { "from": [3.50, 4.80, 3.50], "to": [12.50, 6.40, 12.50], "faces": { "north": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "south": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "east": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "west": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "up": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "down": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" } } },
+    { "from": [3.50, 8.20, 3.50], "to": [12.50, 9.80, 12.50], "faces": { "north": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "south": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "east": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "west": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "up": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "down": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" } } },
+    { "from": [3.50, 11.60, 3.50], "to": [12.50, 13.20, 12.50], "faces": { "north": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "south": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "east": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "west": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "up": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "down": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" } } },
+    { "from": [2.50, 14.20, 2.50], "to": [13.50, 16.00, 13.50], "faces": { "north": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "south": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "east": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "west": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "up": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "down": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" } } }
+  ]
 }

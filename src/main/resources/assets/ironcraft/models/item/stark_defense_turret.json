@@ -1,1 +1,3 @@
-{"parent":"ironcraft:block/stark_defense_turret"}
+{
+  "parent": "ironcraft:block/stark_defense_turret"
+}

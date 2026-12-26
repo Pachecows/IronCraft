@@ -26,7 +26,7 @@ import net.minecraft.world.World;
  * - Right-click: Run Orbital Deep-Scan + print live tactical map telemetry (Stands, Sentries, Hostiles, Veronica)
  * - Shift + Right-click: Cycle Iron Legion Formation or Launch House Party Protocol directly from the table!
  */
-public class StarkHoloTableBlock extends Block implements BlockEntityProvider {
+public class StarkHoloTableBlock extends DirectionalStarkBlock implements BlockEntityProvider {
     public StarkHoloTableBlock(Settings settings) {
         super(settings);
     }

@@ -22,7 +22,7 @@ import net.minecraft.world.World;
  * Automated Stark Base Defense Laser Turret:
  * Scans 28 blocks every second and fires 3D cyan Repulsor beams at hostile mobs & bosses!
  */
-public class StarkTurretBlock extends Block implements BlockEntityProvider {
+public class StarkTurretBlock extends DirectionalStarkBlock implements BlockEntityProvider {
     public StarkTurretBlock(Settings settings) {
         super(settings);
     }

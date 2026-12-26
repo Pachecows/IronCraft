@@ -20,7 +20,7 @@ import net.minecraft.world.World;
  * Stark Base Forcefield Dome Generator:
  * Projects a 16-block glowing 3D cyan energy dome that physically repels & zaps hostile mobs!
  */
-public class StarkForcefieldBlock extends Block implements BlockEntityProvider {
+public class StarkForcefieldBlock extends DirectionalStarkBlock implements BlockEntityProvider {
     public StarkForcefieldBlock(Settings settings) {
         super(settings);
     }

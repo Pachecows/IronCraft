@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "ironcraft:block/stark_gantry_controller" }
+    "facing=north": { "model": "ironcraft:block/stark_gantry_controller", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_gantry_controller", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_gantry_controller", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_gantry_controller", "y": 270 }
   }
 }

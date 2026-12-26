@@ -13,7 +13,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class StarkFabricationTableBlock extends Block {
+public class StarkFabricationTableBlock extends DirectionalStarkBlock {
     private static final Text TITLE = Text.translatable("container.ironcraft.stark_fabrication_table");
 
     public StarkFabricationTableBlock(Settings settings) {

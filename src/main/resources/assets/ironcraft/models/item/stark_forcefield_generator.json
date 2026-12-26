@@ -1,1 +1,3 @@
-{"parent":"ironcraft:block/stark_forcefield_generator"}
+{
+  "parent": "ironcraft:block/stark_forcefield_generator"
+}

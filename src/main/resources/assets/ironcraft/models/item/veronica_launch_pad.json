@@ -1,1 +1,3 @@
-{ "parent": "ironcraft:block/veronica_launch_pad" }
+{
+  "parent": "ironcraft:block/veronica_launch_pad"
+}

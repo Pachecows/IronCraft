@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "ironcraft:block/stark_dume_bot" }
+    "facing=north": { "model": "ironcraft:block/stark_dume_bot", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_dume_bot", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_dume_bot", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_dume_bot", "y": 270 }
   }
 }

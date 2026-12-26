@@ -1,1 +1,8 @@
-{"variants":{"":{"model":"ironcraft:block/stark_forcefield_generator"}}}
+{
+  "variants": {
+    "facing=north": { "model": "ironcraft:block/stark_forcefield_generator", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_forcefield_generator", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_forcefield_generator", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_forcefield_generator", "y": 270 }
+  }
+}

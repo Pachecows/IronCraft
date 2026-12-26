@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class StarkGantryControllerBlock extends Block {
+public class StarkGantryControllerBlock extends DirectionalStarkBlock {
     public static int getLinkRange() {
         return com.pachecows.ironcraft.suit.VeronicaSatelliteManager.isLaunched() ? 256 : 128;
     }

@@ -40,10 +40,11 @@ import net.minecraft.world.World;
 public class VeronicaLaunchPadBlock extends BlockWithEntity {
     public static final MapCodec<VeronicaLaunchPadBlock> CODEC = createCodec(VeronicaLaunchPadBlock::new);
     public static final BooleanProperty FORMED = BooleanProperty.of("formed");
+    public static final net.minecraft.state.property.EnumProperty<net.minecraft.util.math.Direction> FACING = net.minecraft.state.property.Properties.HORIZONTAL_FACING;
 
     public VeronicaLaunchPadBlock(Settings settings) {
         super(settings);
-        this.setDefaultState(this.stateManager.getDefaultState().with(FORMED, false));
+        this.setDefaultState(this.stateManager.getDefaultState().with(FORMED, false).with(FACING, net.minecraft.util.math.Direction.NORTH));
     }
 
     @Override
@@ -53,7 +54,12 @@ public class VeronicaLaunchPadBlock extends BlockWithEntity {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FORMED);
+        builder.add(FORMED, FACING);
+    }
+
+    @Override
+    public BlockState getPlacementState(net.minecraft.item.ItemPlacementContext ctx) {
+        return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
     }
 
     @Override

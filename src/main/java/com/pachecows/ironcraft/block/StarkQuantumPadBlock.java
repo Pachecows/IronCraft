@@ -23,7 +23,7 @@ import java.util.List;
  * Stark Quantum Teleportation Pad:
  * Place 2+ pads anywhere in the world; right-click any pad to beam instantaneously to the next pad in the network!
  */
-public class StarkQuantumPadBlock extends Block {
+public class StarkQuantumPadBlock extends DirectionalStarkBlock {
     private static final List<BlockPos> PADS = new ArrayList<>();
 
     public StarkQuantumPadBlock(Settings settings) {

@@ -22,7 +22,7 @@ import net.minecraft.world.World;
 /**
  * Stark Arc Supercharger: Right-click to instantly recharge & overcharge (150%) your personal Arc Reactor!
  */
-public class StarkSuperchargerBlock extends Block {
+public class StarkSuperchargerBlock extends DirectionalStarkBlock {
     public StarkSuperchargerBlock(Settings settings) {
         super(settings);
     }

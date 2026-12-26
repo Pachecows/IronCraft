@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * - If the player is on fire: instantly sprays Fire Extinguisher foam & grants Fire Resistance!
  * - Otherwise: cheerfully hands you a free Chlorophyll Elixir, Stark Circuit, or workshop snack!
  */
-public class StarkDumeBotBlock extends Block {
+public class StarkDumeBotBlock extends DirectionalStarkBlock {
     private static final Map<UUID, Long> GIFT_COOLDOWNS = new ConcurrentHashMap<>();
     private static final String[] QUIPS = {
         "DUM-E happily hands you a workshop gift! (Please don't donate him to a community college.)",

@@ -13,7 +13,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class StarkArmorStationBlock extends Block {
+public class StarkArmorStationBlock extends DirectionalStarkBlock {
     private static final Text TITLE = Text.translatable("container.ironcraft.stark_armor_station");
 
     public StarkArmorStationBlock(Settings settings) {

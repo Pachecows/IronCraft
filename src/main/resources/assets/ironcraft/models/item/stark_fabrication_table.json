@@ -1,1 +1,3 @@
-{ "parent": "ironcraft:block/stark_fabrication_table" }
+{
+  "parent": "ironcraft:block/stark_fabrication_table"
+}

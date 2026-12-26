@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "ironcraft:block/stark_supercharger" }
+    "facing=north": { "model": "ironcraft:block/stark_supercharger", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_supercharger", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_supercharger", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_supercharger", "y": 270 }
   }
 }

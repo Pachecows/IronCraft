@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.3.0] - 2026-12-26 — "ALL-3D DIRECTIONAL MACHINES & TURRETS" EDITION
+### Changed
+- **Every Functional Stark Block is Now Directional (`DirectionalStarkBlock` + `FACING`):**
+  - Added horizontal facing placement, rotation, mirroring, and `facing=north/east/south/west` blockstates to all **15 previously non-directional Stark blocks**: *Stark Defense Turret*, *Stark Armor Station*, *Stark Fabrication Table*, *Stark Holo-Table*, *Stark Supercharger*, *Giant Arc Reactor*, *Forcefield Generator*, *Quantum Pad*, *Repulsor Elevator*, *DUM-E Robot*, *Sky-Highway Boost Ring*, *Holo-Pedestal*, *Hall of Armor Gantry Controller*, *Veronica Launch Pad*, and *Particle Accelerator*!
+- **Sculpted Multi-Part 3D Block Models & 64×64 HD 4-Material Atlases:**
+  - Redesigned *Stark Defense Turret* (armored tripod + twin laser cannon barrels + optical sensor + side capacitors), *Stark Armor Station* (angled glowing holo-screen + blueprint top), *Stark Fabrication Table* (overhead 3D laser-fabricator gantry arch), *Stark Holo-Table* (floating holographic rings), *Stark Supercharger* (copper Tesla induction coils + plasma column), *Giant Arc Reactor*, *Forcefield Generator* (angled emitter fins + shield crystal), *Quantum Pad*, *Repulsor Elevator*, and all 3 Multiblock Controllers with `"parent": "minecraft:block/block"` so they render cleanly in 3D both in-world and in the hotbar!
+
+---
+
 ## [8.2.0] - 2026-12-26
 ### Changed
 - **Redesigned End Final Boss Mega-Citadel for Infinite Ultron (Six Infinity Stones):**

@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "ironcraft:block/stark_boost_ring" }
+    "facing=north": { "model": "ironcraft:block/stark_boost_ring", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_boost_ring", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_boost_ring", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_boost_ring", "y": 270 }
   }
 }

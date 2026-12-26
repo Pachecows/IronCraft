@@ -1,1 +1,8 @@
-{"variants":{"":{"model":"ironcraft:block/stark_defense_turret"}}}
+{
+  "variants": {
+    "facing=north": { "model": "ironcraft:block/stark_defense_turret", "y": 0 },
+    "facing=east": { "model": "ironcraft:block/stark_defense_turret", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_defense_turret", "y": 180 },
+    "facing=west": { "model": "ironcraft:block/stark_defense_turret", "y": 270 }
+  }
+}

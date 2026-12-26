@@ -1,6 +1,12 @@
 {
   "variants": {
-    "formed=false": { "model": "ironcraft:block/particle_accelerator" },
-    "formed=true":  { "model": "ironcraft:block/particle_accelerator" }
+    "facing=north,formed=false": { "model": "ironcraft:block/particle_accelerator", "y": 0 },
+    "facing=east,formed=false": { "model": "ironcraft:block/particle_accelerator", "y": 90 },
+    "facing=south,formed=false": { "model": "ironcraft:block/particle_accelerator", "y": 180 },
+    "facing=west,formed=false": { "model": "ironcraft:block/particle_accelerator", "y": 270 },
+    "facing=north,formed=true": { "model": "ironcraft:block/particle_accelerator", "y": 0 },
+    "facing=east,formed=true": { "model": "ironcraft:block/particle_accelerator", "y": 90 },
+    "facing=south,formed=true": { "model": "ironcraft:block/particle_accelerator", "y": 180 },
+    "facing=west,formed=true": { "model": "ironcraft:block/particle_accelerator", "y": 270 }
   }
 }

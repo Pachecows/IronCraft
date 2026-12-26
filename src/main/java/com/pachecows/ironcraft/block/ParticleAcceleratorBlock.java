@@ -34,10 +34,11 @@ import net.minecraft.world.World;
 public class ParticleAcceleratorBlock extends BlockWithEntity {
     public static final MapCodec<ParticleAcceleratorBlock> CODEC = createCodec(ParticleAcceleratorBlock::new);
     public static final BooleanProperty FORMED = BooleanProperty.of("formed");
+    public static final net.minecraft.state.property.EnumProperty<net.minecraft.util.math.Direction> FACING = net.minecraft.state.property.Properties.HORIZONTAL_FACING;
 
     public ParticleAcceleratorBlock(Settings settings) {
         super(settings);
-        this.setDefaultState(this.stateManager.getDefaultState().with(FORMED, false));
+        this.setDefaultState(this.stateManager.getDefaultState().with(FORMED, false).with(FACING, net.minecraft.util.math.Direction.NORTH));
     }
 
     @Override
@@ -47,7 +48,12 @@ public class ParticleAcceleratorBlock extends BlockWithEntity {
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(FORMED);
+        builder.add(FORMED, FACING);
+    }
+
+    @Override
+    public BlockState getPlacementState(net.minecraft.item.ItemPlacementContext ctx) {
+        return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
     }
 
     @Override

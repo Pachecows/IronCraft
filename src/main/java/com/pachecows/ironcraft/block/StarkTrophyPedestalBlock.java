@@ -21,7 +21,7 @@ import net.minecraft.world.World;
  * Stark Hall-of-Armor Holographic Trophy Pedestal:
  * Right-click to project a glowing 3D Stark Expo holographic emblem above the pedestal!
  */
-public class StarkTrophyPedestalBlock extends Block {
+public class StarkTrophyPedestalBlock extends DirectionalStarkBlock {
     private static final String[] HOLOGRAMS = {
         "ARC REACTOR MK.LXXXV SCHEMATIC",
         "VERONICA ORBITAL BATTLESHIP BLUEPRINT",

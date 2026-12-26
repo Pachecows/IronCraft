@@ -15,7 +15,7 @@ import net.minecraft.world.World;
  * Place in the sky to build Iron Man flight courses! Flying within 3.5 blocks launches you forward
  * at high Mach velocity, recharges +5,000 AE, and clears thruster heat!
  */
-public class StarkBoostRingBlock extends Block {
+public class StarkBoostRingBlock extends DirectionalStarkBlock {
     public StarkBoostRingBlock(Settings settings) {
         super(settings);
     }
