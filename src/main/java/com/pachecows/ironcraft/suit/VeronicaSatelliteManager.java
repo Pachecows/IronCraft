@@ -35,8 +35,8 @@ public class VeronicaSatelliteManager {
     }
 
     public static Vec3d getSatellitePos(Vec3d fallbackTarget) {
-        // Veronica stays fixed in place in the world at her exact launched orbital coordinates!
-        return new Vec3d(orbitX, Math.max(orbitY, 175.0), orbitZ);
+        // Veronica hovers at Y=465 in the Overworld (just above the Y=450 orbit transition so you never fly through her!)
+        return new Vec3d(orbitX, 465.0, orbitZ);
     }
 
     public static double getOrbitX() { return orbitX; }

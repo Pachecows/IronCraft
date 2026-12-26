@@ -97,14 +97,17 @@ public class SuitTickHandler {
             ServerWorld orbitWorld = world.getServer().getWorld(LOW_ORBIT_WORLD);
             if (orbitWorld != null) {
                 ORBIT_TRANSITION_COOLDOWNS.put(player.getUuid(), time + 100L);
-                double tx = player.getX(), tz = player.getZ();
-                int bx = (int) Math.floor(tx), bz = (int) Math.floor(tz);
-                net.minecraft.util.math.BlockPos padOrigin = new net.minecraft.util.math.BlockPos((bx / 128) * 128, 160, (bz / 128) * 128);
-                if (BUILT_ORBIT_PADS.add(padOrigin) && orbitWorld.getBlockState(padOrigin).isAir()) {
-                    com.pachecows.ironcraft.world.MegaBaseBuilder.queueVeronicaSpaceStation(orbitWorld, padOrigin, new java.util.Random(orbitWorld.getSeed() ^ padOrigin.asLong()));
+                // ONE single unique Veronica Space Station in Low Earth Orbit at her launched X/Z (or 0,0)
+                int sx = VeronicaSatelliteManager.isLaunched() ? (int) Math.round(VeronicaSatelliteManager.getOrbitX()) : 0;
+                int sz = VeronicaSatelliteManager.isLaunched() ? (int) Math.round(VeronicaSatelliteManager.getOrbitZ()) : 0;
+                net.minecraft.util.math.BlockPos stationOrigin = new net.minecraft.util.math.BlockPos(sx, 160, sz);
+                if (BUILT_ORBIT_PADS.isEmpty() && orbitWorld.getBlockState(stationOrigin).isAir()) {
+                    BUILT_ORBIT_PADS.add(stationOrigin);
+                    com.pachecows.ironcraft.world.MegaBaseBuilder.queueVeronicaSpaceStation(orbitWorld, stationOrigin, new java.util.Random(orbitWorld.getSeed() ^ 0x5645524FL));
                 }
-                player.teleport(orbitWorld, padOrigin.getX() + 0.5, padOrigin.getY() + 3.0, padOrigin.getZ() + 0.5,
-                    java.util.Set.of(), player.getYaw(), player.getPitch(), false);
+                // Spawn player 160 blocks away at Y=196 facing toward the 241x241 Ring-City so you never clip inside her!
+                player.teleport(orbitWorld, stationOrigin.getX() + 0.5, 196.0, stationOrigin.getZ() - 160.5,
+                    java.util.Set.of(), 0.0f, 10.0f, false);
                 net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
                     new com.pachecows.ironcraft.network.JarvisVoicePayload("stratosphere"));
                 player.sendMessage(Text.literal("J.A.R.V.I.S.: Kármán Line crossed — Welcome to LOW EARTH ORBIT! Descend below Y=40 to re-enter Earth.").formatted(Formatting.AQUA), false);

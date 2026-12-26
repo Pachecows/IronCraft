@@ -280,11 +280,11 @@ public class Attack3DRenderer {
             renderSupersonicAndReentryVfx(entry, vc, client.player, playerSuit, now);
         }
 
-        // Render Colossal Veronica Orbital Capital-Ship Satellite FIXED IN PLACE at her world launch coordinates (Overworld only)!
+        // Render Colossal Veronica Orbital Capital-Ship Satellite FIXED IN PLACE at Y=465 (above the Y=450 orbit transition!)
         boolean inOverworld = client.world.getRegistryKey().getValue().getPath().equals("overworld");
         if (JarvisHudOverlay.isVeronicaOnline() && inOverworld) {
             Vec3d base = JarvisHudOverlay.getVeronicaOrbitPos();
-            Vec3d sat = new Vec3d(base.x, Math.max(base.y, 175.0), base.z);
+            Vec3d sat = new Vec3d(base.x, 465.0, base.z);
             renderVeronicaCapitalShipSolid(matrices, consumers, sat);
         }
 

@@ -60,6 +60,11 @@ public class MegaBaseBuilder {
     private static final int BLOCKS_PER_TICK = 4500;
 
     public static void enqueueWorldgenStructure(ServerWorld world, BlockPos origin, String kind) {
+        // Never allow duplicate copies of the unique Veronica Space Station in Low Earth Orbit!
+        if ("veronica_space_station".equals(kind)) {
+            String singletonKey = world.getRegistryKey().getValue() + ":veronica_singleton";
+            if (!BUILT_WORLDGEN_KEYS.add(singletonKey)) return;
+        }
         String key = world.getRegistryKey().getValue() + ":" + kind + ":" + (origin.getX() >> 4) + "," + (origin.getZ() >> 4);
         if (BUILT_WORLDGEN_KEYS.add(key)) {
             PENDING_WORLDGEN.add(new PendingWorldgen(world, origin, kind));

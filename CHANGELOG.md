@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.5.1] - 2026-12-26 — "VERONICA ORBITAL ALTITUDE, SPAWN OFFSET & SINGLETON FIX"
+### Fixed
+- **Overworld Veronica Altitude (`Y = 465`):** Raised Veronica's fixed Overworld sky height above the `Y = 450` Low Earth Orbit transition threshold so you never fly through her when ascending to space.
+- **Safe Panoramic Orbit Arrival:** Crossing into `ironcraft:low_orbit` now teleports you **160 blocks away** at `Y = 196` facing toward the 241×241 Ring-City so you never spawn inside the structure.
+- **Single Unique Veronica Station (No Copies):** Locked `low_orbit` to one unique Veronica Space Station (both in `SuitTickHandler` and in `MegaBaseBuilder` + `veronica_space_station` structure_set) so duplicate copies never spawn.
+
 ## [9.5.0] - 2026-12-26 — "200,000+ BLOCK TITAN-SCALE MEGA-BUILDS"
 ### Changed
 - **Scaled ALL 9 IronCraft Structures to 200,000+ Blocks Each (`MegaBaseBuilder`):**
