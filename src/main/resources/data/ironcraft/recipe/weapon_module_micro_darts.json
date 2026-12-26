@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:palladium_ingot",
+    "X": "minecraft:arrow"
+  },
+  "result": { "id": "ironcraft:weapon_module_micro_darts", "count": 1 }
+}

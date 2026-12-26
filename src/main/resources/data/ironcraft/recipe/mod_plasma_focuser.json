@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:vibranium_ingot",
+    "X": "minecraft:amethyst_shard"
+  },
+  "result": { "id": "ironcraft:mod_plasma_focuser", "count": 1 }
+}

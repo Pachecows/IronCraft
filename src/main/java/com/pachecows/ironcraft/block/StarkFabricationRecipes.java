@@ -81,6 +81,18 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(Items.PHANTOM_MEMBRANE, 4), new Ingredient(ModItems.VIBRANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 2))));
         r.add(new Recipe("mod_omega_cap", CAT_MODS, "Omega Stark Capacitor", ModItems.MOD_OMEGA_CAPACITOR, 1,
             List.of(new Ingredient(ModItems.MOD_CAPACITOR_III, 2), new Ingredient(ModItems.URU_INGOT, 2), new Ingredient(Items.NETHER_STAR, 1))));
+        r.add(new Recipe("mod_plasma_foc", CAT_MODS, "Plasma Lens Focuser", ModItems.MOD_PLASMA_FOCUSER, 1,
+            List.of(new Ingredient(Items.AMETHYST_SHARD, 4), new Ingredient(ModItems.VIBRANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 2))));
+        r.add(new Recipe("mod_rapid_cyc", CAT_MODS, "Hyper-Rapid Weapon Cycler", ModItems.MOD_RAPID_CYCLER, 1,
+            List.of(new Ingredient(Items.REDSTONE_BLOCK, 2), new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 3), new Ingredient(ModItems.STARK_CIRCUIT, 3))));
+        r.add(new Recipe("mod_cryo_cool", CAT_MODS, "Liquid Nitrogen Coolant", ModItems.MOD_CRYO_COOLANT, 1,
+            List.of(new Ingredient(Items.BLUE_ICE, 4), new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 2))));
+        r.add(new Recipe("mod_gamma_bat", CAT_MODS, "Gamma-Ray Power Cell", ModItems.MOD_GAMMA_BATTERY, 1,
+            List.of(new Ingredient(Items.EMERALD_BLOCK, 2), new Ingredient(ModItems.NANOTECH_CLUSTER, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
+        r.add(new Recipe("mod_cosmic_cond", CAT_MODS, "Asgardian Cosmic Conduit", ModItems.MOD_COSMIC_CONDUIT, 1,
+            List.of(new Ingredient(ModItems.URU_INGOT, 3), new Ingredient(ModItems.NANOTECH_CLUSTER, 2), new Ingredient(Items.BEACON, 1))));
+        r.add(new Recipe("mod_infinity_cell", CAT_MODS, "Synthetic Infinity Power Cell", ModItems.MOD_INFINITY_CELL, 1,
+            List.of(new Ingredient(ModItems.MOD_OMEGA_CAPACITOR, 1), new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(Items.NETHER_STAR, 2))));
 
         // --- WEAPON MODULES (ALL 12) ---
         for (SuitWeapon w : SuitWeapon.values()) {

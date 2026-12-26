@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:gold_titanium_ingot",
+    "X": "minecraft:echo_shard"
+  },
+  "result": { "id": "ironcraft:weapon_module_sonic_cannon", "count": 1 }
+}

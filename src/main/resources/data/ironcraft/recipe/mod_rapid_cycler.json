@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:gold_titanium_ingot",
+    "X": "minecraft:redstone_block"
+  },
+  "result": { "id": "ironcraft:mod_rapid_cycler", "count": 1 }
+}

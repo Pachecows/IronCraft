@@ -71,6 +71,12 @@ public class ModItemGroups {
                 entries.add(ModItems.MOD_BIO_SYNC_REGULATOR);
                 entries.add(ModItems.MOD_GRAVITON_STABILIZER);
                 entries.add(ModItems.MOD_OMEGA_CAPACITOR);
+                entries.add(ModItems.MOD_PLASMA_FOCUSER);
+                entries.add(ModItems.MOD_RAPID_CYCLER);
+                entries.add(ModItems.MOD_CRYO_COOLANT);
+                entries.add(ModItems.MOD_GAMMA_BATTERY);
+                entries.add(ModItems.MOD_COSMIC_CONDUIT);
+                entries.add(ModItems.MOD_INFINITY_CELL);
 
                 entries.add(ModItems.ARC_REACTOR_MARK_I);
                 entries.add(ModItems.ARC_REACTOR_MARK_II);

@@ -439,6 +439,22 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case GRAVITY_BEAM -> "Graviton";
             case GAMMA_UNIBEAM -> "GammaBeam";
             case PROTON_CANNON -> "Proton";
+            case MICRO_DARTS -> "Darts";
+            case SONIC_CANNON -> "SonicCan";
+            case SHOCK_TASER -> "Taser";
+            case ACID_SPRAY -> "AcidJet";
+            case HOMING_SWARM -> "Swarm6x";
+            case THERMAL_LANCE -> "ThrmLnc";
+            case VIBRANIUM_WAVE -> "VibWave";
+            case NANO_HAMMER -> "Hammer";
+            case NANO_SHIELD_BASH -> "RamDash";
+            case FREEZE_NOVA -> "CryoNova";
+            case DARK_MATTER_RAY -> "DarkRay";
+            case PHOTON_CANNON -> "Photon";
+            case EMP_MISSILE -> "EMPMisl";
+            case NANITE_SWARM -> "Nanites";
+            case BIFROST_BEAM -> "Bifrost";
+            case ANTIMATTER_NOVA -> "AntiMtr";
         };
     }
 
@@ -477,6 +493,12 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case TELEPORT_BLINK -> "Blink";
             case PHOENIX_PROTOCOL -> "Phoenix";
             case GODBUSTER_OVERCLOCK -> "GodBstr";
+            case AUTO_TURRET -> "Turret";
+            case CRIT_TARGETING -> "Crit+";
+            case VAMPIRIC_NANITES -> "Siphon";
+            case BLAST_IMMUNITY -> "NoBlast";
+            case OVERCHARGE_LOOP -> "CDReset";
+            case OMEGA_PROTOCOL -> "Omega";
         };
     }
 

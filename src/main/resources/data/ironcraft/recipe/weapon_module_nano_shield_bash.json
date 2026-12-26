@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:vibranium_ingot",
+    "X": "minecraft:shield"
+  },
+  "result": { "id": "ironcraft:weapon_module_nano_shield_bash", "count": 1 }
+}

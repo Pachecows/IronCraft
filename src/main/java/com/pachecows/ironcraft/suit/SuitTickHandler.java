@@ -212,7 +212,8 @@ public class SuitTickHandler {
                     }
 
                     boolean hasBoostTech = suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER);
-                    boolean heatImmune = suit.getAlloy() == SuitAlloy.PROMETHIUM || suit.getAlloy() == SuitAlloy.MYSTERIUM || suit.hasAbility(SuitAbility.HYDRO_THRUSTERS);
+                    boolean heatImmune = suit.getAlloy() == SuitAlloy.PROMETHIUM || suit.getAlloy() == SuitAlloy.MYSTERIUM
+                        || suit.hasAbility(SuitAbility.HYDRO_THRUSTERS) || reactor.hasMod(ReactorMod.CRYO_COOLANT);
                     int heat = THRUSTER_HEAT.getOrDefault(player.getUuid(), 0);
 
                     if (mode == SuitData.FLIGHT_FAST || mode == SuitData.FLIGHT_SUPERSONIC) {
@@ -376,6 +377,15 @@ public class SuitTickHandler {
                 for (LivingEntity mob : world.getEntitiesByClass(LivingEntity.class, aura, e -> e != player && e.isAlive() && e instanceof net.minecraft.entity.mob.HostileEntity)) {
                     mob.damage(world, world.getDamageSources().magic(), 5.0f);
                     SuitCombatHandler.broadcastVisual(world, SuitWeapon.ARC_WHIP_LASH, player.getEyePos(), mob.getEyePos(), 0x38BDF8, 6);
+                }
+            }
+            if (suit.hasAbility(SuitAbility.AUTO_TURRET) && time % 40 == 0) {
+                Box turretRange = Box.of(player.getEntityPos(), 32, 16, 32);
+                var mobs = world.getEntitiesByClass(LivingEntity.class, turretRange, e -> e != player && e.isAlive() && e instanceof net.minecraft.entity.mob.HostileEntity);
+                if (!mobs.isEmpty()) {
+                    LivingEntity target = mobs.get(0);
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.REPULSOR, player.getEyePos().add(0, 0.3, 0), target.getEyePos(), 0xFACC15, 7);
+                    target.damage(world, world.getDamageSources().playerAttack(player), 7.5f);
                 }
             }
             if ((suit.hasAbility(SuitAbility.REACTIVE_SHIELD) || reactor.hasMod(ReactorMod.AEGIS_SHIELD_MATRIX))
@@ -591,6 +601,11 @@ public class SuitTickHandler {
             world.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.ITEM_SHIELD_BLOCK.value(), SoundCategory.PLAYERS, 0.8f, 1.8f);
             world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 14, 0.5, 0.6, 0.5, 0.15);
+            return false;
+        }
+
+        // Blast-Proof Lining: 100% immunity to all explosions!
+        if (suit.hasAbility(SuitAbility.BLAST_IMMUNITY) && source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_EXPLOSION)) {
             return false;
         }
 

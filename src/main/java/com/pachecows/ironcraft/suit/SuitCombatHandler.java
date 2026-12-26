@@ -300,6 +300,26 @@ public class SuitCombatHandler {
                 ModSounds.playProtonCannon(world, player.getX(), player.getY(), player.getZ());
                 fireBeam(world, player, weapon, 64.0, 2.6, tickDamage, true, ParticleTypes.ELECTRIC_SPARK, 1.2, true, false, destroyBlocks, 0x38BDF8, 7);
             }
+            case SHOCK_TASER -> {
+                ModSounds.playArcWhip(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 24.0, 1.5, tickDamage, true, ParticleTypes.ELECTRIC_SPARK, 0.3, false, false, false, 0x38BDF8, 5);
+            }
+            case ACID_SPRAY -> {
+                ModSounds.playCryo(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 18.0, 1.8, tickDamage, true, ParticleTypes.SNEEZE, 0.2, false, false, false, 0x84CC16, 5);
+            }
+            case THERMAL_LANCE -> {
+                ModSounds.playLaser(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 40.0, 1.3, tickDamage, true, ParticleTypes.FLAME, 0.4, true, false, destroyBlocks, 0xFB923C, 6);
+            }
+            case DARK_MATTER_RAY -> {
+                ModSounds.playGravityBeam(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 44.0, 1.6, tickDamage, true, ParticleTypes.SMOKE, 0.5, false, false, destroyBlocks, 0x7E22CE, 6);
+            }
+            case BIFROST_BEAM -> {
+                ModSounds.playProtonCannon(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 58.0, 2.4, tickDamage, true, ParticleTypes.END_ROD, 1.0, true, false, destroyBlocks, 0xC084FC, 7);
+            }
             default -> {}
         }
     }
@@ -464,11 +484,17 @@ public class SuitCombatHandler {
         if (!player.getAbilities().creativeMode) {
             SuitHelper.setReactorData(player, reactor.consume(cost));
         }
-        int cdTicks = eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE)
-            ? Math.max(2, Math.round(weapon.getCooldownTicks() * 0.80f))
-            : weapon.getCooldownTicks();
+        float cdMult = (eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE) ? 0.80f : 1.0f)
+            * (reactor.hasMod(com.pachecows.ironcraft.reactor.ReactorMod.RAPID_CYCLER) ? 0.75f : 1.0f)
+            * (suit.hasAbility(SuitAbility.OMEGA_PROTOCOL) ? 0.70f : 1.0f);
+        int cdTicks = Math.max(2, Math.round(weapon.getCooldownTicks() * cdMult));
         playerCds.put(weapon, now + cdTicks);
         ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.WeaponCooldownPayload(weapon.ordinal(), cdTicks));
+
+        if (suit.hasAbility(SuitAbility.VAMPIRIC_NANITES)) {
+            player.heal(1.0f);
+            SuitHelper.setReactorData(player, reactor.addEnergy(80, false));
+        }
 
         // Grant Suit Combat Mastery XP & announce level-up!
         int prevLvl = suit.getMasteryLevel();
@@ -490,6 +516,13 @@ public class SuitCombatHandler {
         }
         if (eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE) && weapon == SuitWeapon.ENERGY_BLADE) player.heal(2.0f);
         if (eng.hasSynergy(SuitEngineering.Synergy.COSMIC_GODBUSTER) && (weapon == SuitWeapon.PROTON_CANNON || weapon == SuitWeapon.ORBITAL_STRIKE)) synMult *= 1.30f;
+
+        boolean isCrit = suit.hasAbility(SuitAbility.CRIT_TARGETING) && world.random.nextFloat() < 0.25f;
+        if (isCrit) {
+            synMult *= 1.75f;
+            player.sendMessage(Text.literal("WEAK-POINT CRIT! (1.75x)").formatted(Formatting.GOLD), true);
+        }
+        if (suit.hasAbility(SuitAbility.OMEGA_PROTOCOL)) synMult *= 1.50f;
 
         float damage = weapon.getBaseDamage() * reactor.getWeaponDamageMultiplier()
             * leveled.getMasteryDamageMultiplier()
@@ -585,6 +618,120 @@ public class SuitCombatHandler {
             case PROTON_CANNON -> {
                 ModSounds.playProtonCannon(world, player.getX(), player.getY(), player.getZ());
                 fireBeam(world, player, weapon, 64.0, 3.0, damage, true, ParticleTypes.ELECTRIC_SPARK, 3.2, true, false, destroyBlocks, 0x38BDF8, 30);
+            }
+            case MICRO_DARTS -> {
+                ModSounds.playMinigun(world, player.getX(), player.getY(), player.getZ());
+                Vec3d start = player.getEyePos();
+                int hits = 0;
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(start, 40, 24, 40), t -> t != player && t.isAlive() && t instanceof net.minecraft.entity.mob.HostileEntity)) {
+                    if (hits++ >= 6) break;
+                    broadcastVisual(world, SuitWeapon.MICRO_DARTS, start, e.getEyePos(), 0xFACC15, 7);
+                    e.damage(world, world.getDamageSources().playerAttack(player), damage);
+                }
+            }
+            case SONIC_CANNON -> fireSonicDisruptor(world, player, damage * 1.2f, 0xA855F7);
+            case SHOCK_TASER -> {
+                ModSounds.playArcWhip(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 24.0, 1.8, damage, true, ParticleTypes.ELECTRIC_SPARK, 0.8, false, false, false, 0x38BDF8, 10);
+            }
+            case ACID_SPRAY -> {
+                ModSounds.playCryo(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 18.0, 2.2, damage, true, ParticleTypes.SNEEZE, 0.4, false, false, false, 0x84CC16, 12);
+                Vec3d aim = player.getEyePos().add(player.getRotationVec(1.0f).multiply(9.0));
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(aim, 12, 8, 12), t -> t != player && t.isAlive())) {
+                    e.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
+                    e.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 120, 1));
+                }
+            }
+            case HOMING_SWARM -> {
+                ModSounds.playClusterBomb(world, player.getX(), player.getY(), player.getZ());
+                Vec3d start = player.getEyePos();
+                Vec3d dir = player.getRotationVec(1.0f).normalize();
+                Vec3d right = dir.crossProduct(new Vec3d(0, 1, 0)).normalize();
+                for (int i = -2; i <= 3; i++) {
+                    Vec3d spread = dir.add(right.multiply((i - 0.5) * 0.11)).add(0, 0.1, 0).normalize();
+                    Vec3d launch = start.add(spread.multiply(0.9));
+                    ACTIVE_ROCKETS.add(new ActiveRocket(world, player.getUuid(), SuitWeapon.MICRO_MISSILES,
+                        launch, spread.multiply(1.85), 6.5, damage, destroyBlocks ? 2.0f : 0f));
+                    broadcastVisual(world, SuitWeapon.HOMING_SWARM, launch, launch.add(spread.multiply(34.0)), 0xF97316, 16);
+                }
+            }
+            case THERMAL_LANCE -> {
+                ModSounds.playLaser(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 40.0, 1.5, damage, true, ParticleTypes.FLAME, 1.0, true, false, destroyBlocks, 0xFB923C, 14);
+            }
+            case VIBRANIUM_WAVE -> {
+                ModSounds.playEmp(world, player.getX(), player.getY(), player.getZ());
+                broadcastVisual(world, SuitWeapon.VIBRANIUM_WAVE, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0xA855F7, 18);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 24, 12, 24), t -> t != player && t.isAlive())) {
+                    Vec3d push = e.getEntityPos().subtract(player.getEntityPos()).normalize().multiply(1.6).add(0, 0.8, 0);
+                    e.setVelocity(push);
+                    e.damage(world, world.getDamageSources().magic(), damage);
+                }
+            }
+            case NANO_HAMMER -> {
+                ModSounds.playTankBuster(world, player.getX(), player.getY(), player.getZ());
+                Vec3d hitPos = player.getEyePos().add(player.getRotationVec(1.0f).multiply(3.5));
+                broadcastVisual(world, SuitWeapon.NANO_HAMMER, hitPos, hitPos, 0xF59E0B, 16);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(hitPos, 10, 6, 10), t -> t != player && t.isAlive())) {
+                    e.damage(world, world.getDamageSources().playerAttack(player), damage);
+                    e.addVelocity(0, 0.9, 0);
+                }
+            }
+            case NANO_SHIELD_BASH -> {
+                ModSounds.playSonic(world, player.getX(), player.getY(), player.getZ());
+                Vec3d dash = player.getRotationVec(1.0f).normalize().multiply(2.1);
+                player.setVelocity(dash);
+                player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                broadcastVisual(world, SuitWeapon.NANO_SHIELD_BASH, player.getEyePos(), player.getEyePos().add(dash.multiply(4.0)), 0x22D3EE, 12);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos().add(dash.multiply(2.5)), 10, 6, 10), t -> t != player && t.isAlive())) {
+                    e.damage(world, world.getDamageSources().playerAttack(player), damage);
+                    e.addVelocity(dash.x, 0.8, dash.z);
+                }
+            }
+            case FREEZE_NOVA -> {
+                ModSounds.playCryo(world, player.getX(), player.getY(), player.getZ());
+                broadcastVisual(world, SuitWeapon.FREEZE_NOVA, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0x7DD3FC, 20);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 24, 12, 24), t -> t != player && t.isAlive())) {
+                    e.setFrozenTicks(260);
+                    e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 140, 4));
+                    e.damage(world, world.getDamageSources().freeze(), damage);
+                }
+            }
+            case DARK_MATTER_RAY -> {
+                ModSounds.playGravityBeam(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 44.0, 1.8, damage, true, ParticleTypes.SMOKE, 1.2, false, false, destroyBlocks, 0x7E22CE, 18);
+                Vec3d aim = player.getEyePos().add(player.getRotationVec(1.0f).multiply(14.0));
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(aim, 14, 10, 14), t -> t != player && t.isAlive())) {
+                    e.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 120, 2));
+                }
+            }
+            case PHOTON_CANNON -> {
+                ModSounds.playPlasmaCannon(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 54.0, 1.8, damage, true, ParticleTypes.END_ROD, 1.8, true, false, destroyBlocks, 0xFDE047, 16);
+            }
+            case EMP_MISSILE -> {
+                ModSounds.playTankBuster(world, player.getX(), player.getY(), player.getZ());
+                fireRocket(world, player, SuitWeapon.TANK_BUSTER, 44.0, 11.0, damage, 0x38BDF8, 22, destroyBlocks ? 3.5f : 0f);
+            }
+            case NANITE_SWARM -> {
+                ModSounds.playEmp(world, player.getX(), player.getY(), player.getZ());
+                broadcastVisual(world, SuitWeapon.NANITE_SWARM, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0x10B981, 24);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 32, 16, 32), t -> t != player && t.isAlive() && t instanceof net.minecraft.entity.mob.HostileEntity)) {
+                    e.damage(world, world.getDamageSources().magic(), damage);
+                }
+            }
+            case BIFROST_BEAM -> {
+                ModSounds.playProtonCannon(world, player.getX(), player.getY(), player.getZ());
+                fireBeam(world, player, weapon, 60.0, 2.8, damage, true, ParticleTypes.END_ROD, 2.8, true, false, destroyBlocks, 0xC084FC, 26);
+            }
+            case ANTIMATTER_NOVA -> {
+                ModSounds.playOrbitalStrike(world, player.getX(), player.getY(), player.getZ());
+                Vec3d c = player.getEyePos().add(player.getRotationVec(1.0f).multiply(14.0));
+                broadcastVisual(world, SuitWeapon.ANTIMATTER_NOVA, c, c, 0xFACC15, 32);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(c, 32, 20, 32), t -> t != player && t.isAlive())) {
+                    e.damage(world, world.getDamageSources().magic(), damage);
+                }
             }
         }
     }

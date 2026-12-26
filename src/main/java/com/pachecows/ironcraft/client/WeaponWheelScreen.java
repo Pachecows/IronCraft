@@ -203,6 +203,22 @@ public class WeaponWheelScreen extends Screen {
             case GRAVITY_BEAM -> "Graviton Beam";
             case GAMMA_UNIBEAM -> "Gamma Unibeam";
             case PROTON_CANNON -> "Proton Cannon";
+            case MICRO_DARTS -> "Micro-Darts";
+            case SONIC_CANNON -> "Sonic Cannon";
+            case SHOCK_TASER -> "Arc Taser";
+            case ACID_SPRAY -> "Nano-Acid Jet";
+            case HOMING_SWARM -> "6-Missile Swarm";
+            case THERMAL_LANCE -> "Thermal Lance";
+            case VIBRANIUM_WAVE -> "Vibranium Wave";
+            case NANO_HAMMER -> "Nano Hammer";
+            case NANO_SHIELD_BASH -> "Shield Bash";
+            case FREEZE_NOVA -> "Cryo Nova";
+            case DARK_MATTER_RAY -> "Dark Matter Ray";
+            case PHOTON_CANNON -> "Photon Cannon";
+            case EMP_MISSILE -> "EMP Warhead";
+            case NANITE_SWARM -> "Hunter Nanites";
+            case BIFROST_BEAM -> "Bifrost Beam";
+            case ANTIMATTER_NOVA -> "Antimatter Nova";
         };
     }
 }

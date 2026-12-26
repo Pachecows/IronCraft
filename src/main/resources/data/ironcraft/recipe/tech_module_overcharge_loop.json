@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:nanotech_cluster",
+    "X": "minecraft:lightning_rod"
+  },
+  "result": { "id": "ironcraft:tech_module_overcharge_loop", "count": 1 }
+}

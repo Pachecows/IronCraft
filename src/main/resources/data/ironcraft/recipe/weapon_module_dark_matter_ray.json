@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:nanotech_cluster",
+    "X": "minecraft:ender_eye"
+  },
+  "result": { "id": "ironcraft:weapon_module_dark_matter_ray", "count": 1 }
+}

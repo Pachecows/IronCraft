@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:nanotech_cluster",
+    "X": "minecraft:emerald_block"
+  },
+  "result": { "id": "ironcraft:mod_gamma_battery", "count": 1 }
+}

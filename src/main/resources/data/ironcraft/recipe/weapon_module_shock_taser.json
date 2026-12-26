@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:gold_titanium_ingot",
+    "X": "minecraft:lightning_rod"
+  },
+  "result": { "id": "ironcraft:weapon_module_shock_taser", "count": 1 }
+}

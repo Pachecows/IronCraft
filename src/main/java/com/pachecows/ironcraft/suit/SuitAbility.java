@@ -33,7 +33,13 @@ public enum SuitAbility {
     SELF_REPAIR_II("self_repair_ii", "Hyper-Nano Mesh Mk.II", "Rapid Regeneration II & instant suit self-repair", 3),
     TELEPORT_BLINK("teleport_blink", "Quantum Phase Blink", "Sneak + Jump to quantum-blink 10 blocks forward", 4),
     PHOENIX_PROTOCOL("phoenix_protocol", "Phoenix Revive Protocol", "Prevents lethal death every 60s with a shockwave heal", 4),
-    GODBUSTER_OVERCLOCK("godbuster_overclock", "Godbuster Cosmic Overclock", "Strength IV, Speed III, Resistance II & +40% weapon power", 5);
+    GODBUSTER_OVERCLOCK("godbuster_overclock", "Godbuster Cosmic Overclock", "Strength IV, Speed III, Resistance II & +40% weapon power", 5),
+    AUTO_TURRET("auto_turret", "Shoulder Auto-Defense Turret", "Passively fires mini-repulsors at nearby hostiles", 2),
+    CRIT_TARGETING("crit_targeting", "F.R.I.D.A.Y. Weak-Point Lock", "25% chance for any weapon to deal 1.75x Critical Damage", 2),
+    VAMPIRIC_NANITES("vampiric_nanites", "Combat Siphon Nanites", "Firing weapons restores +1 HP & +80 Arc Energy", 3),
+    BLAST_IMMUNITY("blast_immunity", "Heavy Blast-Proof Lining", "100% immunity to all explosion damage", 3),
+    OVERCHARGE_LOOP("overcharge_loop", "Kinetic Feedback Loop", "Taking heavy damage instantly resets weapon cooldowns", 4),
+    OMEGA_PROTOCOL("omega_protocol", "Stark Omega Combat Matrix", "+50% weapon power & -30% weapon cooldowns", 5);
 
     private final String id;
     private final String displayName;

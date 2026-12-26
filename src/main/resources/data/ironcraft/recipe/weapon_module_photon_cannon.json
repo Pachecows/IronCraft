@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:nanotech_cluster",
+    "X": "minecraft:glowstone"
+  },
+  "result": { "id": "ironcraft:weapon_module_photon_cannon", "count": 1 }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:vibranium_ingot",
+    "X": "minecraft:blaze_rod"
+  },
+  "result": { "id": "ironcraft:weapon_module_thermal_lance", "count": 1 }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:uru_ingot",
+    "X": "minecraft:nether_star"
+  },
+  "result": { "id": "ironcraft:tech_module_omega_protocol", "count": 1 }
+}

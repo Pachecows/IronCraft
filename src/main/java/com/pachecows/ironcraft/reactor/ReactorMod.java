@@ -20,7 +20,13 @@ public enum ReactorMod {
     THERMAL_HARVESTER("thermal_harvester", "Pyro-Thermal Harvester", "Converts fire & lava heat into Arc Energy", 0.35f, 0.30f, 0.0f),
     BIO_SYNC_REGULATOR("bio_sync_regulator", "Bio-Sync Life Regulator", "Passive Regeneration I & Saturation while powered", 0.40f, 0.15f, 0.0f),
     GRAVITON_STABILIZER("graviton_stabilizer", "Graviton Flight Stabilizer", "+50% Flight Boost Speed & zero fall damage", 0.50f, 0.20f, 0.0f),
-    OMEGA_CAPACITOR("omega_capacitor", "Omega Stark Capacitor", "+600% Max Energy Capacity", 6.00f, 0.50f, 0.0f);
+    OMEGA_CAPACITOR("omega_capacitor", "Omega Stark Capacitor", "+600% Max Energy Capacity", 6.00f, 0.50f, 0.0f),
+    PLASMA_FOCUSER("plasma_focuser", "Plasma Lens Focuser", "+45% Weapon Power & +30% Energy", 0.30f, 0.15f, 0.45f),
+    RAPID_CYCLER("rapid_cycler", "Hyper-Rapid Weapon Cycler", "-25% Weapon Cooldowns & +35% Recharge", 0.20f, 0.35f, 0.10f),
+    CRYO_COOLANT("cryo_coolant", "Liquid Nitrogen Coolant", "Zero Supersonic Thruster Heat & +50% Recharge", 0.25f, 0.50f, 0.0f),
+    GAMMA_BATTERY("gamma_battery", "Gamma-Ray Power Cell", "+400% Max Energy & +35% Weapon Power", 4.00f, 0.40f, 0.35f),
+    COSMIC_CONDUIT("cosmic_conduit", "Asgardian Cosmic Conduit", "+55% Weapon Power & +250% Energy", 2.50f, 0.60f, 0.55f),
+    INFINITY_CELL("infinity_cell", "Synthetic Infinity Power Cell", "+800% Energy, +150% Recharge & +75% Weapon Power", 8.00f, 1.50f, 0.75f);
 
     private final String id;
     private final String displayName;

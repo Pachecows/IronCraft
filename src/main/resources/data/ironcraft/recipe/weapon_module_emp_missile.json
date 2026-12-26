@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:nanotech_cluster",
+    "X": "minecraft:tnt"
+  },
+  "result": { "id": "ironcraft:weapon_module_emp_missile", "count": 1 }
+}

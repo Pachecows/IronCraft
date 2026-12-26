@@ -20,7 +20,23 @@ public enum SuitWeapon {
     CLUSTER_BOMB("cluster_bomb", "Jericho Micro-Cluster", "Launches 4 homing micro-bombs for chain explosions", 1150, 52, 22.0f, 3),
     GRAVITY_BEAM("gravity_beam", "Graviton Tractor Cannon", "Lifts & slams enemies inside a zero-G gravity vortex", 650, 32, 18.0f, 3),
     GAMMA_UNIBEAM("gamma_unibeam", "Gamma-Charged Hyper Unibeam", "Piercing emerald-gold hyper-beam with radiation burst", 1600, 60, 38.0f, 4),
-    PROTON_CANNON("proton_cannon", "Shoulder Proton Cannon", "Colossal hyper-beam corridor that vaporizes everything", 2800, 100, 52.0f, 5);
+    PROTON_CANNON("proton_cannon", "Shoulder Proton Cannon", "Colossal hyper-beam corridor that vaporizes everything", 2800, 100, 52.0f, 5),
+    MICRO_DARTS("micro_darts", "Anti-Personnel Shoulder Darts", "Homing precision darts locking onto up to 6 hostiles", 260, 14, 14.0f, 1),
+    SONIC_CANNON("sonic_cannon", "Heavy Acoustic Pulse Cannon", "Massive shockwave stun & knockback blast", 420, 24, 16.0f, 2),
+    SHOCK_TASER("shock_taser", "High-Voltage Arc Taser", "Sustained chain-lightning arc jumping across foes", 240, 12, 13.0f, 2),
+    ACID_SPRAY("acid_spray", "Corrosive Nano-Acid Jet", "Continuous corrosive jet melting enemy armor", 260, 12, 12.0f, 2),
+    HOMING_SWARM("homing_swarm", "Mark VII 6-Missile Swarm", "Launches 6 simultaneous homing micro-missiles", 1300, 50, 20.0f, 3),
+    THERMAL_LANCE("thermal_lance", "Superheated Plasma Lance", "Piercing white-hot thermal beam igniting all targets", 680, 28, 25.0f, 3),
+    VIBRANIUM_WAVE("vibranium_wave", "Wakandan Kinetic Shockwave", "Purple kinetic blast wave launching all enemies back", 720, 36, 22.0f, 3),
+    NANO_HAMMER("nano_hammer", "Mark L Nanotech Battering Ram", "Colossal close-range Titan shockwave slam", 540, 22, 30.0f, 3),
+    NANO_SHIELD_BASH("nano_shield_bash", "Hard-Light Ramming Charge", "Rocket-boosted dash smashing through all enemies", 450, 26, 24.0f, 3),
+    FREEZE_NOVA("freeze_nova", "Absolute Zero Cryo Nova", "Freezes every hostile within 12 blocks solid", 780, 42, 18.0f, 3),
+    DARK_MATTER_RAY("dark_matter_ray", "Quantum Dark-Matter Beam", "Dark-violet beam inflicting heavy Wither III", 1100, 40, 32.0f, 4),
+    PHOTON_CANNON("photon_cannon", "Twin Stark Photon Cannon", "Blinding twin golden light bolts with huge range", 950, 32, 30.0f, 4),
+    EMP_MISSILE("emp_missile", "Tactical EMP Warhead", "Flying rocket detonating in a massive electric EMP dome", 1250, 54, 28.0f, 4),
+    NANITE_SWARM("nanite_swarm", "Autonomous Hunter Nanites", "Releases a killer nanite cloud shredding foes in 16m", 1400, 56, 26.0f, 4),
+    BIFROST_BEAM("bifrost_beam", "Asgardian Uru Bifrost Beam", "Rainbow-violet cosmic sky beam vaporizing everything", 2200, 75, 46.0f, 5),
+    ANTIMATTER_NOVA("antimatter_nova", "Endgame Antimatter Annihilator", "Colossal black-gold implosion & cosmic shockwave", 3200, 110, 62.0f, 5);
 
     private final String id;
     private final String displayName;
@@ -51,7 +67,8 @@ public enum SuitWeapon {
     public boolean isContinuous() {
         return switch (this) {
             case UNIBEAM, WRIST_LASER, CRYO_BEAM, FLAMETHROWER, SHOULDER_MINIGUN,
-                 GAMMA_UNIBEAM, PROTON_CANNON, GRAVITY_BEAM, ARC_WHIP_LASH -> true;
+                 GAMMA_UNIBEAM, PROTON_CANNON, GRAVITY_BEAM, ARC_WHIP_LASH,
+                 SHOCK_TASER, ACID_SPRAY, THERMAL_LANCE, DARK_MATTER_RAY, BIFROST_BEAM -> true;
             default -> false;
         };
     }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "XCX",
+    " M "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:vibranium_ingot",
+    "X": "minecraft:obsidian"
+  },
+  "result": { "id": "ironcraft:tech_module_blast_immunity", "count": 1 }
+}

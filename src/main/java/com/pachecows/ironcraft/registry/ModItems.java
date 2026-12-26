@@ -82,6 +82,18 @@ public class ModItems {
         s -> new ReactorModItem(ReactorMod.GRAVITON_STABILIZER, s.rarity(Rarity.RARE)));
     public static final Item MOD_OMEGA_CAPACITOR = register("mod_omega_capacitor",
         s -> new ReactorModItem(ReactorMod.OMEGA_CAPACITOR, s.rarity(Rarity.EPIC)));
+    public static final Item MOD_PLASMA_FOCUSER = register("mod_plasma_focuser",
+        s -> new ReactorModItem(ReactorMod.PLASMA_FOCUSER, s.rarity(Rarity.RARE)));
+    public static final Item MOD_RAPID_CYCLER = register("mod_rapid_cycler",
+        s -> new ReactorModItem(ReactorMod.RAPID_CYCLER, s.rarity(Rarity.RARE)));
+    public static final Item MOD_CRYO_COOLANT = register("mod_cryo_coolant",
+        s -> new ReactorModItem(ReactorMod.CRYO_COOLANT, s.rarity(Rarity.RARE)));
+    public static final Item MOD_GAMMA_BATTERY = register("mod_gamma_battery",
+        s -> new ReactorModItem(ReactorMod.GAMMA_BATTERY, s.rarity(Rarity.EPIC)));
+    public static final Item MOD_COSMIC_CONDUIT = register("mod_cosmic_conduit",
+        s -> new ReactorModItem(ReactorMod.COSMIC_CONDUIT, s.rarity(Rarity.EPIC)));
+    public static final Item MOD_INFINITY_CELL = register("mod_infinity_cell",
+        s -> new ReactorModItem(ReactorMod.INFINITY_CELL, s.rarity(Rarity.EPIC)));
 
     // Materials & Components
     public static final Item PALLADIUM_INGOT = register("palladium_ingot", Item::new);

@@ -508,17 +508,27 @@ public class Attack3DRenderer {
                 draw3DCylinder(entry, vc, fx.start, fx.end, w, w * 1.25f, 34, 197, 94, (int) (175 * fade));
                 draw3DCylinder(entry, vc, fx.start, fx.end, w * 1.75f, w * 2.0f, 250, 204, 21, (int) (75 * fade));
             }
-            case PROTON_CANNON -> {
-                // Colossal Marvel vs Capcom Proton Cannon Hyper-Beam!
+            case PROTON_CANNON, BIFROST_BEAM -> {
+                // Colossal Proton / Bifrost Hyper-Beam!
                 float w = (0.85f + 0.18f * (float) Math.sin(p * 34.0)) * (0.4f + 0.6f * fade);
                 draw3DCylinder(entry, vc, fx.start, fx.end, w * 0.45f, w * 0.55f, 255, 255, 255, (int) (255 * fade));
-                draw3DCylinder(entry, vc, fx.start, fx.end, w, w * 1.3f, 56, 189, 248, (int) (185 * fade));
+                draw3DCylinder(entry, vc, fx.start, fx.end, w, w * 1.3f, r, g, b, (int) (185 * fade));
                 draw3DCylinder(entry, vc, fx.start, fx.end, w * 1.9f, w * 2.3f, 192, 132, 252, (int) (70 * fade));
                 Vec3d dir = fx.end.subtract(fx.start);
                 double len = dir.length();
                 for (double d = 2.0; d < len; d += 3.5) {
                     draw3DRing(entry, vc, fx.start.add(dir.normalize().multiply(d)), dir, 1.4f + 0.5f * p, 0.22f, 224, 242, 254, (int) (200 * fade));
                 }
+            }
+            case VIBRANIUM_WAVE, FREEZE_NOVA, NANITE_SWARM, ANTIMATTER_NOVA, NANO_HAMMER -> {
+                float novaR = 1.0f + p * (fx.weapon == SuitWeapon.ANTIMATTER_NOVA ? 14.0f : 9.0f);
+                draw3DSphere(entry, vc, fx.end, novaR * 0.55f, r, g, b, (int) (120 * fade));
+                draw3DRing(entry, vc, fx.end, new Vec3d(0, 1, 0), novaR, 0.25f, r, g, b, (int) (220 * fade));
+                draw3DRing(entry, vc, fx.end, new Vec3d(0, 1, 0), novaR * 0.65f, 0.16f, 255, 255, 255, (int) (200 * fade));
+            }
+            default -> {
+                draw3DCylinder(entry, vc, fx.start, fx.end, 0.10f * fade, 0.14f * fade, 255, 255, 255, (int) (240 * fade));
+                draw3DCylinder(entry, vc, fx.start, fx.end, 0.24f * fade, 0.34f * fade, r, g, b, (int) (155 * fade));
             }
         }
     }

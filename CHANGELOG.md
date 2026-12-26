@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [4.3.0] - 2026-12-26
+### Added
+- **Massive Arsenal Expansion (+28 New Modular Upgrades — 101 Total Upgrades!):**
+  - **16 New Suit Weapons (36 Total)** with 3D sculpted hotbar/inventory models, 3D combat visuals, continuous hold-to-fire support, and JEI/REI/EMI recipes: *Anti-Personnel Shoulder Darts*, *Heavy Acoustic Pulse Cannon*, *High-Voltage Arc Taser*, *Corrosive Nano-Acid Jet*, *Mark VII 6-Missile Swarm*, *Superheated Plasma Lance*, *Wakandan Kinetic Shockwave*, *Mark L Nanotech Battering Ram*, *Hard-Light Ramming Charge*, *Absolute Zero Cryo Nova*, *Quantum Dark-Matter Beam*, *Twin Stark Photon Cannon*, *Tactical EMP Warhead*, *Autonomous Hunter Nanites*, *Asgardian Uru Bifrost Beam*, and *Endgame Antimatter Annihilator*.
+  - **6 New Weapon-Focused Reactor Mods (26 Total):** *Plasma Lens Focuser*, *Hyper-Rapid Weapon Cycler* (-25% cooldowns), *Liquid Nitrogen Coolant* (zero Supersonic thruster heat), *Gamma-Ray Power Cell*, *Asgardian Cosmic Conduit*, and *Synthetic Infinity Power Cell* (+800% energy, +75% weapon power).
+  - **6 New Combat Tech Modules (39 Total):** *Shoulder Auto-Defense Turret*, *F.R.I.D.A.Y. Weak-Point Lock* (25% 1.75× crit), *Combat Siphon Nanites*, *Heavy Blast-Proof Lining* (100% explosion immunity), *Kinetic Feedback Loop*, and *Stark Omega Combat Matrix* (+50% power, -30% cooldowns).
+
+---
+
 ## [4.2.0] - 2026-12-26
 ### Added
 - **Next-Gen Aerodynamic Flight System:**

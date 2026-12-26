@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MXM",
+    "XCX",
+    "MXM"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "M": "ironcraft:uru_ingot",
+    "X": "minecraft:beacon"
+  },
+  "result": { "id": "ironcraft:mod_cosmic_conduit", "count": 1 }
+}
