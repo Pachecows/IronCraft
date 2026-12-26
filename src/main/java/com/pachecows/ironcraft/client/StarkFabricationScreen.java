@@ -92,15 +92,21 @@ public class StarkFabricationScreen extends HandledScreen<StarkFabricationScreen
     protected void drawBackground(DrawContext ctx, float delta, int mouseX, int mouseY) {
         int l = this.x, t = this.y;
 
-        ctx.fill(l - 2, t - 2, l + backgroundWidth + 2, t + backgroundHeight + 2, 0x2638BDF8);
-        ctx.fill(l, t, l + backgroundWidth, t + backgroundHeight, 0x7A041528);
+        int pxShift = (int) Math.max(-5, Math.min(5, (mouseX - (l + backgroundWidth / 2)) * 0.02));
+        int pyShift = (int) Math.max(-4, Math.min(4, (mouseY - (t + backgroundHeight / 2)) * 0.02));
+        ctx.fill(l - 4, t - 4, l + backgroundWidth + 4, t + backgroundHeight + 4, 0x1638BDF8);
+        ctx.fill(l - 2, t - 2, l + backgroundWidth + 2, t + backgroundHeight + 2, 0x2A38BDF8);
+        ctx.fill(l, t, l + backgroundWidth, t + backgroundHeight, 0x82031224);
+        for (int gx = l + 16 + pxShift; gx < l + backgroundWidth - 4; gx += 24) {
+            ctx.fill(gx, t + 22, gx + 1, t + backgroundHeight - 2, 0x0C38BDF8);
+        }
         int sweepY = t + 4 + (int) ((System.currentTimeMillis() / 16L) % Math.max(1, backgroundHeight - 8));
         ctx.fill(l + 1, sweepY, l + backgroundWidth - 1, sweepY + 3, 0x2838BDF8);
         for (int sy = t + 4; sy < t + backgroundHeight; sy += 4) {
-            ctx.fill(l + 1, sy, l + backgroundWidth - 1, sy + 1, 0x1038BDF8);
+            ctx.fill(l + 1, sy, l + backgroundWidth - 1, sy + 1, 0x0E38BDF8);
         }
-        drawHoloRing(ctx, l + 263, t + 102, 48, 0x3338BDF8);
-        drawHoloRing(ctx, l + 263, t + 102, 32, 0x4422D3EE);
+        drawHoloRing(ctx, l + 263 + pxShift, t + 102 + pyShift, 48, 0x3338BDF8);
+        drawHoloRing(ctx, l + 263 + pxShift, t + 102 + pyShift, 32, 0x4422D3EE);
 
         drawBorder(ctx, l, t, backgroundWidth, backgroundHeight, 0x9938BDF8);
         ctx.fill(l, t, l + 22, t + 2, 0xFF38BDF8);

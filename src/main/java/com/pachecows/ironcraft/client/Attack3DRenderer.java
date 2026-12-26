@@ -167,18 +167,28 @@ public class Attack3DRenderer {
     }
 
     public static void render(WorldRenderContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.world == null || client.gameRenderer == null) return;
+
+        // Check if local player needs real-time Supersonic Mach Cone or Re-Entry Plasma Shield!
+        boolean hasFlightFx = false;
+        com.pachecows.ironcraft.suit.SuitData playerSuit = client.player != null ? com.pachecows.ironcraft.suit.SuitHelper.getSuitData(client.player) : null;
+        if (client.player != null && playerSuit != null && client.player.getAbilities().flying) {
+            boolean supersonic = playerSuit.flightMode() == com.pachecows.ironcraft.suit.SuitData.FLIGHT_SUPERSONIC && client.player.getVelocity().lengthSquared() > 0.16;
+            boolean reentry = client.player.getY() >= 250.0 && Math.abs(client.player.getVelocity().y) > 0.18;
+            hasFlightFx = supersonic || reentry;
+        }
+
         boolean empty;
         synchronized (EFFECTS) {
             synchronized (GANTRIES) {
                 long tNow = System.currentTimeMillis();
                 boolean hasGhost = ghostCenter != null && tNow < ghostEndMs;
                 boolean hasScan = scanOrigin != null && tNow < scanEndMs;
-                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan;
+                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan && !hasFlightFx;
             }
         }
         if (empty) return;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.world == null || client.gameRenderer == null) return;
 
         Vec3d cam = client.gameRenderer.getCamera().getCameraPos();
         MatrixStack matrices = context.matrices();
@@ -265,6 +275,11 @@ public class Attack3DRenderer {
             }
         }
 
+        // Render 3D Supersonic Mach Vapor Cone & Atmospheric Re-Entry Plasma Heat Shield!
+        if (hasFlightFx && client.player != null && playerSuit != null) {
+            renderSupersonicAndReentryVfx(entry, vc, client.player, playerSuit, now);
+        }
+
         // Render Colossal Veronica Orbital Capital-Ship Satellite (White/Slate/Gold Battleship!) visibly in the sky when launched!
         if (JarvisHudOverlay.isVeronicaOnline() && client.player != null) {
             Vec3d pPos = client.player.getEntityPos();
@@ -347,6 +362,45 @@ public class Attack3DRenderer {
         double mainFlame = 4.5 + Math.sin(p * 210.0) * 0.9 + (p > 0.16f ? 5.0 : 0.0);
         draw3DCylinder(entry, vc, base.add(0, -mainFlame, 0), base.add(0, 1.0, 0), 0.12f, 0.95f, 249, 115, 22, Math.round(215 * alphaScale));
         draw3DCylinder(entry, vc, base.add(0, -mainFlame * 0.65, 0), base.add(0, 1.0, 0), 0.08f, 0.55f, 254, 240, 138, Math.round(240 * alphaScale));
+    }
+
+    /**
+     * Renders a 3D translucent Supersonic Mach Vapor Cone + wingtip contrails, and an orange-gold
+     * Atmospheric Re-Entry Plasma Heat Shield when crossing upper atmosphere / Low Earth Orbit!
+     */
+    private static void renderSupersonicAndReentryVfx(MatrixStack.Entry entry, VertexConsumer vc,
+                                                      net.minecraft.entity.player.PlayerEntity player,
+                                                      com.pachecows.ironcraft.suit.SuitData suit, long now) {
+        Vec3d vel = player.getVelocity();
+        if (vel.lengthSquared() < 0.04) return;
+        Vec3d dir = vel.normalize();
+        Vec3d center = player.getEntityPos().add(0, 0.95, 0);
+        Vec3d up = Math.abs(dir.y) < 0.9 ? new Vec3d(0, 1, 0) : new Vec3d(1, 0, 0);
+        Vec3d right = dir.crossProduct(up).normalize();
+        double pulse = 0.85 + 0.15 * Math.sin(now * 0.03);
+
+        // 1. Supersonic Mach Vapor Cone & Wingtip Contrails
+        if (suit.flightMode() == com.pachecows.ironcraft.suit.SuitData.FLIGHT_SUPERSONIC && vel.lengthSquared() > 0.16) {
+            Vec3d coneFront = center.add(dir.multiply(0.55));
+            Vec3d coneBack = center.subtract(dir.multiply(1.35));
+            draw3DCylinder(entry, vc, coneFront, coneBack, 0.12f, (float) (1.65 * pulse), 224, 242, 254, 78);
+            draw3DRing(entry, vc, center.subtract(dir.multiply(0.55)), dir, (float) (1.15 * pulse), 0.12f, 255, 255, 255, 130);
+            // Twin wingtip vapor contrails
+            Vec3d lWing = center.add(right.multiply(-0.75)).subtract(dir.multiply(0.2));
+            Vec3d rWing = center.add(right.multiply(0.75)).subtract(dir.multiply(0.2));
+            draw3DCylinder(entry, vc, lWing, lWing.subtract(dir.multiply(3.2)), 0.07f, 0.01f, 224, 242, 254, 115);
+            draw3DCylinder(entry, vc, rWing, rWing.subtract(dir.multiply(3.2)), 0.07f, 0.01f, 224, 242, 254, 115);
+        }
+
+        // 2. Atmospheric Re-Entry Orange-Gold Plasma Heat Shield!
+        if (player.getY() >= 250.0 && Math.abs(vel.y) > 0.18) {
+            Vec3d bowFront = center.add(dir.multiply(1.15));
+            Vec3d bowMid = center.add(dir.multiply(0.25));
+            Vec3d bowTail = center.subtract(dir.multiply(1.55));
+            draw3DCylinder(entry, vc, bowFront, bowMid, 0.25f, (float) (1.25 * pulse), 255, 237, 160, 165);
+            draw3DCylinder(entry, vc, bowMid, bowTail, (float) (1.25 * pulse), (float) (1.85 * pulse), 249, 115, 22, 110);
+            draw3DRing(entry, vc, bowMid, dir, (float) (1.35 * pulse), 0.16f, 251, 146, 60, 175);
+        }
     }
 
     /**
@@ -484,8 +538,29 @@ public class Attack3DRenderer {
                 draw3DCylinder(entry, vc, fx.start, fx.end, w * 1.6f, w * 1.8f, r, g, b, (int) (55 * fade));
                 Vec3d dir = fx.end.subtract(fx.start);
                 double len = dir.length();
+                Vec3d nd = dir.normalize();
+                Vec3d up = Math.abs(nd.y) < 0.9 ? new Vec3d(0, 1, 0) : new Vec3d(1, 0, 0);
+                Vec3d u = nd.crossProduct(up).normalize();
+                Vec3d v = nd.crossProduct(u).normalize();
+                // Spiraling Volumetric Double-Helix Plasma Ribbons along the Unibeam!
+                int steps = Math.min(28, Math.max(8, (int) (len * 1.4)));
+                Vec3d prevA = null, prevB = null;
+                for (int i = 0; i <= steps; i++) {
+                    double frac = (double) i / steps;
+                    double ang = frac * len * 1.15 - p * 18.0;
+                    double rad = w * 1.35;
+                    Vec3d center = fx.start.add(nd.multiply(frac * len));
+                    Vec3d ptA = center.add(u.multiply(Math.cos(ang) * rad)).add(v.multiply(Math.sin(ang) * rad));
+                    Vec3d ptB = center.add(u.multiply(-Math.cos(ang) * rad)).add(v.multiply(-Math.sin(ang) * rad));
+                    if (prevA != null) {
+                        draw3DCylinder(entry, vc, prevA, ptA, 0.055f * fade, 0.055f * fade, 255, 255, 255, (int) (200 * fade));
+                        draw3DCylinder(entry, vc, prevB, ptB, 0.055f * fade, 0.055f * fade, r, g, b, (int) (210 * fade));
+                    }
+                    prevA = ptA;
+                    prevB = ptB;
+                }
                 for (double d = 2.0; d < len; d += 4.5) {
-                    Vec3d ringPos = fx.start.add(dir.normalize().multiply(d));
+                    Vec3d ringPos = fx.start.add(nd.multiply(d));
                     draw3DRing(entry, vc, ringPos, dir, 0.7f + 0.35f * p, 0.13f, r, g, b, (int) (175 * fade));
                 }
             }

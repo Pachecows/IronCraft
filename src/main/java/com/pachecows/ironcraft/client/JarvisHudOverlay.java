@@ -36,6 +36,8 @@ public class JarvisHudOverlay {
     private static boolean wasWearingSuit = false;
     private static long bootStartMs = 0L;
     private static int lastLockedEntityId = -1;
+    private static float prevYaw = 0f, prevPitch = 0f;
+    private static float inertiaX = 0f, inertiaY = 0f;
 
     public static void updateVeronicaState(boolean launched, double x, double y, double z, String suitName) {
         veronicaOnline = launched;
@@ -107,6 +109,16 @@ public class JarvisHudOverlay {
         float cdPct = activeOrd >= 0 ? getCooldownProgress(activeOrd) : 0f;
 
         if (wearingHelmet) {
+            // Smooth MCU helmet visor head-turn inertia
+            float dYaw = MathHelper.wrapDegrees(player.getYaw() - prevYaw);
+            float dPitch = player.getPitch() - prevPitch;
+            prevYaw = player.getYaw();
+            prevPitch = player.getPitch();
+            inertiaX = MathHelper.clamp(inertiaX * 0.80f - dYaw * 0.45f, -12f, 12f);
+            inertiaY = MathHelper.clamp(inertiaY * 0.80f - dPitch * 0.45f, -8f, 8f);
+
+            renderHelmetVisorVignette(ctx, tr, player, suit, sw, sh, cyan, cyanSoft, accent, Math.round(inertiaX), Math.round(inertiaY));
+
             long bootElapsed = System.currentTimeMillis() - bootStartMs;
             if (bootElapsed < 1700L) {
                 renderHelmetBootSequence(ctx, tr, sw, sh, cyan, bootElapsed);
@@ -131,6 +143,48 @@ public class JarvisHudOverlay {
         renderRightSuitDiagnosticsCluster(ctx, tr, player, suit, reactor, sw, sh, cyan, cyanSoft, alertRed);
         renderBottomLeftWeaponBanks(ctx, tr, suit, sh, cyan, cyanSoft, alertRed);
         renderBottomRightCircularBadges(ctx, tr, suit, sw, sh, cyan, alertRed);
+    }
+
+    // --- 0. CURVED MCU HELMET VISOR VIGNETTE + HEAD-TURN INERTIA + ORBIT TELEMETRY ---
+    private static void renderHelmetVisorVignette(DrawContext ctx, TextRenderer tr, PlayerEntity player, SuitData suit,
+                                                  int sw, int sh, int cyan, int cyanSoft, int accent, int ox, int oy) {
+        int edgeTint = 0x1A000000 | accent;
+        int deepEdge = 0x33040D1A;
+        // Subtle curved top & bottom visor framing bars
+        ctx.fill(0, 0, sw, 3, deepEdge);
+        ctx.fill(0, sh - 3, sw, sh, deepEdge);
+        ctx.fill(0, 3, sw, 6, edgeTint);
+        ctx.fill(0, sh - 6, sw, sh - 3, edgeTint);
+
+        // Inertial holographic corner visor brackets (gently sway with head rotation!)
+        int m = 10;
+        int lx = m + ox, rx = sw - m + ox, ty = m + oy, by = sh - m + oy;
+        // Top-Left
+        ctx.fill(lx, ty, lx + 26, ty + 1, cyanSoft);
+        ctx.fill(lx, ty, lx + 1, ty + 18, cyanSoft);
+        // Top-Right
+        ctx.fill(rx - 26, ty, rx, ty + 1, cyanSoft);
+        ctx.fill(rx - 1, ty, rx, ty + 18, cyanSoft);
+        // Bottom-Left
+        ctx.fill(lx, by - 1, lx + 26, by, cyanSoft);
+        ctx.fill(lx, by - 18, lx + 1, by, cyanSoft);
+        // Bottom-Right
+        ctx.fill(rx - 26, by - 1, rx, by, cyanSoft);
+        ctx.fill(rx - 1, by - 18, rx, by, cyanSoft);
+
+        // Top-Center Telemetry Strip: Suit Name + Atmospheric / Low Earth Orbit Status
+        boolean inSpace = player.getEntityWorld().getRegistryKey().getValue().getPath().equals("low_orbit");
+        boolean highAlt = !inSpace && player.getY() >= 240.0;
+        String envTag = inSpace ? "LOW EARTH ORBIT · ZERO-G"
+            : (highAlt ? "UPPER ATMOSPHERE · RE-ENTRY READY"
+            : (suit.flightMode() == SuitData.FLIGHT_SUPERSONIC ? "MACH 3.2 · SUPERSONIC" : "STARK OS v9.0 · ONLINE"));
+        int envCol = inSpace ? 0xFF38BDF8 : (highAlt ? 0xFFF59E0B : (suit.flightMode() == SuitData.FLIGHT_SUPERSONIC ? 0xFF22D3EE : 0xCC7DD3FC));
+        int tw = tr.getWidth(envTag);
+        int tx = sw / 2 - tw / 2 + ox / 2;
+        int topBarY = 6 + oy / 2;
+        ctx.fill(tx - 8, topBarY - 2, tx + tw + 8, topBarY + 10, 0x66041222);
+        ctx.fill(tx - 8, topBarY - 2, tx + tw + 8, topBarY - 1, cyanSoft);
+        ctx.drawTextWithShadow(tr, envTag, tx, topBarY, envCol);
     }
 
     // --- 1. LEFT VERTICAL TAS / MSL ALTITUDE & SPEED TAPE (Avengers 2012 Style) ---

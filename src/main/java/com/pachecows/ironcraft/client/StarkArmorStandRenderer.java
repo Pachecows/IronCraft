@@ -93,9 +93,22 @@ public class StarkArmorStandRenderer implements BlockEntityRenderer<StarkArmorSt
         };
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(yaw));
 
-        // Glowing cyan holographic ring on the pedestal deck beneath the suit
+        // Hall of Armor Holographic Display Bay: floor spotlight ring, 4 corner light pillars, overhead ring & live vertical scan-beam!
+        long now = System.currentTimeMillis();
+        float scanY = 0.5f + ((float) (Math.sin(now * 0.0028) * 0.5 + 0.5)) * 27.0f;
         queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {
-            IronSuitMesh.octPrismY(entry, vc, 0f, 0f, -0.35f, -0.05f, 6.2f, glow, full);
+            // Recessed floor spotlight disc + outer halo
+            IronSuitMesh.octPrismY(entry, vc, 0f, 0f, -0.35f, -0.05f, 6.8f, glow, full);
+            IronSuitMesh.octPrismY(entry, vc, 0f, 0f, -0.10f, 0.25f, 4.4f, 0xE0F2FE, full);
+            // Overhead circular Hall-of-Armor gantry light ring
+            IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 28.2f, 29.2f, 7.2f, glow, full);
+            // 4 sleek vertical corner holographic bay columns
+            float[][] cols = {{-6.8f, -6.8f}, {6.8f, -6.8f}, {-6.8f, 6.8f}, {6.8f, 6.8f}};
+            for (float[] c : cols) {
+                IronSuitMesh.box(entry, vc, c[0] - 0.35f, 0f, c[1] - 0.35f, c[0] + 0.35f, 28.5f, c[1] + 0.35f, glow, 145, full);
+            }
+            // Live sweeping holographic diagnostic scanner ring
+            IronSuitMesh.octPrismY(entry, vc, 0f, 0f, scanY, scanY + 0.45f, 6.4f, 0x7DD3FC, full);
         });
 
         // Flip Y into BipedEntityModel space (Y+ down, origin at shoulders = 24/16 above feet)

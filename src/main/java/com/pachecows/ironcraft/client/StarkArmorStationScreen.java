@@ -219,18 +219,31 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
     protected void drawBackground(DrawContext ctx, float delta, int mouseX, int mouseY) {
         int l = this.x, t = this.y;
 
-        // Movie-style translucent holographic projection panel + live animated scan-beam!
-        ctx.fill(l - 2, t - 2, l + backgroundWidth + 2, t + backgroundHeight + 2, 0x2638BDF8);
-        ctx.fill(l, t, l + backgroundWidth, t + backgroundHeight, 0x7A041528);
+        // Movie-style translucent holographic glassmorphism panel + mouse-parallax Stark grid + live scan-beam!
+        int pxShift = (int) Math.max(-6, Math.min(6, (mouseX - (l + backgroundWidth / 2)) * 0.025));
+        int pyShift = (int) Math.max(-4, Math.min(4, (mouseY - (t + backgroundHeight / 2)) * 0.025));
+        ctx.fill(l - 4, t - 4, l + backgroundWidth + 4, t + backgroundHeight + 4, 0x1638BDF8);
+        ctx.fill(l - 2, t - 2, l + backgroundWidth + 2, t + backgroundHeight + 2, 0x2A38BDF8);
+        ctx.fill(l, t, l + backgroundWidth, t + backgroundHeight, 0x82031224);
+        // Subtle parallax blueprint grid lines
+        for (int gx = l + 16 + pxShift; gx < l + backgroundWidth - 4; gx += 24) {
+            ctx.fill(gx, t + 25, gx + 1, t + backgroundHeight - 2, 0x0D38BDF8);
+        }
+        for (int gy = t + 32 + pyShift; gy < t + backgroundHeight - 4; gy += 24) {
+            ctx.fill(l + 2, gy, l + backgroundWidth - 2, gy + 1, 0x0D38BDF8);
+        }
+        // Rotating Arc Reactor holographic watermark behind right panel
+        drawHoloRing(ctx, l + 238 + pxShift, t + 82 + pyShift, 44, 0x1E38BDF8);
+        drawHoloRing(ctx, l + 238 + pxShift, t + 82 + pyShift, 28, 0x2422D3EE);
         int sweepY = t + 4 + (int) ((System.currentTimeMillis() / 16L) % Math.max(1, backgroundHeight - 8));
         ctx.fill(l + 1, sweepY, l + backgroundWidth - 1, sweepY + 3, 0x2838BDF8);
         for (int sy = t + 4; sy < t + backgroundHeight; sy += 4) {
-            ctx.fill(l + 1, sy, l + backgroundWidth - 1, sy + 1, 0x0E38BDF8);
+            ctx.fill(l + 1, sy, l + backgroundWidth - 1, sy + 1, 0x0C38BDF8);
         }
-        ctx.fill(l + 1, t + 1, l + backgroundWidth - 1, t + 24, 0xCC071528);
+        ctx.fill(l + 1, t + 1, l + backgroundWidth - 1, t + 24, 0xCC06162B);
 
         // Glowing vector borders + chamfered Stark corners
-        drawBorder(ctx, l, t, backgroundWidth, backgroundHeight, 0x9938BDF8);
+        drawBorder(ctx, l, t, backgroundWidth, backgroundHeight, 0xAA38BDF8);
         ctx.fill(l, t, l + 20, t + 2, 0xFF38BDF8);
         ctx.fill(l + backgroundWidth - 20, t, l + backgroundWidth, t + 2, 0xFF38BDF8);
         ctx.fill(l, t + backgroundHeight - 2, l + 20, t + backgroundHeight, 0xFF38BDF8);
@@ -242,17 +255,25 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
         ctx.fill(l + 6, t + 28, l + 61, t + 134, 0x88071324);
         drawBorder(ctx, l + 6, t + 28, 55, 106, 0x4438BDF8);
 
-        // Center-Left 3D Holographic Chamber with rotating Stark HUD rings!
+        // Center-Left 3D Holographic Chamber with rotating Stark HUD rings & live vertical laser scanner!
         int chX = l + 65, chY = t + 28, chW = 72, chH = 106;
-        ctx.fill(chX, chY, chX + chW, chY + chH, 0xAA051020);
-        drawHoloRing(ctx, chX + chW / 2, chY + chH / 2 - 4, 28, 0x3338BDF8);
-        drawHoloRing(ctx, chX + chW / 2, chY + chH / 2 - 4, 19, 0x4422D3EE);
-        drawBorder(ctx, chX, chY, chW, chH, 0x6638BDF8);
-        ctx.fill(chX + 10, chY + chH - 12, chX + chW - 10, chY + chH - 10, 0xAA38BDF8);
+        ctx.fill(chX, chY, chX + chW, chY + chH, 0xAA040F1E);
+        drawHoloRing(ctx, chX + chW / 2, chY + chH / 2 - 4, 29, 0x3A38BDF8);
+        drawHoloRing(ctx, chX + chW / 2, chY + chH / 2 - 4, 20, 0x4C22D3EE);
+        int chScan = chY + 4 + (int) ((System.currentTimeMillis() / 22L) % (chH - 14));
+        ctx.fill(chX + 2, chScan, chX + chW - 2, chScan + 2, 0x4438BDF8);
+        drawBorder(ctx, chX, chY, chW, chH, 0x8838BDF8);
+        ctx.fill(chX + 8, chY + chH - 12, chX + chW - 8, chY + chH - 9, 0xCC38BDF8);
+        ctx.fill(chX + 16, chY + chH - 9, chX + chW - 16, chY + chH - 7, 0x88E0F2FE);
 
         if (this.client != null && this.client.player != null) {
+            // Smooth interactive turntable: gentle orbital showcase sweep blended with cursor look!
+            float turntableX = chX + chW / 2.0f + (float) Math.sin(System.currentTimeMillis() * 0.0014) * 34.0f;
+            boolean cursorInChamber = mouseX >= chX && mouseX <= chX + chW && mouseY >= chY && mouseY <= chY + chH;
+            float lookX = cursorInChamber ? (float) mouseX : turntableX;
+            float lookY = cursorInChamber ? (float) mouseY : (chY + chH * 0.42f);
             InventoryScreen.drawEntity(ctx, chX + 2, chY + 4, chX + chW - 2, chY + chH - 10,
-                32, 0.0625f, (float) mouseX, (float) mouseY, this.client.player);
+                32, 0.0625f, lookX, lookY, this.client.player);
         }
 
         for (Slot slot : this.handler.slots) {

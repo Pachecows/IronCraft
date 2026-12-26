@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.0.0] - 2026-12-26 — "NEXT-GEN VISUAL, PBR & HOLOGRAPHIC OVERHAUL"
+### Visual, 3D & UI Overhaul
+- **Procedural Studio-Lit 32×32 PBR Block Textures & 64×64 Armor Atlas:**
+  - Rebaked all **32 Stark block & ore textures** at 32×32 HD resolution with 3-point studio directional lighting, Blinn-Phong metallic specular highlights, micro-bevels, brushed titanium grain, ambient occlusion grooves, and glowing recessed cyan/amber/emerald LED channels.
+  - Upgraded `armor_panel.png` to a **64×64 studio-lit machined titanium plate** with subtle panel seams and micro-rivets so every 3D Iron Man suit gleams with realistic metallic shading.
+- **Living Animated 3D Machines & Hall of Armor Stands (`StarkMachineRenderer` & `StarkArmorStandRenderer`):**
+  - **Giant Arc Reactor:** Counter-rotating copper-gold induction turbine coils, 4 heavy containment struts, pulsing palladium core, and animated horizontal plasma arcs jumping across the core.
+  - **Particle Accelerator:** 4 orbiting high-speed emerald plasma packets racing around the 3×3 prism torus + pulsing incandescent New Element core.
+  - **Stark Defense Turret:** Redesigned twin-barrel railgun turret with armored red/gold housing, cooling collars, glowing optical eye, and top red sensor mast.
+  - **Stark Forcefield Generator:** Triple-axis counter-rotating gyroscopic energy rings around a vertical containment spire.
+  - **Stark Holo-Table:** Expanding live radar sweep ring, bobbing tactical markers, and detailed holographic Stark Tower silhouette.
+  - **Stark Armor Stand (Hall of Armor):** 4 glowing vertical holographic bay columns, overhead gantry light ring, recessed floor spotlight disc, and a live sweeping vertical diagnostic scanner ring.
+- **Cinematic MCU Visor HUD & 3D Radial Weapon Wheel (`JarvisHudOverlay` & `WeaponWheelScreen`):**
+  - Added curved peripheral MCU helmet visor framing with **smooth head-turn inertia** and a top-center **Stark OS v9.0 / Low Earth Orbit / Supersonic Telemetry Strip**.
+  - Upgraded the Spider-Man/Iron-Man radial **Weapon Wheel** to render **actual 3D sculpted weapon module items** inside every slice and inside the center holographic hub.
+- **Holographic Glassmorphism Stark OS Screens (`StarkArmorStationScreen` & `StarkFabricationScreen`):**
+  - Added **mouse-parallax holographic blueprint grids**, rotating Arc Reactor watermarks, glowing outer bloom, and an **interactive 3D Suit Turntable** with live vertical laser scanline inside the Armor Station chamber.
+- **Volumetric Flight & Combat VFX (`Attack3DRenderer`):**
+  - Added a real-time **3D Translucent Supersonic Mach Vapor Cone** + twin wingtip contrails when flying in Supersonic mode.
+  - Added a glowing **3D Orange-Gold Atmospheric Re-Entry Plasma Heat Shield** when traversing upper atmosphere / Low Earth Orbit (`Y >= 250`).
+  - Upgraded **Unibeam** with spiraling volumetric **double-helix plasma ribbons**.
+
 ## [8.5.0] - 2026-12-26 — "TITAN-CLASS 165x165 VERONICA SPACE STATION"
 ### Changed
 - **Scaled Veronica Orbital Space Station to True Titan-Class Proportions (`165×165` diameter × `124` blocks tall, ~95,000+ blocks!):**

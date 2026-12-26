@@ -87,49 +87,60 @@ public class WeaponWheelScreen extends Screen {
             ctx.fill(ox - 1, oy - 1, ox + 2, oy + 2, 0xFFFDE047);
         }
 
-        // Radial spokes & weapon nodes around the wheel
+        // Radial spokes & 3D weapon item nodes around the wheel
         for (int i = 0; i < count; i++) {
             SuitWeapon w = weapons.get(i);
             double spokeA = i * slice - slice * 0.5 - Math.PI / 2.0;
             drawRadialLine(ctx, cx, cy, spokeA, innerR, outerR, accentSoft);
 
             double nodeA = i * slice - Math.PI / 2.0;
-            float labelR = (innerR + outerR) * 0.53f;
-            int nx = cx + (int) Math.round(Math.cos(nodeA) * labelR);
-            int ny = cy + (int) Math.round(Math.sin(nodeA) * labelR);
+            float iconR = (innerR + outerR) * 0.52f;
+            int nx = cx + (int) Math.round(Math.cos(nodeA) * iconR);
+            int ny = cy + (int) Math.round(Math.sin(nodeA) * iconR);
 
             boolean sel = (i == hoveredIndex);
             long cdMs = JarvisHudOverlay.getCooldownRemainingMs(w.ordinal());
             String name = shortLabel(w);
             int tw = this.textRenderer.getWidth(name);
 
-            // Pill backdrop behind label
-            int px1 = nx - tw / 2 - 4, py1 = ny - 6;
-            int px2 = nx + tw / 2 + 4, py2 = ny + 6;
-            ctx.fill(px1, py1, px2, py2, sel ? 0xCC0A2A42 : 0x99040E1C);
+            // Holographic icon socket + actual 3D sculpted weapon item!
+            ctx.fill(nx - 10, ny - 13, nx + 10, ny + 7, sel ? 0xCC0A2A42 : 0x88040E1C);
             if (sel) {
-                ctx.fill(px1, py1, px2, py1 + 1, 0xFFFDE047);
-                ctx.fill(px1, py2 - 1, px2, py2, 0xFFFDE047);
+                ctx.fill(nx - 10, ny - 13, nx + 10, ny - 12, 0xFFFDE047);
+                ctx.fill(nx - 10, ny + 6, nx + 10, ny + 7, 0xFFFDE047);
             }
-            ctx.drawTextWithShadow(this.textRenderer, name, nx - tw / 2, ny - 4, sel ? 0xFFFFFFFF : 0xFFCBD5E1);
+            var modItem = com.pachecows.ironcraft.registry.ModItems.WEAPON_MODULES.get(w);
+            if (modItem != null) {
+                ctx.drawItem(new net.minecraft.item.ItemStack(modItem), nx - 8, ny - 11);
+            }
 
-            // Live per-weapon cooldown indicator below node
+            // Crisp label pill below the 3D icon
+            int px1 = nx - tw / 2 - 3, py1 = ny + 8;
+            int px2 = nx + tw / 2 + 3, py2 = ny + 18;
+            ctx.fill(px1, py1, px2, py2, sel ? 0xCC0A2A42 : 0x88040E1C);
+            ctx.drawTextWithShadow(this.textRenderer, name, nx - tw / 2, ny + 9, sel ? 0xFFFFFFFF : 0xFFCBD5E1);
+
+            // Live per-weapon cooldown indicator
             if (cdMs > 0) {
                 String cds = String.format("%.1fs", cdMs / 1000.0);
-                ctx.drawTextWithShadow(this.textRenderer, cds, nx - this.textRenderer.getWidth(cds) / 2, ny + 7, 0xFFF59E0B);
+                ctx.drawTextWithShadow(this.textRenderer, cds, nx - this.textRenderer.getWidth(cds) / 2, ny - 22, 0xFFF59E0B);
             }
         }
 
-        // Center Holographic Hub readout
+        // Center Holographic Hub readout + large focused 3D weapon preview!
         SuitWeapon focused = weapons.get(hoveredIndex);
         long focusedCd = JarvisHudOverlay.getCooldownRemainingMs(focused.ordinal());
         String hubTitle = shortLabel(focused).toUpperCase();
         String hubCost = focused.getEnergyCost() + " AE";
         String hubCd = focusedCd > 0 ? String.format("%.1fs", focusedCd / 1000.0) : "READY";
 
-        ctx.drawTextWithShadow(this.textRenderer, hubTitle, cx - this.textRenderer.getWidth(hubTitle) / 2, cy - 13, 0xFF7DD3FC);
-        ctx.drawTextWithShadow(this.textRenderer, hubCost, cx - this.textRenderer.getWidth(hubCost) / 2, cy - 2, 0xFFE2E8F0);
-        ctx.drawTextWithShadow(this.textRenderer, hubCd, cx - this.textRenderer.getWidth(hubCd) / 2, cy + 9,
+        var focusedItem = com.pachecows.ironcraft.registry.ModItems.WEAPON_MODULES.get(focused);
+        if (focusedItem != null) {
+            ctx.drawItem(new net.minecraft.item.ItemStack(focusedItem), cx - 8, cy - 26);
+        }
+        ctx.drawTextWithShadow(this.textRenderer, hubTitle, cx - this.textRenderer.getWidth(hubTitle) / 2, cy - 7, 0xFF7DD3FC);
+        ctx.drawTextWithShadow(this.textRenderer, hubCost, cx - this.textRenderer.getWidth(hubCost) / 2, cy + 4, 0xFFE2E8F0);
+        ctx.drawTextWithShadow(this.textRenderer, hubCd, cx - this.textRenderer.getWidth(hubCd) / 2, cy + 15,
             focusedCd > 0 ? 0xFFF97316 : 0xFF4ADE80);
 
         super.render(ctx, mouseX, mouseY, delta);
