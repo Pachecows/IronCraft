@@ -258,6 +258,13 @@ public class SuitCombatHandler {
         if (weapon == null || !weapon.isContinuous() || reactor == null) return;
         if (reactor.getTier().getTier() < weapon.getMinReactorTier() && !player.getAbilities().creativeMode) return;
 
+        // Strictly enforce per-weapon cooldown — holding or pressing fire can NEVER bypass weapon cooldown!
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
+        long now = world.getTime();
+        Map<SuitWeapon, Long> playerCds = COOLDOWNS.computeIfAbsent(player.getUuid(), k -> new EnumMap<>(SuitWeapon.class));
+        long readyAt = playerCds.getOrDefault(weapon, 0L);
+        if (now < readyAt) return;
+
         int tickCost = Math.max(18, Math.round(weapon.getEnergyCost() * 0.16f * suit.getAlloy().getEnergyCostMultiplier()
             * reactor.getWeaponEnergyMultiplier() * suit.getMasteryEnergyMultiplier()));
         if (!player.getAbilities().creativeMode && !reactor.canConsume(tickCost)) {
@@ -268,7 +275,14 @@ public class SuitCombatHandler {
             SuitHelper.setReactorData(player, reactor.consume(tickCost));
         }
 
-        ServerWorld world = (ServerWorld) player.getEntityWorld();
+        SuitEngineering.Report eng = SuitEngineering.analyze(suit, reactor);
+        float cdMult = (eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE) ? 0.80f : 1.0f)
+            * (reactor.hasMod(com.pachecows.ironcraft.reactor.ReactorMod.RAPID_CYCLER) ? 0.75f : 1.0f)
+            * (suit.hasAbility(SuitAbility.OMEGA_PROTOCOL) ? 0.70f : 1.0f);
+        int cdTicks = Math.max(2, Math.round(weapon.getCooldownTicks() * cdMult));
+        playerCds.put(weapon, now + cdTicks);
+        ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.WeaponCooldownPayload(weapon.ordinal(), cdTicks));
+
         float tickDamage = weapon.getBaseDamage() * 0.24f * reactor.getWeaponDamageMultiplier()
             * suit.getMasteryDamageMultiplier()
             * (suit.hasAbility(SuitAbility.GODBUSTER_OVERCLOCK) ? 1.40f : 1.0f);

@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.3] - 2026-12-26
+### Fixed
+- **Strict Weapon Cooldown Enforcement:** Fixed an issue where pressing or holding the fire key (`F`) on continuous weapons bypassed the per-weapon cooldown in `SuitCombatHandler.fireContinuousWeapon` and `IronCraftClient`. Both client and server now strictly block firing until the weapon's cooldown has fully elapsed.
+
+---
+
 ## [7.2.2] - 2026-12-26
 ### Changed
 - **Movie-Accurate Vibranium Kinetic Wave (`VIBRANIUM_WAVE`):**

@@ -156,12 +156,19 @@ public class IronCraftClient implements ClientModInitializer {
             }
 
             while (fireWeaponKey.wasPressed()) {
-                triggerWeaponDeploy();
-                ClientPlayNetworking.send(new SuitActionPayload(SuitActionPayload.ACTION_FIRE_WEAPON));
+                SuitData activeSuit = SuitHelper.getSuitData(client.player);
+                boolean onCooldown = activeSuit != null && activeSuit.getActiveWeapon() != null
+                    && JarvisHudOverlay.getCooldownRemainingMs(activeSuit.getActiveWeapon().ordinal()) > 0L;
+                if (!onCooldown) {
+                    triggerWeaponDeploy();
+                    ClientPlayNetworking.send(new SuitActionPayload(SuitActionPayload.ACTION_FIRE_WEAPON));
+                }
             }
             if (fireWeaponKey.isPressed()) {
                 SuitData activeSuit = SuitHelper.getSuitData(client.player);
-                if (activeSuit != null && activeSuit.getActiveWeapon() != null && activeSuit.getActiveWeapon().isContinuous()) {
+                boolean onCooldown = activeSuit != null && activeSuit.getActiveWeapon() != null
+                    && JarvisHudOverlay.getCooldownRemainingMs(activeSuit.getActiveWeapon().ordinal()) > 0L;
+                if (!onCooldown && activeSuit != null && activeSuit.getActiveWeapon() != null && activeSuit.getActiveWeapon().isContinuous()) {
                     triggerWeaponDeploy();
                     if (++continuousTickCounter >= 3) {
                         continuousTickCounter = 0;
