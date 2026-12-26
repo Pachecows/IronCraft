@@ -36,6 +36,7 @@ public class IronCraft implements ModInitializer {
         StarkStructureGenerator.register();
         ModNetworking.registerServer();
         SuitTickHandler.register();
+        com.pachecows.ironcraft.suit.JarvisChatHandler.register();
         VeronicaSatelliteManager.register();
         com.pachecows.ironcraft.reactor.PlayerReactorManager.register();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {

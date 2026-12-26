@@ -6,6 +6,18 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [4.0.0] - 2026-12-26
+### Added
+- **Interactive J.A.R.V.I.S. Chat Voice Assistant:** Type commands in chat (`jarvis status`, `jarvis scan`, `jarvis hand`, `jarvis wingman`, `jarvis formation`, `jarvis house party`, `jarvis recall`, `jarvis normal/fast/supersonic`) — J.A.R.V.I.S. responds with **6 new spoken voice clips** (18 total) and executes the protocol live.
+- **Real-Time Battle-Damage & Subsystem Diagnostics:** Individual armor pieces (Head, Torso/Arms, Legs, Boots) dynamically turn cyan/amber/flashing red on the Avengers HUD wireframe silhouette based on live durability, with 3D sparks & smoke trailing from damaged suits and J.A.R.V.I.S. voice warnings on heavy hits.
+- **Veronica Orbital Deep-Scanner (`jarvis scan` or Stark Holo-Table):** Sweeps a 3D cyan radar dome across the terrain and projects 15-second glowing 3D wireframe cubes highlighting Palladium/Vibranium ore clusters (cyan) and Stark/Villain structures (gold).
+- **Veronica Mid-Combat "Give Me a Hand" Emergency Pod (`Shift + X` or `jarvis hand`):** Slams an orbital replacement pod onto your position, blasting enemies away, fully repairing all 4 armor pieces to 100%, healing +6 hearts, and overcharging your personal Arc Reactor to 200%.
+- **Stark Hologram Command Table (`stark_holo_table`):** Projects a floating, rotating 3D holographic tactical map above the table; right-click for Orbital Scan & live tactical telemetry, `Shift + Right-click` to cycle Iron Legion formations.
+- **Iron Legion Tactical Flight Formations (`jarvis formation`):** Switch deployed House Party Sentries between **V-Formation Escort**, **Perimeter Guard**, and **Hunter-Killer**.
+- **Autonomous Wingman Suit (`Shift + C` or `jarvis wingman`):** Detach your worn custom suit as an airborne AI wingman that flies in formation, shoots targets, catches you if you fall, and re-equips on command.
+
+---
+
 ## [3.6.0] - 2026-12-26
 ### Added
 - **3 Flight Modes with Distinct 3D Animations (`Z` Key):**

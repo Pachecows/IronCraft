@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GGG", "CBC", "TCT"],
+  "key": {
+    "G": "minecraft:glass",
+    "C": "ironcraft:stark_circuit",
+    "B": "minecraft:beacon",
+    "T": "ironcraft:gold_titanium_ingot"
+  },
+  "result": { "id": "ironcraft:stark_holo_table", "count": 1 }
+}

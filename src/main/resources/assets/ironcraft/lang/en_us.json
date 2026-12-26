@@ -169,5 +169,7 @@
   "item.ironcraft.tech_module_phoenix_protocol": "Tech Module: Phoenix Revive Protocol",
   "item.ironcraft.tech_module_godbuster_overclock": "Tech Module: Godbuster Cosmic Overclock",
   "block.ironcraft.stark_supercharger": "Stark Arc Supercharger",
-  "item.ironcraft.stark_supercharger": "Stark Arc Supercharger"
+  "item.ironcraft.stark_supercharger": "Stark Arc Supercharger",
+  "block.ironcraft.stark_holo_table": "Stark Hologram Command Table",
+  "item.ironcraft.stark_holo_table": "Stark Hologram Command Table"
 }

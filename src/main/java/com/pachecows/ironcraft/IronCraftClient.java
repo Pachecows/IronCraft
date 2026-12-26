@@ -71,6 +71,7 @@ public class IronCraftClient implements ClientModInitializer {
         BlockEntityRendererFactories.register(ModBlockEntities.STARK_ARMOR_STAND, StarkArmorStandRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.VERONICA_LAUNCH_PAD, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.PARTICLE_ACCELERATOR, StarkMachineRenderer::new);
+        BlockEntityRendererFactories.register(ModBlockEntities.STARK_HOLO_TABLE, StarkMachineRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.SENTRY_SUIT, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.IRON_MONGER, IronSuitEntityRenderer::new);
@@ -112,6 +113,9 @@ public class IronCraftClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(com.pachecows.ironcraft.network.JarvisVoicePayload.ID, (payload, context) -> {
             context.client().execute(() -> com.pachecows.ironcraft.client.JarvisVoiceManager.play(payload.clipId()));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(com.pachecows.ironcraft.network.OrbitalScanPayload.ID, (payload, context) -> {
+            context.client().execute(() -> Attack3DRenderer.addOrbitalScan(payload));
         });
         WorldRenderEvents.AFTER_ENTITIES.register(Attack3DRenderer::render);
 

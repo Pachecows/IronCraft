@@ -28,6 +28,12 @@ public class ModBlockEntities {
         FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.PARTICLE_ACCELERATOR, pos, state), ModBlocks.PARTICLE_ACCELERATOR).build()
     );
 
+    public static final BlockEntityType<StarkMachineBlockEntity> STARK_HOLO_TABLE = Registry.register(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.of(IronCraft.MOD_ID, "stark_holo_table"),
+        FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.STARK_HOLO_TABLE, pos, state), ModBlocks.STARK_HOLO_TABLE).build()
+    );
+
     public static void register() {
         // Static initializer registers block entities
     }

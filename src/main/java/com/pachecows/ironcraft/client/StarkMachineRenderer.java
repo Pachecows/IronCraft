@@ -23,6 +23,7 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
     public static class MachineState extends BlockEntityRenderState {
         public boolean formed;
         public boolean isVeronicaPad;
+        public boolean isHoloTable;
     }
 
     public StarkMachineRenderer(BlockEntityRendererFactory.Context ctx) {}
@@ -39,10 +40,16 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         var bs = entity.getCachedState();
         if (bs.getBlock() instanceof VeronicaLaunchPadBlock) {
             state.isVeronicaPad = true;
+            state.isHoloTable = false;
             state.formed = bs.get(VeronicaLaunchPadBlock.FORMED);
         } else if (bs.getBlock() instanceof ParticleAcceleratorBlock) {
             state.isVeronicaPad = false;
+            state.isHoloTable = false;
             state.formed = bs.get(ParticleAcceleratorBlock.FORMED);
+        } else if (bs.getBlock() instanceof com.pachecows.ironcraft.block.StarkHoloTableBlock) {
+            state.isVeronicaPad = false;
+            state.isHoloTable = true;
+            state.formed = true;
         }
     }
 
@@ -57,7 +64,23 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         matrices.push();
         matrices.translate(0.5, 1.0, 0.5);
 
-        if (state.isVeronicaPad) {
+        if (state.isHoloTable) {
+            // --- FLOATING 3D STARK HOLOGRAM COMMAND MAP ---
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin));
+            queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {
+                // Cyan upward holographic projection cone + floating map disc
+                IronSuitMesh.frustum(entry, vc, -10.5f, -10.5f, 10.5f, 10.5f, -2.5f, -2.5f, 2.5f, 2.5f, 10.0f, 0.5f, 0x38BDF8, 80, full);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 9.5f, 10.3f, 11.5f, 0x38BDF8, full);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 10.3f, 10.9f, 7.0f, 0x22D3EE, full);
+                // Miniature holographic terrain & Stark Tower spire at center
+                IronSuitMesh.box(entry, vc, -1.2f, 10.5f, -1.2f, 1.2f, 19.0f, 1.2f, 0xE0F2FE, 210, full);
+                // Floating tactical blips (Cyan = Stands, Gold = Sentries, Red = Bosses)
+                IronSuitMesh.box(entry, vc, -6.5f, 12.0f, -4.0f, -5.0f, 13.5f, -2.5f, 0x38BDF8, 235, full);
+                IronSuitMesh.box(entry, vc, 5.0f, 13.0f, -5.0f, 6.5f, 14.5f, -3.5f, 0xFACC15, 235, full);
+                IronSuitMesh.box(entry, vc, -3.0f, 14.5f, 5.5f, -1.5f, 16.0f, 7.0f, 0xEF4444, 235, full);
+                IronSuitMesh.box(entry, vc, 4.5f, 11.8f, 4.5f, 6.0f, 13.3f, 6.0f, 0x4ADE80, 235, full);
+            });
+        } else if (state.isVeronicaPad) {
             // --- FULL 3D VERONICA ORBITAL LAUNCH TOWER + 3D ROCKET SATELLITE ---
             queue.submitCustom(matrices, IronSuitMesh.solidLayer(), (entry, vc) -> {
                 // Heavy launch gantry tower spine behind pad

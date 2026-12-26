@@ -181,6 +181,10 @@ public class SuitCombatHandler {
                 ModSounds.playShieldToggle(player.getEntityWorld(), player.getX(), player.getY(), player.getZ(), enabled);
             }
             case 4 -> {
+                if (player.isSneaking()) {
+                    JarvisChatHandler.toggleWingmanSuit(player);
+                    return;
+                }
                 if (!suit.hasAbility(SuitAbility.STEALTH_CLOAK)) {
                     player.sendMessage(Text.literal("Active Camouflage module not installed!").formatted(Formatting.RED), true);
                     return;
@@ -200,7 +204,13 @@ public class SuitCombatHandler {
                 player.getEntityWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.UI_BUTTON_CLICK.value(), SoundCategory.PLAYERS, 0.7f, enabled ? 1.8f : 1.0f);
             }
-            case 6 -> fireSuitUltimate(player, suit, reactor);
+            case 6 -> {
+                if (player.isSneaking()) {
+                    JarvisChatHandler.triggerVeronicaEmergencyPod(player);
+                } else {
+                    fireSuitUltimate(player, suit, reactor);
+                }
+            }
             case 8 -> fireContinuousWeapon(player, suit, reactor);
             case 9 -> {
                 SuitData next = suit.cycleFlightMode();

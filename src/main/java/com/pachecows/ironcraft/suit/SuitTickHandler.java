@@ -378,6 +378,19 @@ public class SuitTickHandler {
             }
         }
 
+        // 7b. Battle-Damage Visuals: damaged armor (<50% durability) emits live 3D sparks & smoke!
+        if (time % 10 == 0) {
+            EquipmentSlot[] dmgSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            for (EquipmentSlot slot : dmgSlots) {
+                ItemStack piece = player.getEquippedStack(slot);
+                if (piece.getItem() instanceof ModularArmorItem && piece.getMaxDamage() > 0 && piece.getDamage() > piece.getMaxDamage() * 0.5) {
+                    world.spawnParticles(ParticleTypes.SMOKE, player.getX(), player.getY() + 1.0, player.getZ(), 2, 0.25, 0.4, 0.25, 0.02);
+                    world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 2, 0.3, 0.4, 0.3, 0.06);
+                    break;
+                }
+            }
+        }
+
         // 7. Nanotech Auto-Repair
         if ((suit.hasAbility(SuitAbility.NANO_REPAIR) || suit.hasAbility(SuitAbility.SELF_REPAIR_II)
             || suit.getAlloy() == SuitAlloy.NANOTECH || suit.getAlloy() == SuitAlloy.SYMBIOTE_ENDO) && time % 40 == 0) {
@@ -530,6 +543,12 @@ public class SuitTickHandler {
                 player.sendMessage(Text.literal("J.A.R.V.I.S.: PHOENIX PROTOCOL ENGAGED! Lethal damage averted!").formatted(Formatting.GOLD), true);
                 return false;
             }
+        }
+
+        // Battle-Damage Voice Warning on heavy hits!
+        if (amount >= 6.0f && !player.getAbilities().creativeMode) {
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                new com.pachecows.ironcraft.network.JarvisVoicePayload("damage_warning"));
         }
 
         return true;

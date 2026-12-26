@@ -34,6 +34,25 @@ import java.util.UUID;
  * Follows its owner, hovers, and blasts nearby hostiles with 3D Repulsors & Micro-Missiles.
  */
 public class SentrySuitEntity extends PathAwareEntity {
+    public static final int FORM_V_ESCORT = 0;
+    public static final int FORM_PERIMETER = 1;
+    public static final int FORM_HUNTER = 2;
+    private static final java.util.Map<UUID, Integer> OWNER_FORMATIONS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static int cycleFormation(UUID owner) {
+        int next = (OWNER_FORMATIONS.getOrDefault(owner, 0) + 1) % 3;
+        OWNER_FORMATIONS.put(owner, next);
+        return next;
+    }
+
+    public static String getFormationName(int form) {
+        return switch (Math.floorMod(form, 3)) {
+            case FORM_PERIMETER -> "PERIMETER GUARD";
+            case FORM_HUNTER -> "HUNTER-KILLER";
+            default -> "V-FORMATION ESCORT";
+        };
+    }
+
     private UUID ownerId;
     private BlockPos homeStand;
     private int attackCooldown = 0;
@@ -82,13 +101,42 @@ public class SentrySuitEntity extends PathAwareEntity {
             world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.1, this.getZ(), 1, 0.15, 0.05, 0.15, 0.02);
         }
 
-        // Follow owner or orbit home stand
+        // Follow owner in Tactical Formation or orbit home stand!
         PlayerEntity owner = ownerId != null ? world.getPlayerByUuid(ownerId) : null;
-        Vec3d anchor = owner != null ? owner.getEntityPos().add(0, 2.2, 0)
-            : (homeStand != null ? Vec3d.ofCenter(homeStand).add(0, 2.0, 0) : this.getEntityPos());
+        int formation = ownerId != null ? OWNER_FORMATIONS.getOrDefault(ownerId, FORM_V_ESCORT) : FORM_PERIMETER;
 
-        // Find nearest hostile monster within 26 blocks
-        Box scan = Box.of(this.getEntityPos(), 52.0, 24.0, 52.0);
+        // Autonomous Wingman Auto-Rescue: if owner falls dangerously without a suit, fly onto them!
+        if (homeStand == null && owner instanceof net.minecraft.server.network.ServerPlayerEntity sp
+            && sp.fallDistance >= 9.0f && com.pachecows.ironcraft.suit.SuitHelper.getChestplate(sp).isEmpty()) {
+            if (equipOntoOwner(sp)) {
+                sp.fallDistance = 0f;
+                ModSounds.playSuitDeploy(world, sp.getX(), sp.getY(), sp.getZ());
+                sp.sendMessage(Text.literal("J.A.R.V.I.S.: Autonomous Wingman intercepted your fall!").formatted(Formatting.AQUA), true);
+                return;
+            }
+        }
+
+        Vec3d anchor;
+        if (formation == FORM_PERIMETER && homeStand != null) {
+            double ang = (this.age * 0.04) + (this.getId() % 6);
+            anchor = Vec3d.ofCenter(homeStand).add(Math.cos(ang) * 7.0, 2.5, Math.sin(ang) * 7.0);
+        } else if (owner != null) {
+            // V-Formation Escort offset behind and beside the owner!
+            Vec3d look = owner.getRotationVec(1.0f).multiply(1, 0, 1);
+            if (look.lengthSquared() < 0.01) look = new Vec3d(0, 0, 1);
+            look = look.normalize();
+            Vec3d right = look.crossProduct(new Vec3d(0, 1, 0)).normalize();
+            int slot = (this.getId() % 6) + 1;
+            double side = (slot % 2 == 0 ? 1.0 : -1.0) * (2.6 + (slot / 2) * 2.2);
+            double back = 2.4 + (slot / 2) * 2.0;
+            anchor = owner.getEntityPos().add(0, 2.2, 0).subtract(look.multiply(back)).add(right.multiply(side));
+        } else {
+            anchor = homeStand != null ? Vec3d.ofCenter(homeStand).add(0, 2.0, 0) : this.getEntityPos();
+        }
+
+        // Scan radius expands in Hunter-Killer formation!
+        double scanRange = formation == FORM_HUNTER ? 96.0 : (formation == FORM_PERIMETER ? 36.0 : 52.0);
+        Box scan = Box.of(this.getEntityPos(), scanRange, 28.0, scanRange);
         List<HostileEntity> hostiles = world.getEntitiesByClass(HostileEntity.class, scan, LivingEntity::isAlive);
         HostileEntity target = hostiles.isEmpty() ? null : hostiles.get(0);
 
@@ -122,6 +170,23 @@ public class SentrySuitEntity extends PathAwareEntity {
                 this.setVelocity(this.getVelocity().multiply(0.82).add(0, Math.sin(this.age * 0.1) * 0.015, 0));
             }
         }
+    }
+
+    public boolean equipOntoOwner(net.minecraft.server.network.ServerPlayerEntity player) {
+        if (ownerId != null && !ownerId.equals(player.getUuid())) return false;
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        for (int i = 0; i < 4; i++) {
+            ItemStack piece = this.getEquippedStack(slots[i]).copy();
+            if (!piece.isEmpty()) {
+                ItemStack prev = player.getEquippedStack(slots[i]).copy();
+                player.equipStack(slots[i], piece);
+                if (!prev.isEmpty() && !player.getInventory().insertStack(prev)) {
+                    player.dropItem(prev, false);
+                }
+            }
+        }
+        this.discard();
+        return true;
     }
 
     public void recallNow(PlayerEntity player) {

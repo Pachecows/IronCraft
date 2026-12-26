@@ -292,21 +292,27 @@ public class JarvisHudOverlay {
         ctx.drawTextWithShadow(tr, speedLabel, sw - tr.getWidth(speedLabel) - 10, rcy - 68, 0xFFE0F2FE);
         ctx.drawTextWithShadow(tr, "SUIT DIAGNOSTICS", sw - 106, rcy - 54, 0xCC7DD3FC);
 
-        // Mini Wireframe Iron Man Suit Silhouette inside the radial cluster!
+        // Mini Wireframe Iron Man Suit Silhouette with per-subsystem real-time Battle-Damage colors!
         int sx = sw - 46, sy = rcy - 24;
+        int headCol = pieceIntegrityColor(player.getEquippedStack(net.minecraft.entity.EquipmentSlot.HEAD), cyan, red);
+        int chestCol = pieceIntegrityColor(player.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST), cyan, red);
+        int legsCol = pieceIntegrityColor(player.getEquippedStack(net.minecraft.entity.EquipmentSlot.LEGS), cyan, red);
+        int bootsCol = pieceIntegrityColor(player.getEquippedStack(net.minecraft.entity.EquipmentSlot.FEET), cyan, red);
         // Head + glowing eyes
-        drawWireBox(ctx, sx - 5, sy, 10, 9, suitCol);
+        drawWireBox(ctx, sx - 5, sy, 10, 9, headCol);
         ctx.fill(sx - 3, sy + 3, sx - 1, sy + 5, 0xFFFFFFFF);
         ctx.fill(sx + 1, sy + 3, sx + 3, sy + 5, 0xFFFFFFFF);
         // Torso + glowing Arc Reactor core
-        drawWireBox(ctx, sx - 9, sy + 10, 18, 18, suitCol);
+        drawWireBox(ctx, sx - 9, sy + 10, 18, 18, chestCol);
         ctx.fill(sx - 2, sy + 14, sx + 2, sy + 18, energyPct < 0.2f ? red : 0xFFFFFFFF);
         // Shoulders & Arms
-        drawWireBox(ctx, sx - 15, sy + 10, 5, 16, suitCol);
-        drawWireBox(ctx, sx + 10, sy + 10, 5, 16, suitCol);
-        // Legs
-        drawWireBox(ctx, sx - 8, sy + 29, 6, 15, suitCol);
-        drawWireBox(ctx, sx + 2, sy + 29, 6, 15, suitCol);
+        drawWireBox(ctx, sx - 15, sy + 10, 5, 16, chestCol);
+        drawWireBox(ctx, sx + 10, sy + 10, 5, 16, chestCol);
+        // Thighs & Boots
+        drawWireBox(ctx, sx - 8, sy + 29, 6, 8, legsCol);
+        drawWireBox(ctx, sx + 2, sy + 29, 6, 8, legsCol);
+        drawWireBox(ctx, sx - 8, sy + 38, 6, 7, bootsCol);
+        drawWireBox(ctx, sx + 2, sy + 38, 6, 7, bootsCol);
 
         // RT Power & Suit Mastery beside silhouette
         int tx = sw - 118;
@@ -357,6 +363,15 @@ public class JarvisHudOverlay {
             }
             ctx.drawTextWithShadow(tr, labels[i], cx - tr.getWidth(labels[i]) / 2, y - 3, states[i] ? 0xFFFFFFFF : 0xFF64748B);
         }
+    }
+
+    private static int pieceIntegrityColor(net.minecraft.item.ItemStack stack, int cyan, int red) {
+        if (stack == null || stack.isEmpty()) return 0x66475569;
+        if (stack.getMaxDamage() <= 0) return cyan;
+        float pct = 1.0f - ((float) stack.getDamage() / stack.getMaxDamage());
+        if (pct < 0.35f) return ((System.currentTimeMillis() / 250L) % 2 == 0) ? red : 0xFFFF8800;
+        if (pct < 0.70f) return 0xFFF59E0B;
+        return cyan;
     }
 
     private static void drawWireBox(DrawContext ctx, int x, int y, int w, int h, int col) {

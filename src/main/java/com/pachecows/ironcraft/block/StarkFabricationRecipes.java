@@ -166,6 +166,8 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(Items.IRON_BLOCK, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.BEACON, 1))));
         r.add(new Recipe("block_supercharger", CAT_SUITS, "Stark Arc Supercharger", ModBlocks.STARK_SUPERCHARGER.asItem(), 1,
             List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.REDSTONE_BLOCK, 2), new Ingredient(Items.LIGHTNING_ROD, 2))));
+        r.add(new Recipe("block_holo_table", CAT_SUITS, "Stark Hologram Command Table", ModBlocks.STARK_HOLO_TABLE.asItem(), 1,
+            List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.GLASS, 4), new Ingredient(Items.BEACON, 1))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,
             List.of(new Ingredient(Items.IRON_INGOT, 6), new Ingredient(ModItems.STARK_CIRCUIT, 1), new Ingredient(Items.YELLOW_DYE, 1))));
         r.add(new Recipe("mb_thruster_vent", CAT_SUITS, "Orbital Exhaust Vent (x4)", ModBlocks.ORBITAL_THRUSTER_VENT.asItem(), 4,

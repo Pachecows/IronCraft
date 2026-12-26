@@ -36,6 +36,7 @@ public class ModItemGroups {
                 entries.add(ModBlocks.STARK_REINFORCED_GLASS);
                 entries.add(ModBlocks.STARK_LIGHT_PANEL);
                 entries.add(ModBlocks.STARK_SUPERCHARGER);
+                entries.add(ModBlocks.STARK_HOLO_TABLE);
                 entries.add(ModBlocks.PALLADIUM_ORE);
                 entries.add(ModBlocks.DEEPSLATE_PALLADIUM_ORE);
                 entries.add(ModBlocks.VIBRANIUM_ORE);

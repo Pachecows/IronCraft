@@ -148,12 +148,28 @@ public class Attack3DRenderer {
         draw3DCylinder(entry, vc, c001, c011, thickness, thickness, r, g, b, a);
     }
 
+    private static net.minecraft.util.math.BlockPos scanOrigin = null;
+    private static List<net.minecraft.util.math.BlockPos> scanOres = List.of();
+    private static List<net.minecraft.util.math.BlockPos> scanStructures = List.of();
+    private static long scanStartMs = 0L;
+    private static long scanEndMs = 0L;
+
+    public static void addOrbitalScan(com.pachecows.ironcraft.network.OrbitalScanPayload p) {
+        scanOrigin = p.origin();
+        scanOres = p.ores();
+        scanStructures = p.structures();
+        scanStartMs = System.currentTimeMillis();
+        scanEndMs = scanStartMs + 15000L;
+    }
+
     public static void render(WorldRenderContext context) {
         boolean empty;
         synchronized (EFFECTS) {
             synchronized (GANTRIES) {
-                boolean hasGhost = ghostCenter != null && System.currentTimeMillis() < ghostEndMs;
-                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost;
+                long tNow = System.currentTimeMillis();
+                boolean hasGhost = ghostCenter != null && tNow < ghostEndMs;
+                boolean hasScan = scanOrigin != null && tNow < scanEndMs;
+                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan;
             }
         }
         if (empty) return;
@@ -223,6 +239,21 @@ public class Attack3DRenderer {
                         draw3DRing(entry, vc, new Vec3d(bp.getX() + 0.5, bp.getY() + 0.5, bp.getZ() + 0.5), new Vec3d(0, 1, 0), 0.36f, 0.06f, gr, gg, gb, 190);
                     }
                 }
+            }
+        }
+
+        // Render Veronica Orbital Deep-Scan 3D Radar Dome & Glowing Ore/Structure Waypoints!
+        if (scanOrigin != null && now < scanEndMs) {
+            float sweep = Math.min(1.0f, (now - scanStartMs) / 2200.0f);
+            if (sweep < 1.0f) {
+                draw3DRing(entry, vc, Vec3d.ofCenter(scanOrigin).add(0, 0.5, 0), new Vec3d(0, 1, 0),
+                    1.0f + sweep * 36.0f, 0.35f, 56, 189, 248, (int) (210 * (1.0f - sweep)));
+            }
+            for (var ore : scanOres) {
+                draw3DWireCube(entry, vc, ore, 0.03f, 56, 189, 248, 220);
+            }
+            for (var st : scanStructures) {
+                draw3DWireCube(entry, vc, st, 0.035f, 250, 204, 21, 230);
             }
         }
 
