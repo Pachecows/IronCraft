@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [5.3.0] - 2026-12-26
+### Changed
+- **Complete Architectural Redesign of Every World Structure (`StarkStructureGenerator`):**
+  - **Stark Outposts, Research Labs & Orbital Vaults:** Replaced plain boxes with chamfered **octagonal sci-fi domes**, stepped glass skylight roofs, glowing floor runway strips, airlock entry frames, and roof comms antenna spires.
+  - **Stark Tower Skyscraper:** Redesigned into an iconic asymmetrical **MCU Avengers Tower silhouette** with a cantilevered overhanging Iron Man landing pad, tapered penthouse spire, glowing vertical cyan trims, and rooftop Giant Arc Reactor.
+  - **S.H.I.E.L.D. Sky-Helicarrier:** Sculpted double-deck aircraft carrier with a 3-layer armored underbelly keel, tapered bow, **4 outrigger turbine nacelle rings**, yellow runway stripes, and a starboard glass Command Bridge Island Tower with radar mast.
+  - **Ultron Prime's 500k End Mega Citadels:** Massive **octagonal floating war-citadel** with an inverted-pyramid obsidian keel underneath, 4 inward-curving **24-block jagged crimson spire buttresses**, and a **levitating crimson energy crystal** suspended above the throne dais.
+  - **Far-From-Spawn Boss Mega Fortresses:** Redesigned into chamfered octagonal citadels with stepped dome crowns and 4 corner bastion watchtowers.
+
+---
+
 ## [5.2.0] - 2026-12-26
 ### Added
 - **Ultron Prime's 4 Cardinal Mega Citadels in The End (`±500,000` blocks N/S/E/W):** Colossal 29×29 obsidian-titanium floating fortresses with 4 towering 22-block crimson spires, 4 Defense Turrets, a central Giant Arc Reactor, 2 Superchargers, 4 Legendary Vault Chests, and **Ultron Prime** at `(0, 72, ±500000)` and `(±500000, 72, 0)` in The End.

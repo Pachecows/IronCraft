@@ -28,16 +28,18 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * Generates Stark Industries structures, Landmarks, rare far-from-spawn Boss Mega Bases,
- * and Ultron Prime's 4 Cardinal Mega Citadels at 500,000 blocks in The End!
- * Throttled & spawn-safe so world loading stays instant.
+ * Generates sculpted sci-fi Marvel architecture:
+ * - Chamfered Octagonal Stark Domes (Supply Outpost, Research Lab, Orbital Vault)
+ * - Iconic MCU Stark Tower Skyscraper with cantilevered landing pad & spire
+ * - Sculpted Double-Deck S.H.I.E.L.D. Sky-Helicarrier with keel, 4 turbine nacelles & bridge island
+ * - Rare Far-From-Spawn Boss Mega Fortresses with bastions, domes, spires & pagodas
+ * - Ultron Prime's Colossal 29x29 Octagonal End Mega Citadels at ±500,000 blocks N/S/E/W!
  */
 public class StarkStructureGenerator {
     private record PendingBuild(ServerWorld world, BlockPos origin, int rarity, long seed) {}
     private static final Queue<PendingBuild> QUEUE = new ConcurrentLinkedQueue<>();
     private static final Set<BlockPos> BUILT_ULTRON_CITADELS = ConcurrentHashMap.newKeySet();
 
-    // Ultron Prime's 4 Cardinal Mega Citadel coordinates in The End (500,000 blocks in N, S, E, W!)
     private static final int ULTRON_DIST = 500_000;
     private static final int ULTRON_CHUNK = ULTRON_DIST >> 4; // 31250
 
@@ -63,7 +65,6 @@ public class StarkStructureGenerator {
             }
 
             if (world.getRegistryKey() != World.OVERWORLD) return;
-            // Skip initial spawn chunks so world creation / loading is instant!
             if (Math.abs(cp.x) <= 5 && Math.abs(cp.z) <= 5) return;
 
             long seed = world.getSeed() ^ (cp.x * 341873128712L) ^ (cp.z * 132897987541L);
@@ -96,7 +97,6 @@ public class StarkStructureGenerator {
             }
         });
 
-        // Process at most 1 queued structure every 4 ticks AFTER at least one player is in-world!
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTicks() % 4 != 0 || QUEUE.isEmpty() || server.getPlayerManager().getPlayerList().isEmpty()) return;
             PendingBuild task = QUEUE.poll();
@@ -117,54 +117,78 @@ public class StarkStructureGenerator {
         });
     }
 
+    /**
+     * 1. SCULPTED OCTAGONAL STARK SCI-FI DOME (Common Outpost / Rare Lab / Legendary Orbital Vault)
+     */
     private static void buildStructure(ServerWorld world, BlockPos origin, int rarity, Random rng) {
         if (!world.isChunkLoaded(origin)) return;
-        int half = rarity == 2 ? 4 : (rarity == 1 ? 3 : 2);
-        int height = rarity == 2 ? 5 : 4;
+        int r = rarity == 2 ? 6 : (rarity == 1 ? 5 : 4);
+        int h = rarity == 2 ? 6 : 5;
 
         BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState dark = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
         BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // Build clean Stark Industries bunker/lab shell
-        for (int dx = -half; dx <= half; dx++) {
-            for (int dz = -half; dz <= half; dz++) {
-                for (int dy = 0; dy <= height; dy++) {
+        // Chamfered octagonal footprint + stepped dome roof + glowing antenna spire!
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                int man = Math.abs(dx) + Math.abs(dz);
+                int maxOct = r * 2 - 2;
+                if (man > maxOct) continue;
+                boolean isShell = (Math.abs(dx) == r || Math.abs(dz) == r || man == maxOct);
+
+                // Solid foundation plinth beneath
+                world.setBlockState(origin.add(dx, -1, dz), dark, 2);
+                // Floor with glowing cyan runway cross
+                boolean runway = (dx == 0 || dz == 0) && Math.abs(dx) <= r - 2 && Math.abs(dz) <= r - 2;
+                world.setBlockState(origin.add(dx, 0, dz), isShell ? dark : (runway ? light : floor), 2);
+
+                for (int dy = 1; dy <= h; dy++) {
                     BlockPos p = origin.add(dx, dy, dz);
-                    boolean isEdgeX = Math.abs(dx) == half;
-                    boolean isEdgeZ = Math.abs(dz) == half;
-                    if (dy == 0) {
-                        world.setBlockState(p, (dx == 0 || dz == 0) ? light : floor, 2);
-                    } else if (dy == height) {
-                        world.setBlockState(p, (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) ? light : wall, 2);
-                    } else if (isEdgeX || isEdgeZ) {
-                        // Front doorway on -Z
-                        if (dz == -half && Math.abs(dx) <= 0 && (dy == 1 || dy == 2)) {
-                            world.setBlockState(p, air, 2);
-                        } else if (dy == 2 && !(isEdgeX && isEdgeZ)) {
-                            world.setBlockState(p, glass, 2);
-                        } else {
-                            world.setBlockState(p, wall, 2);
-                        }
+                    if (dy == h) {
+                        // Recessed inner dome skylight
+                        world.setBlockState(p, (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) ? glass : (isShell ? dark : wall), 2);
+                    } else if (isShell) {
+                        boolean door = (dz == -r && Math.abs(dx) <= 1 && dy <= 3);
+                        boolean pillar = (Math.abs(dx) == r && Math.abs(dz) == r - 2) || (Math.abs(dz) == r && Math.abs(dx) == r - 2);
+                        if (door) world.setBlockState(p, air, 2);
+                        else if (pillar) world.setBlockState(p, dark, 2);
+                        else if (dy == 2 || dy == 3) world.setBlockState(p, glass, 2);
+                        else world.setBlockState(p, wall, 2);
                     } else {
                         world.setBlockState(p, air, 2);
                     }
                 }
             }
         }
-
-        // Populate interior & rarity-scaled Stark loot chests!
-        BlockPos chestPos = origin.add(0, 1, half - 1);
-        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
-        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
-            fillLoot(chest, rarity, rng);
+        // Stepped Dome Cap + Sleek Stark Comms Antenna Spire on Roof!
+        for (int dx = -(r - 2); dx <= (r - 2); dx++) {
+            for (int dz = -(r - 2); dz <= (r - 2); dz++) {
+                if (Math.abs(dx) + Math.abs(dz) > (r - 2) * 2 - 1) continue;
+                boolean rim = Math.abs(dx) == r - 2 || Math.abs(dz) == r - 2;
+                world.setBlockState(origin.add(dx, h + 1, dz), rim ? dark : glass, 2);
+            }
+        }
+        for (int sy = 2; sy <= 6; sy++) {
+            world.setBlockState(origin.add(0, h + sy, 0), sy == 6 ? light : Blocks.IRON_BARS.getDefaultState(), 2);
         }
 
+        // Front airlock entry frame
+        world.setBlockState(origin.add(-2, 1, -r - 1), dark, 2);
+        world.setBlockState(origin.add(2, 1, -r - 1), dark, 2);
+        world.setBlockState(origin.add(-2, 2, -r - 1), light, 2);
+        world.setBlockState(origin.add(2, 2, -r - 1), light, 2);
+
+        // Interior equipment & rarity-scaled chests
+        BlockPos chestPos = origin.add(0, 1, r - 2);
+        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
+        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) fillLoot(chest, rarity, rng);
+
         if (rarity >= 1) {
-            // Rare & Legendary structures include a Stark Armor Stand with a pre-mounted suit!
-            BlockPos standPos = origin.add(-half + 1, 1, 0);
+            BlockPos standPos = origin.add(-(r - 2), 1, 0);
             world.setBlockState(standPos, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
             if (world.getBlockEntity(standPos) instanceof StarkArmorStandBlockEntity stand) {
                 SuitPreset[] pool = rarity == 2
@@ -173,17 +197,14 @@ public class StarkStructureGenerator {
                 ItemStack[] pieces = SuitHelper.createPresetSuit(pool[rng.nextInt(pool.length)]);
                 for (int i = 0; i < 4; i++) stand.setPiece(i, pieces[i]);
             }
-            world.setBlockState(origin.add(half - 1, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState(), 2);
-            world.setBlockState(origin.add(half - 1, 1, 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
+            world.setBlockState(origin.add(r - 2, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState(), 2);
+            world.setBlockState(origin.add(r - 2, 1, 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
         }
 
         if (rarity == 2) {
-            // Second Legendary Vault Chest + Villain Boss Guardian!
-            BlockPos chest2 = origin.add(1, 1, half - 1);
+            BlockPos chest2 = origin.add(1, 1, r - 2);
             world.setBlockState(chest2, Blocks.CHEST.getDefaultState(), 2);
-            if (world.getBlockEntity(chest2) instanceof ChestBlockEntity c2) {
-                fillLoot(c2, 2, rng);
-            }
+            if (world.getBlockEntity(chest2) instanceof ChestBlockEntity c2) fillLoot(c2, 2, rng);
             var bossType = switch (rng.nextInt(4)) {
                 case 0 -> ModEntities.ULTRON_PRIME;
                 case 1 -> ModEntities.IRON_MONGER;
@@ -198,172 +219,129 @@ public class StarkStructureGenerator {
         }
     }
 
-    private static void fillLoot(ChestBlockEntity chest, int rarity, Random rng) {
-        if (rarity == 0) {
-            // COMMON: Stark Supply Outpost
-            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(4)));
-            chest.setStack(1, new ItemStack(ModItems.PALLADIUM_INGOT, 2 + rng.nextInt(4)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_MARK_I));
-            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_I));
-            chest.setStack(4, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.REPULSOR)));
-            chest.setStack(5, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.FLIGHT)));
-            chest.setStack(6, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 2));
-        } else if (rarity == 1) {
-            // RARE: Stark Research Lab
-            chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 4 + rng.nextInt(5)));
-            chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 2 + rng.nextInt(3)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_VIBRANIUM));
-            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_II));
-            chest.setStack(4, new ItemStack(ModItems.MOD_SUPERCONDUCTOR));
-            chest.setStack(5, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.UNIBEAM)));
-            chest.setStack(6, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.ENERGY_SHIELD)));
-            chest.setStack(7, SuitHelper.createCapsule(SuitPreset.MARK_III));
-        } else {
-            // LEGENDARY: Stark Orbital Vault
-            chest.setStack(0, new ItemStack(ModItems.NANOTECH_CLUSTER, 3 + rng.nextInt(4)));
-            chest.setStack(1, new ItemStack(ModItems.URU_INGOT, 2 + rng.nextInt(3)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_QUANTUM));
-            chest.setStack(3, new ItemStack(ModItems.MOD_VIBRANIUM_MATRIX));
-            chest.setStack(4, new ItemStack(ModItems.MOD_MAKLUAN_AMPLIFIER));
-            chest.setStack(5, new ItemStack(ModItems.VERONICA_BEACON));
-            chest.setStack(6, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.ORBITAL_STRIKE)));
-            chest.setStack(7, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.QUANTUM_PHASE)));
-            chest.setStack(8, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
-        }
-    }
-
     /**
-     * Generates 3 Natural Marvel Villain Bases in the Overworld:
-     * 0 = A.I.M. / Whiplash Tech Bunker (Whiplash or Crimson Dynamo)
-     * 1 = Ten Rings Ancient Temple (The Mandarin)
-     * 2 = Ultron Vibranium Foundry (Ultron Prime or Titanium Man)
+     * 2. ICONIC MCU STARK TOWER SKYSCRAPER (Tapered glass spire + cantilevered Iron Man landing pad!)
      */
-    private static void buildVillainBase(ServerWorld world, BlockPos origin, int type, Random rng) {
-        if (!world.isChunkLoaded(origin)) return;
-        int half = 4, height = 5;
-        BlockState wall = switch (type) {
-            case 0 -> ModBlocks.STARK_FLOOR_TILE.getDefaultState();
-            case 1 -> Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState();
-            default -> Blocks.DEEPSLATE_TILES.getDefaultState();
-        };
-        BlockState accent = switch (type) {
-            case 0 -> ModBlocks.ACCELERATOR_COIL.getDefaultState();
-            case 1 -> Blocks.GOLD_BLOCK.getDefaultState();
-            default -> Blocks.REDSTONE_BLOCK.getDefaultState();
-        };
-        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
-        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
-        BlockState air = Blocks.AIR.getDefaultState();
-
-        for (int dx = -half; dx <= half; dx++) {
-            for (int dz = -half; dz <= half; dz++) {
-                for (int dy = 0; dy <= height; dy++) {
-                    BlockPos p = origin.add(dx, dy, dz);
-                    boolean isEdgeX = Math.abs(dx) == half;
-                    boolean isEdgeZ = Math.abs(dz) == half;
-                    if (dy == 0) {
-                        world.setBlockState(p, (Math.abs(dx) == 2 && Math.abs(dz) == 2) ? accent : floor, 2);
-                    } else if (dy == height) {
-                        world.setBlockState(p, (dx == 0 && dz == 0) ? light : wall, 2);
-                    } else if (isEdgeX || isEdgeZ) {
-                        if (dz == -half && Math.abs(dx) <= 1 && dy <= 3) {
-                            world.setBlockState(p, air, 2);
-                        } else if (isEdgeX && isEdgeZ) {
-                            world.setBlockState(p, accent, 2);
-                        } else {
-                            world.setBlockState(p, wall, 2);
-                        }
-                    } else {
-                        world.setBlockState(p, air, 2);
-                    }
-                }
-            }
-        }
-
-        // Villain Loot Chest + Supercharger
-        BlockPos chestPos = origin.add(0, 1, half - 1);
-        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
-        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
-            fillLoot(chest, type == 0 ? 1 : 2, rng);
-        }
-        world.setBlockState(origin.add(-half + 1, 1, half - 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
-
-        // Spawn Villain Boss Guardian!
-        var bossType = switch (type) {
-            case 0 -> rng.nextBoolean() ? ModEntities.WHIPLASH : ModEntities.CRIMSON_DYNAMO;
-            case 1 -> ModEntities.MANDARIN;
-            default -> rng.nextBoolean() ? ModEntities.ULTRON_PRIME : ModEntities.TITANIUM_MAN;
-        };
-        var boss = bossType.create(world, SpawnReason.STRUCTURE);
-        if (boss != null) {
-            boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 0.5, 0f, 0f);
-            world.spawnEntity(boss);
-        }
-    }
-
-    /** Landmark 1: Stark Tower Skyscraper with Roof Landing Pad, Giant Arc Reactor & Defense Turrets! */
     private static void buildStarkTower(ServerWorld world, BlockPos origin, Random rng) {
         if (!world.isChunkLoaded(origin)) return;
         BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState dark = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
         BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        int half = 4, height = 18;
-        for (int dy = 0; dy <= height; dy++) {
-            for (int dx = -half; dx <= half; dx++) {
-                for (int dz = -half; dz <= half; dz++) {
+        // Lower chamfered tower (y = 0..12, radius 5)
+        for (int dy = 0; dy <= 12; dy++) {
+            for (int dx = -5; dx <= 5; dx++) {
+                for (int dz = -5; dz <= 5; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) > 8) continue;
+                    boolean edge = Math.abs(dx) == 5 || Math.abs(dz) == 5 || Math.abs(dx) + Math.abs(dz) == 8;
                     BlockPos p = origin.add(dx, dy, dz);
-                    boolean edge = Math.abs(dx) == half || Math.abs(dz) == half;
-                    if (dy == 0 || dy == 6 || dy == 12 || dy == height) {
-                        world.setBlockState(p, (dx == 0 && dz == 0) ? light : floor, 2);
+                    if (dy == 0 || dy == 6 || dy == 12) {
+                        world.setBlockState(p, edge ? dark : ((dx == 0 || dz == 0) ? light : floor), 2);
                     } else if (edge) {
-                        if (dy <= 3 && dz == -half && Math.abs(dx) <= 1) world.setBlockState(p, air, 2);
-                        else world.setBlockState(p, (Math.abs(dx) == half && Math.abs(dz) == half) ? wall : glass, 2);
+                        if (dy <= 3 && dz == -5 && Math.abs(dx) <= 1) world.setBlockState(p, air, 2);
+                        else if (dx == 0 || dz == 0) world.setBlockState(p, light, 2);
+                        else world.setBlockState(p, (Math.abs(dx) == 5 && Math.abs(dz) == 3) ? wall : glass, 2);
                     } else {
                         world.setBlockState(p, air, 2);
                     }
                 }
             }
         }
-        // Roof Giant Arc Reactor, Holo-Table, Defense Turrets & Legendary Vault Chest!
-        world.setBlockState(origin.add(0, height + 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
-        world.setBlockState(origin.add(-3, height + 1, -3), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
-        world.setBlockState(origin.add(3, height + 1, 3), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        // Cantilevered Iron Man Landing Pad jutting out on -Z at Y=12!
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -7; dz <= -5; dz++) {
+                boolean rim = Math.abs(dx) == 3 || dz == -7;
+                world.setBlockState(origin.add(dx, 12, dz), rim ? light : floor, 2);
+            }
+        }
+        // Tapered Upper Penthouse Spire (y = 13..22, offset slightly +Z like Avengers Tower!)
+        for (int dy = 13; dy <= 22; dy++) {
+            int rad = dy > 18 ? 2 : 3;
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dz = -rad + 1; dz <= rad + 1; dz++) {
+                    boolean edge = Math.abs(dx) == rad || dz == -rad + 1 || dz == rad + 1;
+                    BlockPos p = origin.add(dx, dy, dz);
+                    if (dy == 18 || dy == 22) world.setBlockState(p, edge ? wall : floor, 2);
+                    else if (edge) world.setBlockState(p, (dx == 0) ? light : glass, 2);
+                    else world.setBlockState(p, air, 2);
+                }
+            }
+        }
+        // Glowing Spire Pinnacle + Roof Giant Arc Reactor & Turrets!
+        for (int sy = 23; sy <= 28; sy++) world.setBlockState(origin.add(0, sy, 1), sy == 28 ? light : Blocks.IRON_BARS.getDefaultState(), 2);
+        world.setBlockState(origin.add(0, 13, -3), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
+        world.setBlockState(origin.add(-3, 13, -6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(3, 13, -6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
         world.setBlockState(origin.add(0, 1, 2), ModBlocks.STARK_HOLO_TABLE.getDefaultState(), 2);
         BlockPos chestPos = origin.add(0, 1, 3);
         world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
         if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) fillLoot(chest, 2, rng);
     }
 
-    /** Landmark 2: S.H.I.E.L.D. Sky-Helicarrier Floating Flight Deck (Y = 142)! */
+    /**
+     * 3. SCULPTED S.H.I.E.L.D. SKY-HELICARRIER (Keel hull, pointed bow, 4 turbine pods & bridge island!)
+     */
     private static void buildShieldHelicarrier(ServerWorld world, BlockPos origin, Random rng) {
         if (!world.isChunkLoaded(origin)) return;
         BlockState deck = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState hull = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
         BlockState trim = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        BlockState stripe = Blocks.YELLOW_CONCRETE.getDefaultState();
 
-        for (int dx = -5; dx <= 5; dx++) {
-            for (int dz = -6; dz <= 6; dz++) {
-                boolean rim = Math.abs(dx) == 5 || Math.abs(dz) == 6;
-                world.setBlockState(origin.add(dx, 0, dz), rim ? trim : (dx == 0 ? light : deck), 2);
+        // Tapered flight deck + 3-layer armored underbelly keel
+        for (int dz = -6; dz <= 6; dz++) {
+            int halfW = Math.abs(dz) >= 5 ? 3 : 4;
+            for (int dx = -halfW; dx <= halfW; dx++) {
+                boolean rim = Math.abs(dx) == halfW || Math.abs(dz) == 6;
+                world.setBlockState(origin.add(dx, 0, dz), rim ? trim : (dx == 0 ? (dz % 2 == 0 ? stripe : light) : deck), 2);
+                if (Math.abs(dx) <= halfW - 1 && Math.abs(dz) <= 5) {
+                    world.setBlockState(origin.add(dx, -1, dz), hull, 2);
+                }
+                if (Math.abs(dx) <= Math.max(1, halfW - 2) && Math.abs(dz) <= 4) {
+                    world.setBlockState(origin.add(dx, -2, dz), (dx == 0 && dz % 3 == 0) ? light : hull, 2);
+                }
             }
         }
-        // 4 Corner glowing turbine rings + 2 Defense Turrets + Legendary Loot Chest!
-        int[][] corners = {{-5, -5}, {5, -5}, {-5, 5}, {5, 5}};
-        for (int[] c : corners) world.setBlockState(origin.add(c[0], 0, c[1]), light, 2);
+        // 4 Distinct Outrigger Turbine Nacelle Rings!
+        int[][] turbines = {{-5, -3}, {5, -3}, {-5, 3}, {5, 3}};
+        for (int[] t : turbines) {
+            for (int ox = -1; ox <= 1; ox++) {
+                for (int oz = -1; oz <= 1; oz++) {
+                    boolean center = (ox == 0 && oz == 0);
+                    world.setBlockState(origin.add(t[0] + ox, 0, t[1] + oz), center ? light : hull, 2);
+                    world.setBlockState(origin.add(t[0] + ox, -1, t[1] + oz), center ? Blocks.IRON_BARS.getDefaultState() : trim, 2);
+                }
+            }
+        }
+        // Starboard Command Bridge Island Tower with glass viewports & radar mast!
+        for (int dy = 1; dy <= 5; dy++) {
+            for (int dx = 2; dx <= 4; dx++) {
+                for (int dz = -2; dz <= 1; dz++) {
+                    boolean edge = dx == 2 || dx == 4 || dz == -2 || dz == 1;
+                    if (dy == 5) world.setBlockState(origin.add(dx, dy, dz), trim, 2);
+                    else if (edge) world.setBlockState(origin.add(dx, dy, dz), (dy == 3 || dy == 4) ? glass : hull, 2);
+                }
+            }
+        }
+        world.setBlockState(origin.add(3, 6, 0), Blocks.IRON_BARS.getDefaultState(), 2);
+        world.setBlockState(origin.add(3, 7, 0), light, 2);
+
         world.setBlockState(origin.add(-3, 1, -4), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
-        world.setBlockState(origin.add(3, 1, 4), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(-3, 1, 4), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
         world.setBlockState(origin.add(0, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
-        BlockPos chestPos = origin.add(0, 1, 4);
+        BlockPos chestPos = origin.add(-1, 1, 3);
         world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
         if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) fillLoot(chest, 2, rng);
     }
 
     /**
-     * ULTRON PRIME'S MEGA CITADEL IN THE END (500,000 blocks N, S, E, W)!
-     * Colossal 29x29 floating obsidian-titanium fortress with 4 crimson spire towers, 4 turrets, 4 vault chests & Ultron Prime!
+     * 4. ULTRON PRIME'S COLOSSAL 29x29 OCTAGONAL END MEGA CITADEL (500,000 blocks N/S/E/W!)
+     * Inverted-pyramid floating keel, sweeping crimson buttress arches, 4 jagged 26-block spires, & levitating core!
      */
     private static void buildUltronEndMegaCitadel(ServerWorld world, BlockPos origin, Random rng) {
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
@@ -373,38 +351,74 @@ public class StarkStructureGenerator {
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // Massive 29x29 floating citadel platform + open-air arena walls
+        // Inverted-pyramid floating obsidian keel beneath the citadel (dy = -6..-1)
+        for (int dy = -6; dy <= -1; dy++) {
+            int rad = 14 + dy * 2;
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dz = -rad; dz <= rad; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) > rad * 2 - 4) continue;
+                    boolean core = (dx == 0 && dz == 0);
+                    world.setBlockState(origin.add(dx, dy, dz), core ? crimson : obsidian, 2);
+                }
+            }
+        }
+
+        // Octagonal Main Citadel War-Arena (radius 14) with elevated throne dais
         for (int dx = -14; dx <= 14; dx++) {
             for (int dz = -14; dz <= 14; dz++) {
-                boolean rim = Math.abs(dx) == 14 || Math.abs(dz) == 14;
-                boolean conduit = (dx == 0 || dz == 0) && Math.abs(dx) <= 12 && Math.abs(dz) <= 12;
-                world.setBlockState(origin.add(dx, -1, dz), obsidian, 2);
+                int man = Math.abs(dx) + Math.abs(dz);
+                if (man > 22) continue;
+                boolean rim = (Math.abs(dx) == 14 || Math.abs(dz) == 14 || man == 22);
+                boolean conduit = (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz)) && man <= 20;
                 world.setBlockState(origin.add(dx, 0, dz), rim ? obsidian : (conduit ? crimson : floor), 2);
-                for (int dy = 1; dy <= 12; dy++) {
-                    if (rim && dy <= 4 && Math.abs(dx) > 3 && Math.abs(dz) > 3) {
-                        world.setBlockState(origin.add(dx, dy, dz), dy == 4 ? crimson : wall, 2);
+                for (int dy = 1; dy <= 14; dy++) {
+                    if (rim && dy <= 5 && Math.abs(dx) > 3 && Math.abs(dz) > 3) {
+                        world.setBlockState(origin.add(dx, dy, dz), (dy == 5) ? crimson : wall, 2);
                     } else {
                         world.setBlockState(origin.add(dx, dy, dz), air, 2);
                     }
                 }
             }
         }
-        // 4 Colossal Corner Crimson Spire Towers (height 22) + Defense Turrets
-        int[][] spires = {{-12, -12}, {12, -12}, {-12, 12}, {12, 12}};
+
+        // 4 Towering Jagged Spire Buttresses curving inward toward a levitating crimson crystal core!
+        int[][] spires = {{-11, -11}, {11, -11}, {-11, 11}, {11, 11}};
         for (int[] s : spires) {
-            for (int dy = 1; dy <= 22; dy++) {
-                for (int ox = -1; ox <= 1; ox++) {
-                    for (int oz = -1; oz <= 1; oz++) {
+            int sx = s[0], sz = s[1];
+            int dirX = sx > 0 ? -1 : 1;
+            int dirZ = sz > 0 ? -1 : 1;
+            for (int dy = 1; dy <= 24; dy++) {
+                int shift = dy > 14 ? (dy - 14) / 2 : 0;
+                int cx = sx + dirX * shift;
+                int cz = sz + dirZ * shift;
+                int w = dy > 18 ? 0 : 1;
+                for (int ox = -w; ox <= w; ox++) {
+                    for (int oz = -w; oz <= w; oz++) {
                         boolean core = (ox == 0 && oz == 0);
-                        world.setBlockState(origin.add(s[0] + ox, dy, s[1] + oz), core ? crimson : wall, 2);
+                        world.setBlockState(origin.add(cx + ox, dy, cz + oz), core ? crimson : wall, 2);
                     }
                 }
             }
-            world.setBlockState(origin.add(s[0], 23, s[1]), light, 2);
-            world.setBlockState(origin.add(s[0] / 2, 1, s[1] / 2), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+            world.setBlockState(origin.add(sx + dirX * 5, 25, sz + dirZ * 5), light, 2);
+            world.setBlockState(origin.add(sx / 2, 1, sz / 2), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
         }
-        // Central Ultron Throne Core + 2 Superchargers + 4 Legendary Vault Chests!
-        world.setBlockState(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
+
+        // Levitating Crimson Energy Crystal suspended at Y + 18!
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dy = -2; dy <= 2; dy++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) <= 2) {
+                        world.setBlockState(origin.add(dx, 18 + dy, dz), (dx == 0 && dy == 0 && dz == 0) ? light : crimson, 2);
+                    }
+                }
+            }
+        }
+
+        // Central Raised Throne Dais + Giant Arc Reactor + 2 Superchargers + 4 Vault Chests
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            world.setBlockState(origin.add(dx, 1, dz), obsidian, 2);
+        }
+        world.setBlockState(origin.add(0, 2, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
         world.setBlockState(origin.add(-4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
         world.setBlockState(origin.add(4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
         int[][] chests = {{0, 10}, {0, -10}, {10, 0}, {-10, 0}};
@@ -413,21 +427,18 @@ public class StarkStructureGenerator {
             world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
             if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillLoot(ch, 2, rng);
         }
-        // Spawn Ultron Prime Boss!
         var ultron = ModEntities.ULTRON_PRIME.create(world, SpawnReason.STRUCTURE);
         if (ultron != null) {
-            ultron.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 2.0, origin.getZ() + 4.5, 0f, 0f);
+            ultron.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 2.0, origin.getZ() + 5.5, 0f, 0f);
             world.spawnEntity(ultron);
         }
     }
 
     /**
-     * Rare Far-From-Spawn Boss Mega Bases (>2,500 blocks from spawn):
-     * 0 = Iron Monger Foundry Fortress, 1 = Whiplash Arc Lab, 2 = Crimson Dynamo Reactor Complex,
-     * 3 = Titanium Man Missile Silo, 4 = Mandarin Ten Rings Mountain Citadel, 5 = Infinite Ultron Cosmic Nexus
+     * 5. RARE FAR-FROM-SPAWN BOSS MEGA FORTRESSES (Octagonal citadel + 4 corner bastion towers + stepped dome roof!)
      */
     private static void buildBossMegaBase(ServerWorld world, BlockPos origin, int bossPick, Random rng) {
-        int half = 7, height = 9;
+        int r = 7, h = 8;
         BlockState wall = switch (bossPick) {
             case 0 -> ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
             case 1 -> ModBlocks.STARK_FLOOR_TILE.getDefaultState();
@@ -445,22 +456,27 @@ public class StarkStructureGenerator {
             default -> Blocks.GOLD_BLOCK.getDefaultState();
         };
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        for (int dx = -half; dx <= half; dx++) {
-            for (int dz = -half; dz <= half; dz++) {
-                for (int dy = 0; dy <= height; dy++) {
+        // Chamfered Octagonal Boss Fortress
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                int man = Math.abs(dx) + Math.abs(dz);
+                if (man > r * 2 - 3) continue;
+                boolean isShell = (Math.abs(dx) == r || Math.abs(dz) == r || man == r * 2 - 3);
+                world.setBlockState(origin.add(dx, -1, dz), wall, 2);
+                world.setBlockState(origin.add(dx, 0, dz), (Math.abs(dx) == 3 || Math.abs(dz) == 3) ? accent : floor, 2);
+
+                for (int dy = 1; dy <= h; dy++) {
                     BlockPos p = origin.add(dx, dy, dz);
-                    boolean edgeX = Math.abs(dx) == half;
-                    boolean edgeZ = Math.abs(dz) == half;
-                    if (dy == 0) {
-                        world.setBlockState(p, (Math.abs(dx) == 3 || Math.abs(dz) == 3) ? accent : floor, 2);
-                    } else if (dy == height) {
-                        world.setBlockState(p, (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) ? light : wall, 2);
-                    } else if (edgeX || edgeZ) {
-                        if (dz == -half && Math.abs(dx) <= 1 && dy <= 4) world.setBlockState(p, air, 2);
-                        else if (edgeX && edgeZ) world.setBlockState(p, accent, 2);
+                    if (dy == h) {
+                        world.setBlockState(p, (Math.abs(dx) <= 2 && Math.abs(dz) <= 2) ? glass : (isShell ? accent : wall), 2);
+                    } else if (isShell) {
+                        boolean gate = (dz == -r && Math.abs(dx) <= 1 && dy <= 4);
+                        if (gate) world.setBlockState(p, air, 2);
+                        else if (dy == 3 || dy == 4) world.setBlockState(p, (dx == 0 || dz == 0) ? accent : glass, 2);
                         else world.setBlockState(p, wall, 2);
                     } else {
                         world.setBlockState(p, air, 2);
@@ -468,12 +484,27 @@ public class StarkStructureGenerator {
                 }
             }
         }
-        // Roof corner turrets + interior Giant Arc Reactor + 2 Legendary Vault Chests!
-        world.setBlockState(origin.add(-half + 1, height + 1, -half + 1), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
-        world.setBlockState(origin.add(half - 1, height + 1, half - 1), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        // Stepped Dome Crown + 4 Corner Bastion Watchtowers!
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                if (Math.abs(dx) + Math.abs(dz) > 6) continue;
+                world.setBlockState(origin.add(dx, h + 1, dz), (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) ? light : accent, 2);
+            }
+        }
+        int[][] bastions = {{-5, -5}, {5, -5}, {-5, 5}, {5, 5}};
+        for (int[] b : bastions) {
+            for (int dy = 1; dy <= h + 4; dy++) {
+                world.setBlockState(origin.add(b[0], dy, b[1]), dy % 3 == 0 ? accent : wall, 2);
+            }
+            world.setBlockState(origin.add(b[0], h + 5, b[1]), light, 2);
+        }
+
+        // Defense Turrets + Giant Arc Reactor + 2 Legendary Vault Chests
+        world.setBlockState(origin.add(-4, h + 2, 0), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(4, h + 2, 0), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
         world.setBlockState(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
         for (int cx : new int[]{-2, 2}) {
-            BlockPos cp = origin.add(cx, 1, half - 1);
+            BlockPos cp = origin.add(cx, 1, r - 2);
             world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
             if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillLoot(ch, 2, rng);
         }
@@ -490,6 +521,37 @@ public class StarkStructureGenerator {
         if (boss != null) {
             boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.5, origin.getZ() + 3.5, 0f, 0f);
             world.spawnEntity(boss);
+        }
+    }
+
+    private static void fillLoot(ChestBlockEntity chest, int rarity, Random rng) {
+        if (rarity == 0) {
+            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(4)));
+            chest.setStack(1, new ItemStack(ModItems.PALLADIUM_INGOT, 2 + rng.nextInt(4)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_MARK_I));
+            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_I));
+            chest.setStack(4, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.REPULSOR)));
+            chest.setStack(5, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.FLIGHT)));
+            chest.setStack(6, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 2));
+        } else if (rarity == 1) {
+            chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 4 + rng.nextInt(5)));
+            chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 2 + rng.nextInt(3)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_VIBRANIUM));
+            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_II));
+            chest.setStack(4, new ItemStack(ModItems.MOD_SUPERCONDUCTOR));
+            chest.setStack(5, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.UNIBEAM)));
+            chest.setStack(6, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.ENERGY_SHIELD)));
+            chest.setStack(7, SuitHelper.createCapsule(SuitPreset.MARK_III));
+        } else {
+            chest.setStack(0, new ItemStack(ModItems.NANOTECH_CLUSTER, 3 + rng.nextInt(4)));
+            chest.setStack(1, new ItemStack(ModItems.URU_INGOT, 2 + rng.nextInt(3)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_QUANTUM));
+            chest.setStack(3, new ItemStack(ModItems.MOD_VIBRANIUM_MATRIX));
+            chest.setStack(4, new ItemStack(ModItems.MOD_MAKLUAN_AMPLIFIER));
+            chest.setStack(5, new ItemStack(ModItems.VERONICA_BEACON));
+            chest.setStack(6, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.ORBITAL_STRIKE)));
+            chest.setStack(7, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.QUANTUM_PHASE)));
+            chest.setStack(8, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
         }
     }
 }
