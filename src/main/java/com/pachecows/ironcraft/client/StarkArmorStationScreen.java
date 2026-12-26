@@ -297,9 +297,22 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
         } else if (activeTab == TAB_DESIGN) {
             if (suit != null) {
                 SuitAlloy alloy = suit.getAlloy();
+                var eng = com.pachecows.ironcraft.suit.SuitEngineering.analyze(suit, reactor);
+                int gradeCol = eng.combatGrade().startsWith("S") ? 0xFFFACC15 : (eng.combatGrade().equals("A") ? 0xFF38BDF8 : 0xFF94A3B8);
                 ctx.drawTextWithShadow(this.textRenderer,
-                    alloy.getDisplayName() + " · " + suit.getScale().getDisplayName().split(" ")[0],
-                    px + 2, t + 47, 0xFF7DD3FC);
+                    alloy.getDisplayName().split(" ")[0] + " · " + eng.weightClass() + " · [" + eng.combatGrade() + "]",
+                    px + 2, t + 45, gradeCol);
+
+                // Live Power Budget Bar (MW) & Active Synergies!
+                String pwrText = "PWR " + eng.powerUsedMw() + "/" + eng.powerBudgetMw() + "MW" + (eng.isOverloaded() ? "!" : "");
+                ctx.drawTextWithShadow(this.textRenderer, pwrText, px + 2, t + 55, eng.isOverloaded() ? 0xFFEF4444 : 0xFF4ADE80);
+                if (!eng.synergies().isEmpty()) {
+                    var s0 = eng.synergies().get(0);
+                    String synTxt = "★ " + s0.label + (eng.synergies().size() > 1 ? " +" + (eng.synergies().size() - 1) : "");
+                    ctx.drawTextWithShadow(this.textRenderer, synTxt, px + 96, t + 55, 0xFF000000 | s0.color);
+                } else {
+                    ctx.drawTextWithShadow(this.textRenderer, "No Synergy", px + 132, t + 55, 0xFF64748B);
+                }
 
                 // Custom RGB Paint Mixer Box
                 ctx.fill(px, t + 80, px + 190, t + 135, 0x88071324);

@@ -34,6 +34,10 @@ public class SuitTickHandler {
     private static final Map<UUID, Long> BLINK_COOLDOWNS = new HashMap<>();
     private static final Set<UUID> IN_STRATOSPHERE = new HashSet<>();
     private static final Map<UUID, Long> SKY_DOCK_COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, Float> MACH_RAMP = new HashMap<>();
+    private static final Map<UUID, Integer> THRUSTER_HEAT = new HashMap<>();
+    private static final Set<UUID> BROKE_MACH = new HashSet<>();
+    private static final Set<UUID> FAST_DIVE_FLAG = new HashSet<>();
 
     public static void clearPalladiumToxicity(UUID playerId) {
         PALLADIUM_TOXICITY.remove(playerId);
@@ -179,32 +183,90 @@ public class SuitTickHandler {
             MANAGED_FLIERS.add(player.getUuid());
 
             if (player.getAbilities().flying) {
+                SuitEngineering.Report eng = SuitEngineering.analyze(suit, reactor);
                 int mode = Math.floorMod(suit.flightMode(), 3);
                 boolean sprinting = player.isSprinting();
                 if (sprinting && mode == SuitData.FLIGHT_NORMAL) mode = SuitData.FLIGHT_FAST;
 
-                int drain = mode == SuitData.FLIGHT_SUPERSONIC ? 10 : (mode == SuitData.FLIGHT_FAST ? 5 : 2);
-                if (!creative && time % 2 == 0) {
-                    reactor = reactor.consume(drain);
-                    SuitHelper.setReactorData(player, reactor);
-                }
-                boolean hasBoostTech = suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER);
-                if (mode == SuitData.FLIGHT_FAST || mode == SuitData.FLIGHT_SUPERSONIC) {
-                    Vec3d look = player.getRotationVec(1.0f).normalize();
-                    Vec3d vel = player.getVelocity();
-                    double targetSpeed = mode == SuitData.FLIGHT_SUPERSONIC
-                        ? (hasBoostTech ? 2.45 : 2.10)
-                        : (hasBoostTech ? 1.45 : 1.20);
-                    double lerpFactor = mode == SuitData.FLIGHT_SUPERSONIC ? 0.36 : 0.24;
-                    if (sprinting || mode == SuitData.FLIGHT_SUPERSONIC) {
-                        player.setVelocity(vel.lerp(look.multiply(targetSpeed), lerpFactor));
-                        player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                // Track fast downward dive for Superhero 3-Point Landing!
+                if (player.getVelocity().y < -0.68) FAST_DIVE_FLAG.add(player.getUuid());
+
+                // Emergency Air-Brake (Sneak while flying fast/supersonic!)
+                if (player.isSneaking() && player.getVelocity().horizontalLength() > 0.55) {
+                    Vec3d braked = player.getVelocity().multiply(0.45);
+                    player.setVelocity(braked);
+                    player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                    MACH_RAMP.put(player.getUuid(), 0.0f);
+                    BROKE_MACH.remove(player.getUuid());
+                    world.spawnParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.8, player.getZ(), 5, 0.35, 0.35, 0.35, 0.05);
+                    if (time % 6 == 0) {
+                        world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                            SoundEvents.BLOCK_IRON_TRAPDOOR_CLOSE, SoundCategory.PLAYERS, 0.6f, 1.7f);
                     }
-                    // Supersonic Mach Vapor Cone Rings!
-                    if (mode == SuitData.FLIGHT_SUPERSONIC && time % 6 == 0) {
-                        SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
-                            player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(1.5)),
-                            0xE0F2FE, 6);
+                } else {
+                    int drain = mode == SuitData.FLIGHT_SUPERSONIC ? 10 : (mode == SuitData.FLIGHT_FAST ? 5 : 2);
+                    if (eng.isOverloaded()) drain = Math.round(drain * 1.25f);
+                    if (!creative && time % 2 == 0) {
+                        reactor = reactor.consume(drain);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+
+                    boolean hasBoostTech = suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER);
+                    boolean heatImmune = suit.getAlloy() == SuitAlloy.PROMETHIUM || suit.getAlloy() == SuitAlloy.MYSTERIUM || suit.hasAbility(SuitAbility.HYDRO_THRUSTERS);
+                    int heat = THRUSTER_HEAT.getOrDefault(player.getUuid(), 0);
+
+                    if (mode == SuitData.FLIGHT_FAST || mode == SuitData.FLIGHT_SUPERSONIC) {
+                        float ramp = Math.min(1.0f, MACH_RAMP.getOrDefault(player.getUuid(), 0.25f) + (mode == SuitData.FLIGHT_SUPERSONIC ? 0.06f : 0.04f));
+                        MACH_RAMP.put(player.getUuid(), ramp);
+
+                        // Sonic Boom Sound Barrier Break on crossing Mach 1.0!
+                        if (mode == SuitData.FLIGHT_SUPERSONIC && ramp >= 0.65f && BROKE_MACH.add(player.getUuid())) {
+                            Vec3d look = player.getRotationVec(1.0f).normalize();
+                            world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                                SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.9f, 1.45f);
+                            SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
+                                player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(2.0)),
+                                0xFFFFFF, 10);
+                            player.sendMessage(Text.literal("J.A.R.V.I.S.: MACH 1.0 SOUND BARRIER BROKEN!").formatted(Formatting.AQUA), true);
+                        }
+
+                        // Thruster Heat Management in Supersonic
+                        if (mode == SuitData.FLIGHT_SUPERSONIC && !heatImmune && time % 4 == 0) {
+                            heat = Math.min(100, heat + (player.isTouchingWaterOrRain() ? -6 : 3));
+                            THRUSTER_HEAT.put(player.getUuid(), heat);
+                            if (heat >= 100 && !creative) {
+                                THRUSTER_HEAT.put(player.getUuid(), 65);
+                                SuitHelper.setSuitData(player, new SuitData(suit.suitName(), suit.alloyId(), suit.paintId(), suit.scaleId(),
+                                    suit.weaponIds(), suit.abilityIds(), suit.activeWeaponIndex(), suit.flightEnabled(), suit.shieldEnabled(),
+                                    suit.stealthEnabled(), suit.blockDestruction(), suit.customPrimaryRgb(), suit.customSecondaryRgb(),
+                                    suit.customGlowRgb(), suit.suitXp(), SuitData.FLIGHT_FAST));
+                                world.spawnParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5, player.getZ(), 18, 0.5, 0.4, 0.5, 0.08);
+                                player.sendMessage(Text.literal("J.A.R.V.I.S.: Thrusters overheated! Venting to Fast Cruise.").formatted(Formatting.GOLD), true);
+                            }
+                        } else if (time % 4 == 0 && heat > 0) {
+                            THRUSTER_HEAT.put(player.getUuid(), Math.max(0, heat - 4));
+                        }
+
+                        Vec3d look = player.getRotationVec(1.0f).normalize();
+                        Vec3d vel = player.getVelocity();
+                        double baseMax = mode == SuitData.FLIGHT_SUPERSONIC
+                            ? (hasBoostTech ? 2.55 : 2.15)
+                            : (hasBoostTech ? 1.45 : 1.18);
+                        double targetSpeed = baseMax * eng.agilityMultiplier() * (0.45 + 0.55 * ramp);
+                        double lerpFactor = mode == SuitData.FLIGHT_SUPERSONIC ? 0.30 : 0.22;
+                        if (sprinting || mode == SuitData.FLIGHT_SUPERSONIC) {
+                            player.setVelocity(vel.lerp(look.multiply(targetSpeed), lerpFactor));
+                            player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                        }
+                        if (mode == SuitData.FLIGHT_SUPERSONIC && time % 6 == 0) {
+                            SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
+                                player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(1.5)),
+                                0xE0F2FE, 6);
+                        }
+                    } else {
+                        MACH_RAMP.put(player.getUuid(), 0.0f);
+                        BROKE_MACH.remove(player.getUuid());
+                        if (time % 4 == 0 && heat > 0) THRUSTER_HEAT.put(player.getUuid(), Math.max(0, heat - 6));
                     }
                 }
                 // Mode-scaled Thruster particles
@@ -215,6 +277,27 @@ public class SuitTickHandler {
                         flameCount, 0.18, 0.05, 0.18, 0.03);
                     world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.1, player.getZ(),
                         sparkCount, 0.22, 0.1, 0.22, 0.04);
+                }
+            } else {
+                MACH_RAMP.remove(player.getUuid());
+                BROKE_MACH.remove(player.getUuid());
+                // Cinematic Iron Man Superhero 3-Point Landing!
+                if (player.isOnGround() && FAST_DIVE_FLAG.remove(player.getUuid())) {
+                    SuitEngineering.Report eng = SuitEngineering.analyze(suit, reactor);
+                    boolean jugg = eng.hasSynergy(SuitEngineering.Synergy.UNSTOPPABLE_JUGGERNAUT);
+                    double rad = jugg ? 12.0 : 7.5;
+                    float dmg = jugg ? 22.0f : 12.0f;
+                    world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.PLAYERS, 0.95f, 0.75f);
+                    world.spawnParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.1, player.getZ(), 6, 1.2, 0.1, 1.2, 0.05);
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.EMP_PULSE,
+                        player.getEntityPos().add(0, 0.2, 0), player.getEntityPos().add(0, 0.5, 0),
+                        jugg ? 0xF59E0B : suit.getGlowColor(), 14);
+                    for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), rad * 2, 4.0, rad * 2), t -> t != player && t.isAlive())) {
+                        Vec3d push = e.getEntityPos().subtract(player.getEntityPos()).normalize().multiply(1.1).add(0, 0.55, 0);
+                        e.setVelocity(push);
+                        e.damage(world, world.getDamageSources().playerAttack(player), dmg);
+                    }
                 }
             }
         } else if (MANAGED_FLIERS.remove(player.getUuid()) && !creative) {

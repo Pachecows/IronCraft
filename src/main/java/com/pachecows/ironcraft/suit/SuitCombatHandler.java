@@ -451,9 +451,11 @@ public class SuitCombatHandler {
         long readyAt = playerCds.getOrDefault(weapon, 0L);
         if (now < readyAt) return;
 
+        SuitEngineering.Report eng = SuitEngineering.analyze(suit, reactor);
         int cost = Math.round(weapon.getEnergyCost() * suit.getAlloy().getEnergyCostMultiplier()
             * reactor.getWeaponEnergyMultiplier() * suit.getMasteryEnergyMultiplier()
-            * SuitAiManager.getEnergyMultiplier(player.getUuid()));
+            * SuitAiManager.getEnergyMultiplier(player.getUuid())
+            * (eng.isOverloaded() ? 1.15f : 1.0f));
         if (!player.getAbilities().creativeMode && !reactor.canConsume(cost)) {
             player.sendMessage(Text.literal("Insufficient Arc Energy (" + cost + " AE required)!").formatted(Formatting.RED), true);
             return;
@@ -462,8 +464,11 @@ public class SuitCombatHandler {
         if (!player.getAbilities().creativeMode) {
             SuitHelper.setReactorData(player, reactor.consume(cost));
         }
-        playerCds.put(weapon, now + weapon.getCooldownTicks());
-        ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.WeaponCooldownPayload(weapon.ordinal(), weapon.getCooldownTicks()));
+        int cdTicks = eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE)
+            ? Math.max(2, Math.round(weapon.getCooldownTicks() * 0.80f))
+            : weapon.getCooldownTicks();
+        playerCds.put(weapon, now + cdTicks);
+        ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.WeaponCooldownPayload(weapon.ordinal(), cdTicks));
 
         // Grant Suit Combat Mastery XP & announce level-up!
         int prevLvl = suit.getMasteryLevel();
@@ -476,11 +481,22 @@ public class SuitCombatHandler {
                 + " (+" + Math.round((leveled.getMasteryDamageMultiplier() - 1f) * 100) + "% Weapon Power)!").formatted(Formatting.GOLD), true);
         }
 
+        float synMult = 1.0f;
+        if (eng.hasSynergy(SuitEngineering.Synergy.ARC_OVERLOAD) && (weapon == SuitWeapon.ARC_WHIP_LASH || weapon == SuitWeapon.EMP_PULSE)) synMult *= 1.25f;
+        if (eng.hasSynergy(SuitEngineering.Synergy.PYRO_VANGUARD) && weapon == SuitWeapon.FLAMETHROWER) synMult *= 1.30f;
+        if (eng.hasSynergy(SuitEngineering.Synergy.GHOST_PROTOCOL) && suit.stealthEnabled()) {
+            synMult *= 2.0f;
+            player.sendMessage(Text.literal("GHOST PROTOCOL: 2.0x AMBUSH CRIT!").formatted(Formatting.LIGHT_PURPLE), true);
+        }
+        if (eng.hasSynergy(SuitEngineering.Synergy.BLEEDING_EDGE) && weapon == SuitWeapon.ENERGY_BLADE) player.heal(2.0f);
+        if (eng.hasSynergy(SuitEngineering.Synergy.COSMIC_GODBUSTER) && (weapon == SuitWeapon.PROTON_CANNON || weapon == SuitWeapon.ORBITAL_STRIKE)) synMult *= 1.30f;
+
         float damage = weapon.getBaseDamage() * reactor.getWeaponDamageMultiplier()
             * leveled.getMasteryDamageMultiplier()
             * SuitAiManager.getDamageMultiplier(player.getUuid())
             * (weapon == SuitWeapon.ORBITAL_STRIKE ? SuitAiManager.getOrbitalMultiplier(player.getUuid()) : 1.0f)
-            * (suit.hasAbility(SuitAbility.GODBUSTER_OVERCLOCK) ? 1.40f : 1.0f);
+            * (suit.hasAbility(SuitAbility.GODBUSTER_OVERCLOCK) ? 1.40f : 1.0f)
+            * synMult;
         int glowColor = suit.customGlowRgb() >= 0 ? suit.getGlowColor() : reactor.getTier().getGlowColor();
         boolean destroyBlocks = suit.blockDestruction();
 

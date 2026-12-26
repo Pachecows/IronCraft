@@ -6,6 +6,20 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [4.2.0] - 2026-12-26
+### Added
+- **Next-Gen Aerodynamic Flight System:**
+  - **Progressive Mach Ramp-Up & Sound Barrier Break:** Smooth acceleration curve in Fast & Supersonic flight; breaking **Mach 1.0** triggers a visible 3D sonic boom ring and thunderclap.
+  - **Dynamic Turn-Banking Roll:** Your 3D suit physically leans and banks into left/right yaw turns during Fast and Supersonic flight.
+  - **Emergency Air-Brake (`Sneak` while flying fast):** Flips your suit into an upright retro-thruster braking pose with forward palm blasts and rapid deceleration.
+  - **Superhero 3-Point Landing:** Diving steeply into the ground unleashes a cinematic 3D shockwave that knocks back nearby enemies with zero fall damage.
+  - **Thruster Heat Management:** Sustained Supersonic flight builds thruster heat (cooled in rain/water or immune with Promethium, Mysterium, or Hydro Thrusters).
+- **Stark Suit Engineering System (`SuitEngineering`):**
+  - Live **Power Load (`MW`) vs. Reactor Output Budget**, **Weight Class (`ULTRALIGHT` / `BALANCED` / `HEAVY` / `JUGGERNAUT`)** affecting flight agility, and **Combat Grade (`C` → `S+`)** displayed live inside the Stark Armor Station.
+  - **6 Discoverable Engineering Synergies** with real combat & flight bonuses: *Arc Overload*, *Pyro-Vanguard*, *Unstoppable Juggernaut*, *Ghost Protocol* (2× cloak ambush crit), *Bleeding Edge* (faster cooldowns + blade lifesteal), and *Cosmic Godbuster*.
+
+---
+
 ## [4.1.0] - 2026-12-26
 ### Added
 - **Stark Instant Workshop Deployer Pod (`stark_workshop_pod`):** Auto-constructs a complete 9×9 Stark Industries Workshop with Armor Station, Fabrication Table, Holo-Table, Supercharger, 4 Armor Stands, and a formed Hall of Armor Gantry Pad.
