@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.7] - 2026-12-26
+### Fixed
+- **Arc Reactor Core Right-Click Consumption:** Right-clicking an Arc Reactor Core to implant it now always consumes the item from your hand (in both Survival and Creative), safely returning any previously implanted core to your inventory in Survival.
+
+---
+
 ## [7.2.6] - 2026-12-26
 ### Fixed
 - **Stark OS Field Manual Crash Fix:** Removed duplicate `renderBackground()` call in `StarkManualScreen` that caused Minecraft 1.21.11's `"Can only blur once per frame"` crash when opening the Stark OS Field Manual tablet.

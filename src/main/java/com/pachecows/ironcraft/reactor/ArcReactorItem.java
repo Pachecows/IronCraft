@@ -77,15 +77,13 @@ public class ArcReactorItem extends Item {
             ReactorData oldData = PlayerReactorManager.get(user);
             PlayerReactorManager.set(user, newData, true);
 
-            if (oldData != null) {
+            // Always consume the equipped Arc Reactor item from hand!
+            reactorStack.decrement(1);
+            if (oldData != null && !user.getAbilities().creativeMode) {
                 ItemStack oldStack = createItemStack(oldData);
-                if (!user.getAbilities().creativeMode) {
-                    user.setStackInHand(hand, oldStack);
-                } else {
-                    user.getInventory().insertStack(oldStack);
+                if (!user.getInventory().insertStack(oldStack)) {
+                    user.dropItem(oldStack, false);
                 }
-            } else if (!user.getAbilities().creativeMode) {
-                reactorStack.decrement(1);
             }
 
             world.playSound(null, user.getX(), user.getY(), user.getZ(),
