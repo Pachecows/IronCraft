@@ -61,6 +61,13 @@ public class JarvisChatHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
 
+        if (cmd.contains("locate") || cmd.contains("citadel") || cmd.contains("ultron base")) {
+            ServerPlayNetworking.send(player, new JarvisVoicePayload("orbital_scan"));
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: ULTRON PRIME MEGA CITADELS (THE END) -> North (0, 72, -500000) | South (0, 72, 500000) | East (500000, 72, 0) | West (-500000, 72, 0)").formatted(Formatting.RED), false);
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: Other Marvel Boss Mega Bases generate rarely beyond 2,500 blocks from Overworld spawn (Infinite Ultron past 10,000 blocks).").formatted(Formatting.AQUA), false);
+            return;
+        }
+
         if (cmd.contains("profile")) {
             if (suit == null) {
                 player.sendMessage(Text.literal("J.A.R.V.I.S.: Equip a suit first to switch Tactical Profiles.").formatted(Formatting.YELLOW), true);

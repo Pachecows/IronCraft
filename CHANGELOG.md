@@ -6,6 +6,14 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [5.2.0] - 2026-12-26
+### Added
+- **Ultron Prime's 4 Cardinal Mega Citadels in The End (`±500,000` blocks N/S/E/W):** Colossal 29×29 obsidian-titanium floating fortresses with 4 towering 22-block crimson spires, 4 Defense Turrets, a central Giant Arc Reactor, 2 Superchargers, 4 Legendary Vault Chests, and **Ultron Prime** at `(0, 72, ±500000)` and `(±500000, 72, 0)` in The End.
+- **Rare Far-From-Spawn Boss Mega Bases (>2,500 blocks from Overworld spawn, 1 in 2,400 chunks):** Dedicated 15×15 themed Mega Bases with roof turrets, Giant Arc Reactors, and 2 Vault Chests for **Iron Monger**, **Whiplash**, **Crimson Dynamo**, **Titanium Man**, **The Mandarin**, and ultra-rare **Infinite Ultron** (>10,000 blocks from spawn).
+- **`jarvis locate` Chat Command:** Reports the exact End coordinates of Ultron Prime's 4 Mega Citadels and Boss Mega Base intel.
+
+---
+
 ## [5.1.1] - 2026-12-26
 ### Fixed
 - **World Loading Performance Fix:** Eliminated cross-chunk cascading during world creation/loading in `StarkStructureGenerator` by centering all structures strictly inside single 16×16 chunks (`+8, +8`), skipping initial spawn chunks, and throttling structure placement to at most 1 structure every 4 ticks after a player joins the world.
