@@ -6,6 +6,13 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.4.0] - 2026-12-26 — "EQUIPPABLE 3D E.D.I.T.H. TACTICAL GLASSES HELMET"
+### Added
+- **E.D.I.T.H. Glasses Now Equippable as a Helmet (`ModItems` & `EdithGlassesItem`):**
+  - Added native `EquipmentSlot.HEAD` equippability so you can wear Tony Stark's E.D.I.T.H. Glasses directly in the Helmet slot while keeping Right-Click Drone Strike and Shift+Right-Click Satellite Recon!
+  - **3D Aviator Sunglasses Model (`IronSuitMesh.renderEdithGlasses`):** Renders brushed titanium-silver aviator frames, temple arms, and glowing blue-cyan AR lenses directly on the player's face.
+  - **E.D.I.T.H. Tactical AR HUD (`JarvisHudOverlay`):** Wearing E.D.I.T.H. Glasses activates a sleek blue-tinted Tactical AR HUD with live target lock, range/HP scanner, heading compass, and `"E.D.I.T.H. TACTICAL AR · ONLINE"` telemetry even without wearing an Iron Man suit.
+
 ## [9.3.0] - 2026-12-26 — "NATIVE /LOCATE STRUCTURE SUPPORT FOR ALL BUILDS"
 ### Added
 - **Full Native `/locate structure ironcraft:<name>` Support (`IronCraftStructure` & `IronCraftStructures`):**

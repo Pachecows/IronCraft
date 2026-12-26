@@ -90,12 +90,13 @@ public class IronCraftClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.MANDARIN, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.INFINITE_ULTRON, IronSuitEntityRenderer::new);
 
-        // Register 3D Modular Iron Man Armor Renderer
+        // Register 3D Modular Iron Man Armor & E.D.I.T.H. Tactical Glasses Renderer
         ArmorRenderer.register(new IronSuitArmorRenderer(),
             ModItems.IRON_SUIT_HELMET,
             ModItems.IRON_SUIT_CHESTPLATE,
             ModItems.IRON_SUIT_LEGGINGS,
-            ModItems.IRON_SUIT_BOOTS);
+            ModItems.IRON_SUIT_BOOTS,
+            ModItems.EDITH_GLASSES);
 
         // Register 3D Attack & Avengers Gantry Visual Receivers & World Renderer
         ClientPlayNetworking.registerGlobalReceiver(AttackVisualPayload.ID, (payload, context) -> {

@@ -165,7 +165,7 @@ public class ModItems {
     public static final Item STARK_SUPPLY_FLARE = register("stark_supply_flare",
         s -> new com.pachecows.ironcraft.item.StarkSupplyFlareItem(s.rarity(Rarity.RARE).maxCount(8)));
     public static final Item EDITH_GLASSES = register("edith_glasses",
-        s -> new com.pachecows.ironcraft.item.EdithGlassesItem(s.rarity(Rarity.EPIC).maxCount(1)));
+        s -> new com.pachecows.ironcraft.item.EdithGlassesItem(s.rarity(Rarity.EPIC).maxCount(1).equippable(net.minecraft.entity.EquipmentSlot.HEAD)));
     public static final Item QUANTUM_TIME_GPS = register("quantum_time_gps",
         s -> new com.pachecows.ironcraft.item.QuantumTimeGpsItem(s.rarity(Rarity.EPIC).maxCount(1)));
     public static final Item STARK_MANUAL = register("stark_manual",

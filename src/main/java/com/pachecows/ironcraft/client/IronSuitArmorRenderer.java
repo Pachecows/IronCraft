@@ -35,7 +35,11 @@ public class IronSuitArmorRenderer implements ArmorRenderer {
             case HEAD -> {
                 matrices.push();
                 contextModel.head.applyTransform(matrices);
-                IronSuitMesh.renderHead(matrices, queue, suit, pri, sec, glow, light);
+                if (stack.isOf(com.pachecows.ironcraft.registry.ModItems.EDITH_GLASSES)) {
+                    IronSuitMesh.renderEdithGlasses(matrices, queue, light);
+                } else {
+                    IronSuitMesh.renderHead(matrices, queue, suit, pri, sec, glow, light);
+                }
                 matrices.pop();
             }
             case CHEST -> {

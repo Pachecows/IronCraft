@@ -26,6 +26,39 @@ public class IronSuitMesh {
     public static RenderLayer solidLayer() { return RenderLayers.entityCutoutNoCull(PANEL_TEX); }
     public static RenderLayer emissiveLayer() { return RenderLayers.entityTranslucentEmissive(PANEL_TEX); }
 
+    /**
+     * Sleek 3D Tony Stark E.D.I.T.H. Tactical Aviator Sunglasses rendered on the player's face when worn as a helmet!
+     */
+    public static void renderEdithGlasses(MatrixStack matrices, OrderedRenderCommandQueue queue, int light) {
+        int full = LightmapTextureManager.MAX_LIGHT_COORDINATE;
+        int frame = 0x94A3B8; // Brushed titanium-silver frame
+        int dark = 0x1E293B;
+        int lens = 0x38BDF8;  // Iconic blue-cyan E.D.I.T.H. AR lenses
+
+        queue.submitCustom(matrices, solidLayer(), (entry, vc) -> {
+            // Top aviator brow bar & nose bridge
+            box(entry, vc, -3.9f, -5.55f, -4.65f, 3.9f, -5.15f, -4.15f, frame, 255, light);
+            box(entry, vc, -0.7f, -4.85f, -4.65f, 0.7f, -4.45f, -4.15f, frame, 255, light);
+            // Outer rims framing both lenses
+            box(entry, vc, -3.9f, -5.2f, -4.6f, -3.55f, -3.3f, -4.15f, frame, 255, light);
+            box(entry, vc, 3.55f, -5.2f, -4.6f, 3.9f, -3.3f, -4.15f, frame, 255, light);
+            box(entry, vc, -3.8f, -3.55f, -4.6f, -0.75f, -3.2f, -4.15f, frame, 255, light);
+            box(entry, vc, 0.75f, -3.55f, -4.6f, 3.8f, -3.2f, -4.15f, frame, 255, light);
+            // Sleek titanium temple arms wrapping back to the ears
+            box(entry, vc, -4.35f, -5.15f, -4.35f, -3.9f, -4.65f, 1.4f, dark, 255, light);
+            box(entry, vc, 3.9f, -5.15f, -4.35f, 4.35f, -4.65f, 1.4f, dark, 255, light);
+        });
+
+        queue.submitCustom(matrices, emissiveLayer(), (entry, vc) -> {
+            // Glowing translucent blue-cyan AR lenses
+            box(entry, vc, -3.55f, -5.15f, -4.58f, -0.85f, -3.55f, -4.22f, lens, 175, full);
+            box(entry, vc, 0.85f, -5.15f, -4.58f, 3.55f, -3.55f, -4.22f, lens, 175, full);
+            // Subtle inner HUD glint highlight on lenses
+            box(entry, vc, -3.2f, -4.95f, -4.62f, -2.3f, -4.55f, -4.52f, 0xE0F2FE, 210, full);
+            box(entry, vc, 1.2f, -4.95f, -4.62f, 2.1f, -4.55f, -4.52f, 0xE0F2FE, 210, full);
+        });
+    }
+
     public static void renderHead(MatrixStack matrices, OrderedRenderCommandQueue queue, SuitData suit,
                                   int pri, int sec, int glow, int light) {
         int dark = 0x151B26;

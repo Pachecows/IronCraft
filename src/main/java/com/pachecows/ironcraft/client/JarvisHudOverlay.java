@@ -79,8 +79,13 @@ public class JarvisHudOverlay {
 
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
+        boolean wearingEdith = player.getEquippedStack(net.minecraft.entity.EquipmentSlot.HEAD).isOf(com.pachecows.ironcraft.registry.ModItems.EDITH_GLASSES);
         if (suit == null) {
             wasWearingSuit = false;
+            if (wearingEdith) {
+                renderEdithGlassesHud(ctx, client.textRenderer, player, ctx.getScaledWindowWidth(), ctx.getScaledWindowHeight());
+                return;
+            }
             lastLockedEntityId = -1;
             return;
         }
@@ -143,6 +148,21 @@ public class JarvisHudOverlay {
         renderRightSuitDiagnosticsCluster(ctx, tr, player, suit, reactor, sw, sh, cyan, cyanSoft, alertRed);
         renderBottomLeftWeaponBanks(ctx, tr, suit, sh, cyan, cyanSoft, alertRed);
         renderBottomRightCircularBadges(ctx, tr, suit, sw, sh, cyan, alertRed);
+    }
+
+    // --- E.D.I.T.H. TACTICAL AR GLASSES HUD (When worn in Helmet slot without an Iron Man suit) ---
+    private static void renderEdithGlassesHud(DrawContext ctx, TextRenderer tr, PlayerEntity player, int sw, int sh) {
+        int cyan = 0xFF38BDF8;
+        int cyanSoft = 0x6638BDF8;
+        // Subtle blue-tinted AR lens edge framing
+        ctx.fill(0, 0, sw, 2, 0x4438BDF8);
+        ctx.fill(0, sh - 2, sw, sh, 0x4438BDF8);
+        String tag = "E.D.I.T.H. TACTICAL AR · ONLINE";
+        int tw = tr.getWidth(tag);
+        ctx.fill(sw / 2 - tw / 2 - 8, 5, sw / 2 + tw / 2 + 8, 17, 0x77041222);
+        ctx.fill(sw / 2 - tw / 2 - 8, 5, sw / 2 + tw / 2 + 8, 6, cyan);
+        ctx.drawTextWithShadow(tr, tag, sw / 2 - tw / 2, 7, 0xFF7DD3FC);
+        renderCenterCurvedPitchAndTarget(ctx, tr, player, sw, sh, cyan, cyanSoft, 0xFFEF4444, 0x88EF4444, 0L, 0f);
     }
 
     // --- 0. CURVED MCU HELMET VISOR VIGNETTE + HEAD-TURN INERTIA + ORBIT TELEMETRY ---
