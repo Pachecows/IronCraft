@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "ICI",
+    " P "
+  ],
+  "key": {
+    "I": "ironcraft:palladium_ingot",
+    "C": "ironcraft:stark_circuit",
+    "P": "minecraft:piston"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_power_punch",
+    "count": 1
+  }
+}

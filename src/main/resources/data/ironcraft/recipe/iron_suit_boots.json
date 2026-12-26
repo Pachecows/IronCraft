@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["G G", "GRG", "   "],
+  "key": { "G": "ironcraft:gold_titanium_ingot", "R": "minecraft:redstone" },
+  "result": { "id": "ironcraft:iron_suit_boots", "count": 1 }
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "ironcraft:stark_armor_station",
+    "ironcraft:stark_armor_stand",
+    "ironcraft:stark_gantry_controller",
+    "ironcraft:stark_fabrication_table",
+    "ironcraft:particle_accelerator",
+    "ironcraft:veronica_launch_pad",
+    "ironcraft:palladium_ore",
+    "ironcraft:deepslate_palladium_ore",
+    "ironcraft:vibranium_ore",
+    "ironcraft:launch_pad_casing",
+    "ironcraft:orbital_thruster_vent",
+    "ironcraft:accelerator_coil",
+    "ironcraft:prism_emitter_pillar",
+    "ironcraft:stark_titanium_casing",
+    "ironcraft:gantry_servo_pylon",
+    "ironcraft:stark_wall_panel",
+    "ironcraft:stark_floor_tile",
+    "ironcraft:stark_reinforced_glass",
+    "ironcraft:stark_light_panel",
+    "ironcraft:stark_supercharger"
+  ]
+}

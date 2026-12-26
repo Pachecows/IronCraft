@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TVT",
+    "VCV",
+    "TVT"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "T": "minecraft:tnt",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:weapon_module_cluster_bomb",
+    "count": 1
+  }
+}

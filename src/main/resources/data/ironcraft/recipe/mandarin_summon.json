@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GNG",
+    "UBU",
+    "GNG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "B": "minecraft:nether_star",
+    "U": "ironcraft:uru_ingot",
+    "N": "ironcraft:nanotech_cluster"
+  },
+  "result": {
+    "id": "ironcraft:mandarin_summon",
+    "count": 1
+  }
+}

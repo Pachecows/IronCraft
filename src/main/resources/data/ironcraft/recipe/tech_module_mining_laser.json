@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "P": "ironcraft:palladium_ingot",
+    "D": "minecraft:diamond_pickaxe"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_mining_laser",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EUE",
+    "NCN",
+    "EUE"
+  ],
+  "key": {
+    "N": "ironcraft:nanotech_cluster",
+    "U": "ironcraft:uru_ingot",
+    "E": "minecraft:ender_eye",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:mod_quantum_siphon",
+    "count": 1
+  }
+}

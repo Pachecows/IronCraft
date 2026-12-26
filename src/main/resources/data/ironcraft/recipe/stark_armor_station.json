@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "CSC",
+    "III"
+  ],
+  "key": { "I": "minecraft:iron_block", "G": "minecraft:glass_pane", "C": "ironcraft:stark_circuit", "S": "minecraft:smithing_table" },
+  "result": {
+    "id": "ironcraft:stark_armor_station",
+    "count": 1
+  }
+}

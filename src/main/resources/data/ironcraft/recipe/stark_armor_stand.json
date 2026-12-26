@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" G ", " A ", "ICI"],
+  "key": { "G": "minecraft:glass_pane", "A": "minecraft:armor_stand", "I": "minecraft:iron_ingot", "C": "ironcraft:stark_circuit" },
+  "result": { "id": "ironcraft:stark_armor_stand", "count": 1 }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PVP",
+    "VCV",
+    "PVP"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "V": "ironcraft:vibranium_ingot",
+    "P": "minecraft:phantom_membrane"
+  },
+  "result": {
+    "id": "ironcraft:mod_graviton_stabilizer",
+    "count": 1
+  }
+}

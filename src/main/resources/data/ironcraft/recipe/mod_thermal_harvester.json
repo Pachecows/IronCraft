@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MGM",
+    "GCG",
+    "MGM"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "G": "ironcraft:gold_titanium_ingot",
+    "M": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "ironcraft:mod_thermal_harvester",
+    "count": 1
+  }
+}

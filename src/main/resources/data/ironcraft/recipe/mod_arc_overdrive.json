@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BNB",
+    "COC",
+    "BNB"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "O": "ironcraft:mod_overclock_core",
+    "N": "ironcraft:nanotech_cluster",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:mod_arc_overdrive",
+    "count": 1
+  }
+}

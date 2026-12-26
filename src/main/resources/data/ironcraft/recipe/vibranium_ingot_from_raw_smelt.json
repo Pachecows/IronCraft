@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "ironcraft:raw_vibranium",
+  "result": { "id": "ironcraft:vibranium_ingot" },
+  "experience": 1.5,
+  "cookingtime": 200
+}

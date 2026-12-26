@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["NBN", "BUB", "NBN"],
+  "key": { "N": "minecraft:netherite_ingot", "B": "minecraft:blaze_rod", "U": "ironcraft:vibranium_ingot" },
+  "result": { "id": "ironcraft:uru_ingot", "count": 1 }
+}

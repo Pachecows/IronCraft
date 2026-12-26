@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IBI", "B B", "IFI"],
+  "key": { "I": "minecraft:iron_ingot", "B": "minecraft:iron_bars", "F": "minecraft:blaze_powder" },
+  "result": { "id": "ironcraft:orbital_thruster_vent", "count": 4 }
+}

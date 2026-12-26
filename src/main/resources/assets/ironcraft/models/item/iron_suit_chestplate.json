@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ironcraft:item/iron_suit_chestplate",
+    "layer1": "ironcraft:item/iron_suit_chestplate_overlay"
+  }
+}

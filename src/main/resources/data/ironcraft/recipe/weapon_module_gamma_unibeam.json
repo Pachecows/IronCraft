@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ENE",
+    "NBN",
+    "ECE"
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "N": "ironcraft:nanotech_cluster",
+    "E": "minecraft:emerald_block",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:weapon_module_gamma_unibeam",
+    "count": 1
+  }
+}

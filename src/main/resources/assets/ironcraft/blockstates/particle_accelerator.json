@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "formed=false": { "model": "ironcraft:block/particle_accelerator" },
+    "formed=true":  { "model": "ironcraft:block/particle_accelerator" }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EUE",
+    "NSN",
+    "EUE"
+  ],
+  "key": {
+    "N": "ironcraft:nanotech_cluster",
+    "S": "ironcraft:stark_circuit",
+    "E": "minecraft:ender_pearl",
+    "U": "ironcraft:uru_ingot"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_quantum_phase",
+    "count": 1
+  }
+}

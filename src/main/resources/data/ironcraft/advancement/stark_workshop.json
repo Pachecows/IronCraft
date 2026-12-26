@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:cave_suit",
+  "display": {
+    "icon": { "id": "ironcraft:stark_armor_station" },
+    "title": "Malibu Workshop",
+    "description": "Craft the Stark Armor Station to assemble and customize modular suits.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:stark_armor_station" }
+        ]
+      }
+    }
+  }
+}

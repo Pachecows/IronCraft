@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:new_element",
+  "display": {
+    "icon": { "id": "ironcraft:arc_reactor_nanotech" },
+    "title": "Bleeding Edge Nanotech",
+    "description": "Upgrade to an RT-Node Nanotech Arc Reactor.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:arc_reactor_nanotech" }
+        ]
+      }
+    }
+  }
+}

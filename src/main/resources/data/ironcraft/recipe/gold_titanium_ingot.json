@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GIG", "IPI", "GIG"],
+  "key": { "G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot", "P": "ironcraft:palladium_ingot" },
+  "result": { "id": "ironcraft:gold_titanium_ingot", "count": 2 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GPG", "CRC", "GPG"],
+  "key": { "G": "ironcraft:gold_titanium_ingot", "P": "ironcraft:palladium_ingot", "C": "ironcraft:stark_circuit", "R": "ironcraft:arc_reactor_mark_i" },
+  "result": { "id": "ironcraft:arc_reactor_mark_ii", "count": 1 }
+}

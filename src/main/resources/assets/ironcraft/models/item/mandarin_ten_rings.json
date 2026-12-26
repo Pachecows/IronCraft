@@ -1,0 +1,19 @@
+{
+  "textures": { "0": "ironcraft:item/mandarin_ten_rings", "particle": "ironcraft:item/mandarin_ten_rings" },
+  "elements": [
+    { "from": [3.0, 6.0, 3.0], "to": [13.0, 8.0, 5.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [3.0, 6.0, 11.0], "to": [13.0, 8.0, 13.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [3.0, 6.0, 5.0], "to": [5.0, 8.0, 11.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [11.0, 6.0, 5.0], "to": [13.0, 8.0, 11.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [4.0, 10.0, 4.0], "to": [12.0, 12.0, 6.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [4.0, 10.0, 10.0], "to": [12.0, 12.0, 12.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } },
+    { "from": [6.0, 7.0, 6.0], "to": [10.0, 11.0, 10.0], "faces": { "north": { "uv": [2, 2, 14, 14], "texture": "#0" }, "south": { "uv": [2, 2, 14, 14], "texture": "#0" }, "east": { "uv": [2, 2, 14, 14], "texture": "#0" }, "west": { "uv": [2, 2, 14, 14], "texture": "#0" }, "up": { "uv": [2, 2, 14, 14], "texture": "#0" }, "down": { "uv": [2, 2, 14, 14], "texture": "#0" } } }
+  ],
+"display": {
+  "gui": { "rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.82, 0.82, 0.82] },
+  "ground": { "rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.45, 0.45, 0.45] },
+  "fixed": { "rotation": [0, 90, 0], "translation": [0, 0, 0], "scale": [0.75, 0.75, 0.75] },
+  "thirdperson_righthand": { "rotation": [0, 0, 0], "translation": [0, 2, 1], "scale": [0.65, 0.65, 0.65] },
+  "firstperson_righthand": { "rotation": [0, -15, 0], "translation": [1, 2, 0], "scale": [0.68, 0.68, 0.68] }
+}
+}

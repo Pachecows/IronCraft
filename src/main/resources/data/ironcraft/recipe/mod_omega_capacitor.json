@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "U3U",
+    "3S3",
+    "U3U"
+  ],
+  "key": {
+    "U": "ironcraft:uru_ingot",
+    "S": "minecraft:nether_star",
+    "3": "ironcraft:mod_capacitor_iii"
+  },
+  "result": {
+    "id": "ironcraft:mod_omega_capacitor",
+    "count": 1
+  }
+}

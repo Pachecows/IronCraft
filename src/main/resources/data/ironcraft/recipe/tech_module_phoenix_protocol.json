@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "NTN",
+    " C "
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "N": "ironcraft:nanotech_cluster",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_phoenix_protocol",
+    "count": 1
+  }
+}

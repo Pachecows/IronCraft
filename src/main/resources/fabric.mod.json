@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "ironcraft",
+  "version": "${version}",
+  "name": "IronCraft",
+  "description": "Become Iron Man in Minecraft! Build and mod Arc Reactors, design custom modular Iron Man suits with alloys, weapons, abilities, and paint schemes, or equip iconic suits from movies and comics.",
+  "authors": [
+    "Pachecows"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/ironcraft/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.pachecows.ironcraft.IronCraft"
+    ],
+    "client": [
+      "com.pachecows.ironcraft.IronCraftClient"
+    ]
+  },
+  "mixins": [
+    "ironcraft.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

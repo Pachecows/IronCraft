@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "ironcraft:block/stark_armor_station_top",
+    "side": "ironcraft:block/stark_armor_station_side",
+    "bottom": "ironcraft:block/stark_armor_station_bottom",
+    "particle": "ironcraft:block/stark_armor_station_top"
+  },
+  "elements": [
+    {
+      "name": "stand_pedestal_base",
+      "from": [1, 0, 1],
+      "to": [15, 3, 15],
+      "faces": {
+        "north": {"texture": "#side", "uv": [0, 12, 16, 16]},
+        "south": {"texture": "#side", "uv": [0, 12, 16, 16]},
+        "east": {"texture": "#side", "uv": [0, 12, 16, 16]},
+        "west": {"texture": "#side", "uv": [0, 12, 16, 16]},
+        "up": {"texture": "#top", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#bottom", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "rear_spine_rack",
+      "from": [6, 3, 12],
+      "to": [10, 16, 15],
+      "faces": {
+        "north": {"texture": "#side", "uv": [4, 0, 12, 16]},
+        "south": {"texture": "#side", "uv": [4, 0, 12, 16]},
+        "east": {"texture": "#side", "uv": [4, 0, 8, 16]},
+        "west": {"texture": "#side", "uv": [4, 0, 8, 16]},
+        "up": {"texture": "#top", "uv": [4, 4, 12, 12]}
+      }
+    },
+    {
+      "name": "top_holo_emitter",
+      "from": [4, 15, 10],
+      "to": [12, 16, 15],
+      "faces": {
+        "north": {"texture": "#side", "uv": [0, 0, 16, 2]},
+        "south": {"texture": "#side", "uv": [0, 0, 16, 2]},
+        "east": {"texture": "#side", "uv": [0, 0, 8, 2]},
+        "west": {"texture": "#side", "uv": [0, 0, 8, 2]},
+        "up": {"texture": "#top", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#top", "uv": [0, 0, 16, 16]}
+      }
+    }
+  ]
+}

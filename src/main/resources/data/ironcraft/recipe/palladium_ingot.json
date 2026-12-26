@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IDI",
+    " I "
+  ],
+  "key": { "I": "minecraft:iron_ingot", "D": "minecraft:diamond" },
+  "result": {
+    "id": "ironcraft:palladium_ingot",
+    "count": 2
+  }
+}

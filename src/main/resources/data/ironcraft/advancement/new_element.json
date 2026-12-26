@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:stark_workshop",
+  "display": {
+    "icon": { "id": "ironcraft:arc_reactor_vibranium" },
+    "title": "Rediscovering a New Element",
+    "description": "Synthesize a clean Vibranium Arc Reactor to end Palladium Toxicity.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:arc_reactor_vibranium" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NSN",
+    "VBV",
+    "NCN"
+  ],
+  "key": {
+    "S": "minecraft:shield",
+    "V": "ironcraft:vibranium_ingot",
+    "B": "minecraft:beacon",
+    "N": "ironcraft:nanotech_cluster",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_aegis_dome",
+    "count": 1
+  }
+}

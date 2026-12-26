@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ICI", "CBC", "III"],
+  "key": { "I": "minecraft:iron_block", "C": "ironcraft:stark_circuit", "B": "minecraft:beacon" },
+  "result": { "id": "ironcraft:particle_accelerator", "count": 1 }
+}

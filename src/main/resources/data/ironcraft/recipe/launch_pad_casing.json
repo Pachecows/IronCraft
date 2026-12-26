@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IYI", "ICI", "III"],
+  "key": { "I": "minecraft:iron_ingot", "Y": "minecraft:yellow_dye", "C": "ironcraft:stark_circuit" },
+  "result": { "id": "ironcraft:launch_pad_casing", "count": 4 }
+}

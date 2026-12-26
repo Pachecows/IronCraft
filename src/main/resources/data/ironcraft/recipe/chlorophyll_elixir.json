@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" G ", "GAG", " B "],
+  "key": { "G": "minecraft:green_dye", "A": "minecraft:apple", "B": "minecraft:glass_bottle" },
+  "result": { "id": "ironcraft:chlorophyll_elixir", "count": 2 }
+}

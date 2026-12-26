@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "ironcraft:block/stark_armor_station_top",
+    "down": "ironcraft:block/stark_armor_station_bottom",
+    "north": "ironcraft:block/stark_armor_station_side",
+    "south": "ironcraft:block/stark_armor_station_side",
+    "east": "ironcraft:block/stark_armor_station_side",
+    "west": "ironcraft:block/stark_armor_station_side",
+    "particle": "ironcraft:block/stark_armor_station_top"
+  }
+}

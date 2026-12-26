@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "GCG",
+    " O "
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "G": "ironcraft:gold_titanium_ingot",
+    "M": "minecraft:magma_cream",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_lava_walker",
+    "count": 1
+  }
+}

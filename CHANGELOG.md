@@ -1,0 +1,126 @@
+# Changelog
+
+All notable changes to **IronCraft** (by **Pachecows**) are documented in this file.
+
+This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
+
+---
+
+## [3.5.0] - 2026-12-26
+### Added
+- **3D Sculpted Weapons in Hotbar, Inventory & In-Hand:** Custom multi-element 3D JSON models with isometric GUI and hand display transforms for all 20 Weapon Modules, Whiplash's Arc Plasma Whip, and The Mandarin's Ten Rings.
+- **Continuous Hold-to-Fire Weapons:** Holding `F` fires sustained continuous streams with continuous Arc Energy drain for Chest Unibeam, Wrist Laser, Cryo-Freeze Beam, Flamethrower, Shoulder Minigun, Arc Whip, Gravity Beam, Gamma Unibeam, and Proton Cannon.
+- **3D Weapon Deployment Animations:** Armor-mounted weapons smoothly slide, unfold, and extend out of the suit before/during firing and retract afterward.
+- **Custom Per-Weapon Sound Profiles:** Dedicated multi-layered sci-fi sound effects for all 20 suit weapons.
+- **MCU Movie Hologram UI Overhaul:** Upgraded Stark Armor Station, Stark Fabrication Table, and Hall of Armor Gantry screens to translucent cyan holographic glass with outer projection halos and animated scanning beams.
+- **Upgraded 3D Multiblock Blueprint Hologram + Jade/WTHIT-Style Hover HUD:** Full 3D wireframe ghost block cubes with crosshair highlighting and a top-center Jade-style tooltip showing the exact required block icon, block name, placement status, and mod tag.
+
+---
+
+## [3.4.0] - 2026-12-26
+### Changed
+- **Complete 64×64 HD Icon Overhaul:** Regenerated all 105 item icons across the entire mod with metallic bevels, radial plasma glows, and distinct custom silhouettes (5 Arc Reactors, 4 Modular Armor pieces + overlays, 20 Reactor Mod Chips, 20 Weapon Modules, 33 Tech Modules, ingots, ores, capsules, and 6 Villain Boss Medallions).
+
+---
+
+## [3.3.0] - 2026-12-26
+### Added
+- **Direct Arc Reactor Nanotech Transformation (Mark L / LXXXV & Endo-Sym):** Press `H` while wearing a Nanotech, Endo-Sym, or Mysterium suit to retract/materialize the full 4-piece armor directly into/out of your personal Arc Reactor housing anywhere in the world.
+- **Visible 3D Armor-Mounted Weapons:** Live 3D Shoulder Proton Cannon, extending Nanotech Energy Blade, 10 orbiting Golden Makluan Rings, Whiplash Arc Whip emitters, and Wrist Flamethrower on the suit mesh; 3D chest core syncs with personal Arc Reactor tier & glow.
+- **Suit Mastery / Combat XP Leveling (`Mk.I` → `Mk.X`):** Suits earn Combat XP from firing weapons, gaining up to `+36%` weapon power and `-27%` energy cost at `Mk.X`, displayed on the J.A.R.V.I.S. HUD.
+- **6 New Iconic Movie & Comic Pre-Made Suits (18 Total):** Mark XLII (Prodigal Son), Model 37 (Bleeding Edge), Model 51 (Model-Prime), Thorbuster Armor, Model 63 (Godbuster), and Mark XLIX (Rescue), plus paginated `SUITS` tab in the Stark Armor Station.
+- **Natural Villain Bases:** Overworld generation for A.I.M./Whiplash Tech Bunker, Ten Rings Ancient Temple, and Ultron Vibranium Foundry with boss guardians.
+- **Stark Arc Supercharger Block:** Instantly supercharges your personal Arc Reactor to 150% capacity with a 3D lightning tether.
+
+---
+
+## [3.2.0] - 2026-12-26
+### Added
+- **4 New Suit Alloys (10 Total):** Adamantium-Titanium Composite, Promethium-X Alloy, Endo-Sym Liquid Smart-Metal, and Mysterium Cosmic Alloy.
+- **6 New Reactor Upgrade Mods (20 Total) & 6 Mod Slots per Reactor:** Quantum Void Siphon, Triple-Core Overdrive, Pyro-Thermal Harvester, Bio-Sync Life Regulator, Graviton Flight Stabilizer, and Omega Stark Capacitor.
+- **6 New Suit Weapons (20 Total):** Mark I Wrist Flamethrower, Tri-Beam Repulsor Scatter, Jericho Micro-Cluster, Graviton Tractor Cannon, Gamma-Charged Hyper Unibeam, and Shoulder Proton Cannon (all with 3D effects & Weapon Wheel support).
+- **12 New Suit Tech Modules (33 Total):** Supersonic Jet Boost, Hydraulic Repulsor Gauntlets, Industrial Excavation Servos, Stark Nutrient Synthesizer, Thermal Magma Seal, Tactical Sonar Scanner, Static Tesla Aura, Shockwave Stomp Boots, Hyper-Nano Mesh Mk.II, Quantum Phase Blink, Phoenix Revive Protocol, and Godbuster Cosmic Overclock.
+- **Paginated Stark Armor Station:** Added `< PREV` / `NEXT >` navigation to `WEAPONS` and `TECH` tabs.
+
+---
+
+## [3.1.0] - 2026-12-26
+### Added
+- **Per-Player Personal Arc Reactors (`PlayerReactorManager`):** Each player owns a persistent implanted Arc Reactor (UUID-keyed, synced to client) that recharges passively even without armor and powers any suit worn. Right-click an Arc Reactor or use `IMPLANT -> PLAYER` in the Stark Armor Station to implant/swap.
+- **8 Defense & Shield Mods:** 4 Reactor Mods (Aegis Hard-Light Shield Matrix, Titanium-X Protection Core, Concussive Blast Dampener, Nanotech Auto-Barrier Core) and 4 Suit Tech Modules (Reinforced Titanium Plating, Reactive Energy Shielding, Repulsor Projectile Deflector, Aegis Omni-Shield).
+
+---
+
+## [3.0.0] - 2026-12-26
+### Added
+- **3D Multiblock Blueprint Ghost Preview:** Clicking incomplete multiblock controllers projects a 3D guide.
+- **Iron Man Story Advancements Tree:** 7 Survival progression Advancements under the `IronCraft: Stark Industries` tab.
+- **First-Person Mach Speedlines:** Dynamic supersonic speedlines on the J.A.R.V.I.S. HUD while sprint-flying.
+- **Auto-Rescue & Ally Protection Protocol (`Sneak + H`):** Freefall auto-equips your nearest custom suit from a Stark Armor Stand; `Sneak + H` sends a custom suit Sentry to guard an ally.
+- **4 New Marvel Bosses (6 Total):** Whiplash (Ivan Vanko), Crimson Dynamo, Titanium Man, and The Mandarin with custom drops (Arc Plasma Whip, Ten Rings, Titanium-X Plating).
+- **Natural Stark Industries World Structures (3 Rarities) + 4 Custom Architecture Blocks:** Common Supply Outpost, Rare Research Lab, and Legendary Orbital Vault built from Stark Wall Panel, Floor Tile, Reinforced Glass, and LED Light Panel.
+
+---
+
+## [2.2.0] - 2026-12-26
+### Added
+- **6 Custom Multiblock Structural Blocks:** Launch Deck Plating, Orbital Exhaust Blast Vent, Superconducting Accelerator Coil, Stark Prism Emitter Node, Stark Titanium Floor Panel, and Robotic Gantry Servo Base required to assemble each multiblock machine.
+
+---
+
+## [2.1.0] - 2026-12-26
+### Added
+- **Transforming 3D Multiblock Machines:** Veronica Orbital Launch Pad, Particle Accelerator, and Hall of Armor Gantry transform into custom 3D rendered machines when assembled.
+- **Persistent Veronica Orbital Satellite:** Must be launched from the Veronica Launch Pad; visibly orbits in the sky and drops loaded custom/Hulkbuster suits on beacon call.
+- **Upgraded House Party Protocol:** Expanded 128m / 256m range, per-suit checkbox selection, and Recall All Sentries.
+
+---
+
+## [2.0.0] - 2026-12-26
+### Added
+- **Survival Progression & World Gen:** Palladium Ore, Deepslate Palladium Ore, Vibranium Ore, Palladium Toxicity + Chlorophyll Detox Elixir, and Particle Accelerator New Element synthesis.
+- **Boss Battles:** Iron Monger (Obadiah Stane) and Ultron Prime bosses with 3D `IronSuitMesh` models and Boss Bars.
+- **Suit Ultimates (`X`) & Mid-Air Suit Summon (`H`).**
+- **Full JEI / REI / EMI Recipe Integration.**
+
+---
+
+## [1.5.0] - 2026-12-26
+### Added
+- **Stark Fabrication Table:** Dedicated crafting station for all reactors, mods, modules, alloys, and armor pieces.
+- **Realistic Multi-Stage 3D Explosions:** Flash, Mach shockwave rings, rising fireballs, shrapnel arcs, and smoke plumes.
+
+---
+
+## [1.4.0] - 2026-12-26
+### Added
+- **Per-Weapon Cooldowns** with live HUD countdowns.
+- **MCU Curved-Visor J.A.R.V.I.S. HUD** and **Spider-Man/MCU Rotating Radial Weapon Wheel (`R`)**.
+- **Physical 3D Flying Homing Rockets** (replacing beam rockets).
+
+---
+
+## [1.3.0] - 2026-12-26
+### Added
+- **Directional Stark Armor Stands** with full 3D `IronSuitMesh` armor display and 50-block Hall of Armor linking UI.
+- **Bold Custom 3D Sculpted Iron Man Armor Models** with tapered chestplates, pauldrons, and emissive cores.
+
+---
+
+## [1.2.0] - 2026-12-26
+### Added
+- **Giant Hulkbuster & Heavy Mech Frame Scaling** (create custom giant armors).
+- **Flight Pose Animation** and **Toggleable Terrain Block Destruction (`B`)**.
+- **Avengers-Style Robotic Gantry Equip/Unequip Animation** and **Full Custom RGB Paint Mixer**.
+
+---
+
+## [1.1.0] - 2026-12-26
+### Added
+- Modernized **Stark Armor Station UI**, custom **3D Attacks**, **J.A.R.V.I.S. HUD**, and **Custom Layered Sci-Fi Sounds**.
+
+---
+
+## [1.0.0] - 2026-12-26
+### Added
+- Initial release of **IronCraft** for **Minecraft 1.21.11 (Fabric)** by **Pachecows**: 5 Arc Reactor tiers, modular armor system, pre-made movie/comic suits, weapons, flight, and Stark Armor Station.

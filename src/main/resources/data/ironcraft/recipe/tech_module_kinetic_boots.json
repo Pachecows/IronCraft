@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "VCV",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:anvil",
+    "P": "minecraft:piston",
+    "V": "ironcraft:vibranium_ingot",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_kinetic_boots",
+    "count": 1
+  }
+}

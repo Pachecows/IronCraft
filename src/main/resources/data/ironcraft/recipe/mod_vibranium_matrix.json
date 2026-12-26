@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VAV",
+    "SRS",
+    "VAV"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "R": "minecraft:redstone_block",
+    "S": "ironcraft:stark_circuit",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:mod_vibranium_matrix",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IQI", "ICI", "IQI"],
+  "key": { "I": "minecraft:iron_ingot", "Q": "minecraft:quartz", "C": "ironcraft:stark_circuit" },
+  "result": { "id": "ironcraft:stark_titanium_casing", "count": 4 }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VTV",
+    "TST",
+    "VTV"
+  ],
+  "key": {
+    "S": "ironcraft:stark_circuit",
+    "T": "ironcraft:titanium_x_plating",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_vibranium_absorb",
+    "count": 1
+  }
+}

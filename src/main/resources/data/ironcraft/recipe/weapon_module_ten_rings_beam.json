@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " U ",
+    "GMG",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "S": "ironcraft:stark_circuit",
+    "U": "ironcraft:uru_ingot",
+    "M": "ironcraft:mandarin_ten_rings"
+  },
+  "result": {
+    "id": "ironcraft:weapon_module_ten_rings_beam",
+    "count": 1
+  }
+}

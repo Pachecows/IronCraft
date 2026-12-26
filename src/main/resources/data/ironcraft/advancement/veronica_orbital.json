@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:nanotech_age",
+  "display": {
+    "icon": { "id": "ironcraft:veronica_beacon" },
+    "title": "Veronica in Orbit",
+    "description": "Build a Veronica Beacon to call down Hulkbuster and custom heavy suits from space.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:veronica_beacon" }
+        ]
+      }
+    }
+  }
+}

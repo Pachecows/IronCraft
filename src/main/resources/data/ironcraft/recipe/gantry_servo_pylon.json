@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GPG", "ICI", "GPG"],
+  "key": { "G": "minecraft:gold_ingot", "P": "minecraft:piston", "I": "minecraft:iron_ingot", "C": "ironcraft:stark_circuit" },
+  "result": { "id": "ironcraft:gantry_servo_pylon", "count": 4 }
+}

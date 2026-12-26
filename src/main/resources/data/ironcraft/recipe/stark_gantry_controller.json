@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PCP", "IRI", "III"],
+  "key": { "P": "minecraft:piston", "C": "ironcraft:stark_circuit", "I": "minecraft:iron_block", "R": "ironcraft:arc_reactor_mark_i" },
+  "result": { "id": "ironcraft:stark_gantry_controller", "count": 1 }
+}

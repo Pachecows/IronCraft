@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["VBV", "VNV", "VVV"],
+  "key": { "V": "ironcraft:vibranium_ingot", "B": "minecraft:beacon", "N": "ironcraft:arc_reactor_nanotech" },
+  "result": { "id": "ironcraft:veronica_beacon", "count": 1 }
+}

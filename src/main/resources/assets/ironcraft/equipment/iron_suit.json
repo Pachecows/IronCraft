@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ironcraft:iron_suit",
+        "dyeable": {
+          "color_when_undyed": -5105640
+        }
+      },
+      {
+        "texture": "ironcraft:iron_suit_overlay"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ironcraft:iron_suit",
+        "dyeable": {
+          "color_when_undyed": -5105640
+        }
+      },
+      {
+        "texture": "ironcraft:iron_suit_overlay"
+      }
+    ]
+  }
+}

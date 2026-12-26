@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "ironcraft:palladium_ore",
+  "result": { "id": "ironcraft:palladium_ingot" },
+  "experience": 0.8,
+  "cookingtime": 200
+}

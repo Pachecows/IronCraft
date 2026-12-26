@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/iron_suit_helmet",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -5105640
+      }
+    ]
+  }
+}

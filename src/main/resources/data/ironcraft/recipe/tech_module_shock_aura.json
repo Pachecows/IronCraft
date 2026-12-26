@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "VCV",
+    " L "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "L": "minecraft:lightning_rod",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_shock_aura",
+    "count": 1
+  }
+}

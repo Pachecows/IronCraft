@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "GCG",
+    " G "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "G": "ironcraft:gold_titanium_ingot",
+    "A": "minecraft:golden_carrot"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_auto_feeder",
+    "count": 1
+  }
+}

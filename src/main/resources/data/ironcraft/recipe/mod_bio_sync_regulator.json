@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AVA",
+    "VCV",
+    "AVA"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "A": "minecraft:golden_apple",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:mod_bio_sync_regulator",
+    "count": 1
+  }
+}

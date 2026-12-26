@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ironcraft:block/stark_reinforced_glass"
+  }
+}

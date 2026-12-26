@@ -1,0 +1,183 @@
+package com.pachecows.ironcraft.suit;
+
+import com.pachecows.ironcraft.reactor.ReactorMod;
+import com.pachecows.ironcraft.reactor.ReactorTier;
+
+import java.util.List;
+
+public enum SuitPreset {
+    MARK_I(
+        "mark_i", "Mark I (Cave Suit)", "Iron Man (2008)",
+        SuitAlloy.SCRAP_IRON, SuitPaint.MARK_I_STEEL, ReactorTier.MARK_I,
+        List.of(),
+        List.of(SuitWeapon.MICRO_MISSILES, SuitWeapon.REPULSOR),
+        List.of(SuitAbility.FLIGHT)
+    ),
+    MARK_III(
+        "mark_iii", "Mark III (Classic)", "Iron Man (2008)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.MARK_II,
+        List.of(ReactorMod.CAPACITOR_I),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.MICRO_MISSILES, SuitWeapon.TANK_BUSTER, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.THERMAL_OPTICS)
+    ),
+    MARK_V(
+        "mark_v", "Mark V (Suitcase)", "Iron Man 2 (2010)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.SILVER_CENTURION, ReactorTier.MARK_II,
+        List.of(ReactorMod.SUPERCONDUCTOR),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.COMBAT_AI)
+    ),
+    MARK_VII(
+        "mark_vii", "Mark VII (Avengers)", "The Avengers (2012)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.CAPACITOR_I, ReactorMod.KINETIC_DYNAMO),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.WRIST_LASER, SuitWeapon.MICRO_MISSILES, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.LIGHTNING_ABSORB, SuitAbility.LIFE_SUPPORT, SuitAbility.HYDRO_THRUSTERS)
+    ),
+    HULKBUSTER(
+        "hulkbuster", "Mark XLIV (Hulkbuster)", "Age of Ultron (2015)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.HULKBUSTER, ReactorTier.NANOTECH,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.KINETIC_DYNAMO),
+        List.of(SuitWeapon.UNIBEAM, SuitWeapon.TANK_BUSTER, SuitWeapon.MICRO_MISSILES, SuitWeapon.ORBITAL_STRIKE, SuitWeapon.SONIC_DISRUPTOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.HULKBUSTER_SERVOS, SuitAbility.ENERGY_SHIELD, SuitAbility.EMERGENCY_OVERDRIVE)
+    ),
+    MARK_LXXXV(
+        "mark_lxxxv", "Mark LXXXV (Endgame)", "Avengers: Endgame (2019)",
+        SuitAlloy.NANOTECH, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.NANOTECH,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.SUPERCONDUCTOR, ReactorMod.KINETIC_DYNAMO),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.PLASMA_CANNON, SuitWeapon.UNIBEAM, SuitWeapon.ENERGY_BLADE, SuitWeapon.MICRO_MISSILES, SuitWeapon.WRIST_LASER),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.NANO_REPAIR, SuitAbility.NANO_MEDBAY, SuitAbility.LIFE_SUPPORT, SuitAbility.LIGHTNING_ABSORB, SuitAbility.COMBAT_AI)
+    ),
+    WAR_MACHINE(
+        "war_machine", "War Machine Mk.II", "Iron Man 2 / 3",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.WAR_MACHINE, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.CAPACITOR_I, ReactorMod.OVERCLOCK_CORE),
+        List.of(SuitWeapon.SHOULDER_MINIGUN, SuitWeapon.MICRO_MISSILES, SuitWeapon.TANK_BUSTER, SuitWeapon.REPULSOR, SuitWeapon.SONIC_DISRUPTOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.THERMAL_OPTICS, SuitAbility.LIFE_SUPPORT, SuitAbility.COMBAT_AI)
+    ),
+    IRON_PATRIOT(
+        "iron_patriot", "Iron Patriot", "Iron Man 3 / Endgame",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.IRON_PATRIOT, ReactorTier.NANOTECH,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.OVERCLOCK_CORE),
+        List.of(SuitWeapon.SHOULDER_MINIGUN, SuitWeapon.TANK_BUSTER, SuitWeapon.MICRO_MISSILES, SuitWeapon.UNIBEAM, SuitWeapon.EMP_PULSE),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.LIFE_SUPPORT, SuitAbility.COMBAT_AI)
+    ),
+    SILVER_CENTURION(
+        "silver_centurion", "Silver Centurion (Mk.XXXIII)", "Marvel Comics / IM3",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.SILVER_CENTURION, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.SUPERCONDUCTOR),
+        List.of(SuitWeapon.UNIBEAM, SuitWeapon.ENERGY_BLADE, SuitWeapon.REPULSOR, SuitWeapon.EMP_PULSE),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.THERMAL_OPTICS, SuitAbility.MAGNETIC_TRACTOR)
+    ),
+    STEALTH_MK_XV(
+        "stealth_mk_xv", "Mark XV (Sneaky Stealth)", "Marvel Comics / IM3",
+        SuitAlloy.STEALTH_POLYMER, SuitPaint.STEALTH_BLACK, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.SUPERCONDUCTOR, ReactorMod.SOLAR_ARRAY),
+        List.of(SuitWeapon.EMP_PULSE, SuitWeapon.REPULSOR, SuitWeapon.CRYO_BEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.STEALTH_CLOAK, SuitAbility.THERMAL_OPTICS, SuitAbility.MAGNETIC_TRACTOR)
+    ),
+    SUPERIOR_IRON_MAN(
+        "superior_iron_man", "Superior Iron Man (Endo-Sym)", "Marvel Comics",
+        SuitAlloy.NANOTECH, SuitPaint.SUPERIOR_CHROME, ReactorTier.QUANTUM,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.SUPERCONDUCTOR, ReactorMod.OVERCLOCK_CORE),
+        List.of(SuitWeapon.PLASMA_CANNON, SuitWeapon.REPULSOR, SuitWeapon.SONIC_DISRUPTOR, SuitWeapon.ENERGY_BLADE, SuitWeapon.UNIBEAM, SuitWeapon.EMP_PULSE),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.NANO_REPAIR, SuitAbility.NANO_MEDBAY, SuitAbility.LIFE_SUPPORT, SuitAbility.COMBAT_AI, SuitAbility.EMERGENCY_OVERDRIVE)
+    ),
+    GODKILLER_URU(
+        "godkiller_uru", "Iron Destroyer (Uru-Tech)", "Marvel Comics (Fear Itself)",
+        SuitAlloy.URU_ENCHANTED, SuitPaint.GODKILLER_URU, ReactorTier.QUANTUM,
+        List.of(ReactorMod.CAPACITOR_III, ReactorMod.SUPERCONDUCTOR, ReactorMod.KINETIC_DYNAMO, ReactorMod.OVERCLOCK_CORE),
+        List.of(SuitWeapon.ORBITAL_STRIKE, SuitWeapon.UNIBEAM, SuitWeapon.PLASMA_CANNON, SuitWeapon.TANK_BUSTER, SuitWeapon.WRIST_LASER, SuitWeapon.ENERGY_BLADE, SuitWeapon.EMP_PULSE),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.HULKBUSTER_SERVOS, SuitAbility.LIFE_SUPPORT, SuitAbility.NANO_REPAIR, SuitAbility.NANO_MEDBAY, SuitAbility.LIGHTNING_ABSORB, SuitAbility.COMBAT_AI, SuitAbility.MAGNETIC_TRACTOR, SuitAbility.EMERGENCY_OVERDRIVE)
+    ),
+    MARK_XLII(
+        "mark_xlii", "Mark XLII (Prodigal Son)", "Iron Man 3 (2013)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.PRODIGAL_SON, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.GRAVITON_STABILIZER),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.REPULSOR_SHOTGUN, SuitWeapon.MICRO_MISSILES, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.JET_DASH, SuitAbility.KINETIC_BOOTS, SuitAbility.COMBAT_AI)
+    ),
+    BLEEDING_EDGE(
+        "bleeding_edge", "Model 37 (Bleeding Edge)", "Invincible Iron Man Comics",
+        SuitAlloy.NANOTECH, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.NANOTECH,
+        List.of(ReactorMod.CAPACITOR_III, ReactorMod.SUPERCONDUCTOR, ReactorMod.AEGIS_SHIELD_MATRIX),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.PLASMA_CANNON, SuitWeapon.ENERGY_BLADE, SuitWeapon.UNIBEAM, SuitWeapon.CLUSTER_BOMB),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.SELF_REPAIR_II, SuitAbility.REACTIVE_SHIELD, SuitAbility.NANO_MEDBAY, SuitAbility.LIFE_SUPPORT)
+    ),
+    MODEL_PRIME(
+        "model_prime", "Model 51 (Model-Prime)", "All-New Iron Man Comics",
+        SuitAlloy.SYMBIOTE_ENDO, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.NANOTECH,
+        List.of(ReactorMod.QUANTUM_SIPHON, ReactorMod.NANO_BARRIER_CORE),
+        List.of(SuitWeapon.REPULSOR_SHOTGUN, SuitWeapon.GRAVITY_BEAM, SuitWeapon.ENERGY_BLADE, SuitWeapon.UNIBEAM, SuitWeapon.SONIC_DISRUPTOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.QUANTUM_PHASE, SuitAbility.PROJECTILE_DEFLECTOR, SuitAbility.TELEPORT_BLINK, SuitAbility.SELF_REPAIR_II)
+    ),
+    THORBUSTER(
+        "thorbuster", "Thorbuster Armor", "Thor / Iron Man Comics",
+        SuitAlloy.URU_ENCHANTED, SuitPaint.THORBUSTER_ASGARD, ReactorTier.QUANTUM,
+        List.of(ReactorMod.KINETIC_DYNAMO, ReactorMod.TESLA_MATRIX, ReactorMod.TITANIUM_ARMOR_CORE),
+        List.of(SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.UNIBEAM, SuitWeapon.EMP_PULSE, SuitWeapon.TANK_BUSTER),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.HULKBUSTER_SERVOS, SuitAbility.LIGHTNING_ABSORB, SuitAbility.AEGIS_DOME, SuitAbility.SHOCK_AURA, SuitAbility.REINFORCED_PLATING)
+    ),
+    GODBUSTER(
+        "godbuster", "Model 63 (Godbuster)", "Tony Stark: Iron Man Comics",
+        SuitAlloy.MYSTERIUM, SuitPaint.SUPERIOR_CHROME, ReactorTier.QUANTUM,
+        List.of(ReactorMod.OMEGA_CAPACITOR, ReactorMod.ARC_OVERDRIVE, ReactorMod.MAKLUAN_AMPLIFIER, ReactorMod.NANO_BARRIER_CORE),
+        List.of(SuitWeapon.PROTON_CANNON, SuitWeapon.ORBITAL_STRIKE, SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.TEN_RINGS_BEAM, SuitWeapon.PLASMA_CANNON),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.GODBUSTER_OVERCLOCK, SuitAbility.PHOENIX_PROTOCOL, SuitAbility.AEGIS_DOME, SuitAbility.SELF_REPAIR_II, SuitAbility.TELEPORT_BLINK)
+    ),
+    RESCUE(
+        "rescue", "Mark XLIX (Rescue)", "Avengers: Endgame (2019)",
+        SuitAlloy.NANOTECH, SuitPaint.RESCUE_BLUE, ReactorTier.NANOTECH,
+        List.of(ReactorMod.AEGIS_SHIELD_MATRIX, ReactorMod.BIO_SYNC_REGULATOR, ReactorMod.SUPERCONDUCTOR),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.SONIC_DISRUPTOR, SuitWeapon.EMP_PULSE, SuitWeapon.GRAVITY_BEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.AEGIS_DOME, SuitAbility.REACTIVE_SHIELD, SuitAbility.NANO_MEDBAY, SuitAbility.LIFE_SUPPORT, SuitAbility.SONAR_PULSE)
+    );
+
+    private final String id;
+    private final String displayName;
+    private final String source;
+    private final SuitAlloy alloy;
+    private final SuitPaint paint;
+    private final ReactorTier reactorTier;
+    private final List<ReactorMod> reactorMods;
+    private final List<SuitWeapon> weapons;
+    private final List<SuitAbility> abilities;
+
+    SuitPreset(String id, String displayName, String source, SuitAlloy alloy, SuitPaint paint,
+               ReactorTier reactorTier, List<ReactorMod> reactorMods,
+               List<SuitWeapon> weapons, List<SuitAbility> abilities) {
+        this.id = id;
+        this.displayName = displayName;
+        this.source = source;
+        this.alloy = alloy;
+        this.paint = paint;
+        this.reactorTier = reactorTier;
+        this.reactorMods = reactorMods;
+        this.weapons = weapons;
+        this.abilities = abilities;
+    }
+
+    public String getId() { return id; }
+    public String getDisplayName() { return displayName; }
+    public String getSource() { return source; }
+    public SuitAlloy getAlloy() { return alloy; }
+    public SuitPaint getPaint() { return paint; }
+    public SuitScale getScale() {
+        return switch (this) {
+            case HULKBUSTER, THORBUSTER -> SuitScale.HULKBUSTER;
+            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER -> SuitScale.HEAVY;
+            default -> SuitScale.STANDARD;
+        };
+    }
+    public ReactorTier getReactorTier() { return reactorTier; }
+    public List<ReactorMod> getReactorMods() { return reactorMods; }
+    public List<SuitWeapon> getWeapons() { return weapons; }
+    public List<SuitAbility> getAbilities() { return abilities; }
+
+    public static SuitPreset byId(String id) {
+        for (SuitPreset p : values()) {
+            if (p.id.equals(id)) return p;
+        }
+        return MARK_III;
+    }
+}

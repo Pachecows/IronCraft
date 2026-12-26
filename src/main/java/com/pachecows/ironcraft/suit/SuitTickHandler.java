@@ -1,0 +1,524 @@
+package com.pachecows.ironcraft.suit;
+
+import com.pachecows.ironcraft.reactor.ReactorData;
+import com.pachecows.ironcraft.reactor.ReactorMod;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+public class SuitTickHandler {
+    private static final Set<UUID> MANAGED_FLIERS = new HashSet<>();
+    private static final Map<UUID, Integer> PALLADIUM_TOXICITY = new HashMap<>();
+    private static final Map<UUID, Long> PHOENIX_COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, Long> BLINK_COOLDOWNS = new HashMap<>();
+
+    public static void clearPalladiumToxicity(UUID playerId) {
+        PALLADIUM_TOXICITY.remove(playerId);
+    }
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(SuitTickHandler::onServerTick);
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register(SuitTickHandler::onAllowDamage);
+    }
+
+    private static void onServerTick(MinecraftServer server) {
+        GantryAnimationManager.tick(server);
+        SuitCombatHandler.tickRockets(server);
+        long time = server.getTicks();
+        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            tickPlayer(player, time);
+        }
+    }
+
+    private static void tickPlayer(ServerPlayerEntity player, long time) {
+        SuitData suit = SuitHelper.getSuitData(player);
+        ReactorData reactor = SuitHelper.getReactorData(player);
+        boolean creative = player.getAbilities().creativeMode || player.isSpectator();
+
+        if (suit == null || reactor == null) {
+            // Even without armor, a player's personal implanted Arc Reactor recharges passively!
+            if (reactor != null && time % 20 == 0 && player.getEntityWorld() instanceof ServerWorld sw) {
+                boolean inSunlight = sw.isDay() && sw.isSkyVisible(player.getBlockPos().up());
+                int recharge = reactor.getRechargePerSec(inSunlight);
+                if (reactor.energy() < reactor.getMaxEnergy()) {
+                    reactor = reactor.addEnergy(recharge, false);
+                    SuitHelper.setReactorData(player, reactor);
+                }
+                if (reactor.energy() > 0 || creative) {
+                    if (reactor.hasMod(ReactorMod.TITANIUM_ARMOR_CORE)) {
+                        player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 45, 0, true, false, false));
+                    }
+                    if (reactor.hasMod(ReactorMod.AEGIS_SHIELD_MATRIX) && time % 200 == 0 && !player.hasStatusEffect(StatusEffects.ABSORPTION)) {
+                        player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 240, 1, true, false, false));
+                    }
+                }
+            }
+            // Auto-Rescue Protocol (Iron Man 3): If falling dangerously without armor, auto-summon nearest custom suit from a Stark Armor Stand!
+            if (!creative && player.fallDistance >= 9.0f && time % 10 == 0 && player.getEntityWorld() instanceof ServerWorld sw) {
+                int range = com.pachecows.ironcraft.block.StarkGantryControllerBlock.getLinkRange();
+                for (var stand : com.pachecows.ironcraft.block.StarkGantryControllerBlock.findLinkedStands(sw, player.getBlockPos(), range)) {
+                    if (stand.hasAnyArmor()) {
+                        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+                        for (int i = 0; i < 4; i++) {
+                            ItemStack piece = stand.getPiece(i).copy();
+                            if (!piece.isEmpty()) {
+                                player.equipStack(slots[i], piece);
+                                stand.setPiece(i, ItemStack.EMPTY);
+                            }
+                        }
+                        player.fallDistance = 0f;
+                        player.setVelocity(player.getVelocity().x, 0.2, player.getVelocity().z);
+                        player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                        com.pachecows.ironcraft.registry.ModSounds.playSuitDeploy(sw, player.getX(), player.getY(), player.getZ());
+                        player.sendMessage(Text.literal("J.A.R.V.I.S.: AUTO-RESCUE ENGAGED! Custom suit deployed mid-fall!").formatted(Formatting.AQUA), true);
+                        return;
+                    }
+                }
+            }
+            // If we previously granted flight, revoke it safely
+            if (MANAGED_FLIERS.remove(player.getUuid()) && !creative) {
+                player.getAbilities().allowFlying = false;
+                player.getAbilities().flying = false;
+                player.sendAbilitiesUpdate();
+            }
+            return;
+        }
+
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
+
+        // 1. Passive Arc Reactor Recharge + Low Power Alert + Iron Man 2 Palladium Toxicity (once per second)
+        if (time % 20 == 0) {
+            boolean inSunlight = world.isDay() && world.isSkyVisible(player.getBlockPos().up());
+            int recharge = reactor.getRechargePerSec(inSunlight);
+            if (reactor.energy() < reactor.getMaxEnergy()) {
+                reactor = reactor.addEnergy(recharge, false);
+                SuitHelper.setReactorData(player, reactor);
+            }
+            if (!creative && reactor.getMaxEnergy() > 0 && reactor.energy() < reactor.getMaxEnergy() * 0.15f && time % 200 == 0) {
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Warning — Arc Reactor power below 15%!").formatted(Formatting.RED), true);
+            }
+            // Palladium Toxicity (Tier 1 & 2 Palladium cores only — Tier 3+ Vibranium/Nanotech/Quantum are 100% clean!)
+            if (!creative && reactor.getTier().getTier() <= 2 && time % 200 == 0) {
+                int tox = Math.min(100, PALLADIUM_TOXICITY.getOrDefault(player.getUuid(), 0) + 2);
+                PALLADIUM_TOXICITY.put(player.getUuid(), tox);
+                if (tox == 40 || tox == 70 || tox >= 90) {
+                    player.sendMessage(Text.literal("J.A.R.V.I.S.: Blood Palladium Toxicity at " + tox + "%! Drink Chlorophyll Elixir or synthesize New Element.").formatted(Formatting.RED), true);
+                }
+                if (tox >= 80) {
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 120, 0, true, false, true));
+                }
+            } else if (reactor.getTier().getTier() >= 3) {
+                PALLADIUM_TOXICITY.remove(player.getUuid());
+            }
+        }
+
+        boolean hasPower = reactor.energy() > 0 || creative;
+
+        // 2. Gold-Titanium Icing Immunity
+        if (suit.getAlloy() == SuitAlloy.GOLD_TITANIUM) {
+            player.setFrozenTicks(0);
+        }
+
+        // 3. Flight Thrusters
+        boolean canFly = hasPower && suit.hasAbility(SuitAbility.FLIGHT) && suit.flightEnabled() && SuitHelper.isWearingBoots(player);
+        if (canFly) {
+            if (!player.getAbilities().allowFlying) {
+                player.getAbilities().allowFlying = true;
+                player.sendAbilitiesUpdate();
+            }
+            MANAGED_FLIERS.add(player.getUuid());
+
+            if (player.getAbilities().flying) {
+                boolean boosting = player.isSprinting();
+                int drain = boosting ? 6 : 2;
+                if (!creative && time % 2 == 0) {
+                    reactor = reactor.consume(drain);
+                    SuitHelper.setReactorData(player, reactor);
+                }
+                if (boosting) {
+                    Vec3d look = player.getRotationVec(1.0f).normalize();
+                    Vec3d vel = player.getVelocity();
+                    double boostSpeed = (suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER)) ? 1.85 : 1.35;
+                    player.setVelocity(vel.lerp(look.multiply(boostSpeed), 0.28));
+                    player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                    // Supersonic Mach Vapor Cone Ring every 8 ticks!
+                    if (time % 8 == 0) {
+                        SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
+                            player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(1.2)),
+                            0xE0F2FE, 6);
+                    }
+                }
+                // Thruster particles
+                if (time % 2 == 0) {
+                    world.spawnParticles(ParticleTypes.FLAME, player.getX(), player.getY() - 0.1, player.getZ(),
+                        boosting ? 4 : 2, 0.18, 0.05, 0.18, 0.02);
+                    world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.1, player.getZ(),
+                        boosting ? 3 : 1, 0.2, 0.1, 0.2, 0.03);
+                }
+            }
+        } else if (MANAGED_FLIERS.remove(player.getUuid()) && !creative) {
+            player.getAbilities().allowFlying = false;
+            player.getAbilities().flying = false;
+            player.sendAbilitiesUpdate();
+        }
+
+        if (!hasPower) return;
+
+        // 4. Active & Passive Suit Abilities (refreshed every 20 ticks)
+        if (time % 20 == 0) {
+            if (suit.hasAbility(SuitAbility.HULKBUSTER_SERVOS)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 45, 2, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.JUMP_BOOST, 45, 1, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 45, 0, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.AEGIS_DOME)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 45, 1, true, false, false));
+            } else if (reactor.hasMod(ReactorMod.TITANIUM_ARMOR_CORE)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 45, 0, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.GODBUSTER_OVERCLOCK)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 45, 3, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 45, 2, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 45, 1, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.JET_DASH) || suit.getAlloy() == SuitAlloy.SYMBIOTE_ENDO) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 45, 0, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.POWER_PUNCH)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 45, 1, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.MINING_LASER)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, 45, 2, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.LAVA_WALKER) || suit.getAlloy() == SuitAlloy.PROMETHIUM) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 45, 0, true, false, false));
+                player.extinguish();
+            }
+            if (suit.getAlloy() == SuitAlloy.MYSTERIUM) {
+                player.removeStatusEffect(StatusEffects.POISON);
+                player.removeStatusEffect(StatusEffects.WITHER);
+                player.removeStatusEffect(StatusEffects.WEAKNESS);
+                player.removeStatusEffect(StatusEffects.SLOWNESS);
+            }
+            if (reactor.hasMod(ReactorMod.BIO_SYNC_REGULATOR)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 45, 0, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.SATURATION, 45, 0, true, false, false));
+            }
+            if ((reactor.hasMod(ReactorMod.THERMAL_HARVESTER) || suit.getAlloy() == SuitAlloy.PROMETHIUM)
+                && (player.isOnFire() || player.isInLava())) {
+                reactor = reactor.addEnergy(800, false);
+                SuitHelper.setReactorData(player, reactor);
+            }
+            if (suit.hasAbility(SuitAbility.AUTO_FEEDER) && player.getHungerManager().isNotFull()) {
+                if (creative || reactor.canConsume(60)) {
+                    player.getHungerManager().add(4, 0.8f);
+                    if (!creative) {
+                        reactor = reactor.consume(60);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                }
+            }
+            if (suit.hasAbility(SuitAbility.SELF_REPAIR_II)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 45, 1, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.SONAR_PULSE) && time % 60 == 0) {
+                Box scan = Box.of(player.getEntityPos(), 64, 32, 64);
+                for (LivingEntity mob : world.getEntitiesByClass(LivingEntity.class, scan, e -> e != player && e.isAlive() && e instanceof net.minecraft.entity.mob.HostileEntity)) {
+                    mob.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 80, 0, true, false, false));
+                }
+            }
+            if (suit.hasAbility(SuitAbility.SHOCK_AURA) && time % 40 == 0) {
+                Box aura = Box.of(player.getEntityPos(), 10, 6, 10);
+                for (LivingEntity mob : world.getEntitiesByClass(LivingEntity.class, aura, e -> e != player && e.isAlive() && e instanceof net.minecraft.entity.mob.HostileEntity)) {
+                    mob.damage(world, world.getDamageSources().magic(), 5.0f);
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.ARC_WHIP_LASH, player.getEyePos(), mob.getEyePos(), 0x38BDF8, 6);
+                }
+            }
+            if ((suit.hasAbility(SuitAbility.REACTIVE_SHIELD) || reactor.hasMod(ReactorMod.AEGIS_SHIELD_MATRIX))
+                && time % 200 == 0 && !player.hasStatusEffect(StatusEffects.ABSORPTION)) {
+                if (creative || reactor.canConsume(150)) {
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 240, 1, true, false, false));
+                    if (!creative) {
+                        reactor = reactor.consume(150);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                }
+            }
+            if (suit.hasAbility(SuitAbility.LIFE_SUPPORT) && SuitHelper.isWearingFullSuit(player)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.WATER_BREATHING, 45, 0, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 45, 0, true, false, false));
+                player.removeStatusEffect(StatusEffects.POISON);
+                player.removeStatusEffect(StatusEffects.WITHER);
+            }
+            if (suit.hasAbility(SuitAbility.THERMAL_OPTICS) && SuitHelper.isWearingHelmet(player)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 240, 0, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.COMBAT_AI)) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 45, 1, true, false, false));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, 45, 1, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.HYDRO_THRUSTERS) && player.isTouchingWater()) {
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.DOLPHINS_GRACE, 45, 1, true, false, false));
+            }
+            if (suit.hasAbility(SuitAbility.NANO_MEDBAY) && player.getHealth() < player.getMaxHealth() * 0.55f) {
+                if (creative || reactor.canConsume(120)) {
+                    player.heal(2.0f);
+                    if (!creative) {
+                        reactor = reactor.consume(120);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                    world.spawnParticles(ParticleTypes.HEART, player.getX(), player.getY() + 1.5, player.getZ(), 2, 0.3, 0.3, 0.3, 0.02);
+                }
+            }
+            if (suit.hasAbility(SuitAbility.EMERGENCY_OVERDRIVE) && player.getHealth() < player.getMaxHealth() * 0.30f && !player.hasStatusEffect(StatusEffects.ABSORPTION)) {
+                if (creative || reactor.canConsume(500)) {
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 240, 2, true, false, true));
+                    if (!creative) {
+                        reactor = reactor.consume(500);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.EMP_PULSE, player.getEntityPos().add(0, 1, 0),
+                        player.getEntityPos().add(0, 2, 0), reactor.getTier().getGlowColor(), 14);
+                    player.sendMessage(Text.literal("J.A.R.V.I.S.: Emergency Overdrive Protocol Engaged!").formatted(Formatting.GOLD), true);
+                }
+            }
+        }
+
+        // Magnetic Item Tractor Beam
+        if (suit.hasAbility(SuitAbility.MAGNETIC_TRACTOR) && time % 4 == 0) {
+            Box magnetBox = Box.of(player.getEntityPos(), 18.0, 10.0, 18.0);
+            for (var itemEntity : world.getEntitiesByClass(net.minecraft.entity.ItemEntity.class, magnetBox, e -> e.isAlive() && !e.cannotPickup())) {
+                Vec3d pull = player.getEntityPos().add(0, 0.7, 0).subtract(itemEntity.getEntityPos()).normalize().multiply(0.45);
+                itemEntity.addVelocity(pull.x, pull.y, pull.z);
+            }
+        }
+
+        // 5. Stealth Cloak
+        if (suit.hasAbility(SuitAbility.STEALTH_CLOAK) && suit.stealthEnabled()) {
+            if (time % 10 == 0) {
+                if (!creative && !reactor.canConsume(20)) {
+                    SuitHelper.setSuitData(player, suit.withStealth(false));
+                } else {
+                    if (!creative) {
+                        reactor = reactor.consume(20);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                    player.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 30, 0, true, false, false));
+                }
+            }
+        }
+
+        // 6. Hard-Light Energy Shield idle shimmer
+        if (suit.hasAbility(SuitAbility.ENERGY_SHIELD) && suit.shieldEnabled()) {
+            if (time % 10 == 0) {
+                int idleCost = (reactor.hasMod(ReactorMod.AEGIS_SHIELD_MATRIX) || suit.hasAbility(SuitAbility.AEGIS_DOME)) ? 5 : 10;
+                if (!creative && !reactor.canConsume(idleCost)) {
+                    SuitHelper.setSuitData(player, suit.withShield(false));
+                } else {
+                    if (!creative) {
+                        reactor = reactor.consume(idleCost);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                    world.spawnParticles(ParticleTypes.ELECTRIC_SPARK,
+                        player.getX(), player.getY() + 1.0, player.getZ(), 4, 0.55, 0.7, 0.55, 0.01);
+                }
+            }
+        }
+
+        // Quantum Phase Blink (Sneak + Jump in air!)
+        if (suit.hasAbility(SuitAbility.TELEPORT_BLINK) && player.isSneaking() && !player.isOnGround() && player.getVelocity().y > 0.2) {
+            long ready = BLINK_COOLDOWNS.getOrDefault(player.getUuid(), 0L);
+            if (time >= ready && (creative || reactor.canConsume(250))) {
+                BLINK_COOLDOWNS.put(player.getUuid(), time + 40);
+                Vec3d start = player.getEntityPos();
+                Vec3d dest = start.add(player.getRotationVec(1.0f).normalize().multiply(10.0));
+                if (world.getBlockState(net.minecraft.util.math.BlockPos.ofFloored(dest)).isAir()) {
+                    if (!creative) {
+                        reactor = reactor.consume(250);
+                        SuitHelper.setReactorData(player, reactor);
+                    }
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.REPULSOR, start.add(0, 1, 0), dest.add(0, 1, 0), 0x22D3EE, 8);
+                    player.requestTeleport(dest.x, dest.y, dest.z);
+                    world.playSound(null, dest.x, dest.y, dest.z, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.8f, 1.5f);
+                }
+            }
+        }
+
+        // 7. Nanotech Auto-Repair
+        if ((suit.hasAbility(SuitAbility.NANO_REPAIR) || suit.hasAbility(SuitAbility.SELF_REPAIR_II)
+            || suit.getAlloy() == SuitAlloy.NANOTECH || suit.getAlloy() == SuitAlloy.SYMBIOTE_ENDO) && time % 40 == 0) {
+            EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            for (EquipmentSlot slot : slots) {
+                ItemStack piece = player.getEquippedStack(slot);
+                if (piece.getItem() instanceof ModularArmorItem && piece.isDamaged()) {
+                    if (creative || reactor.canConsume(25)) {
+                        piece.setDamage(Math.max(0, piece.getDamage() - 1));
+                        if (!creative) {
+                            reactor = reactor.consume(25);
+                            SuitHelper.setReactorData(player, reactor);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static boolean onAllowDamage(LivingEntity entity, net.minecraft.entity.damage.DamageSource source, float amount) {
+        if (!(entity instanceof ServerPlayerEntity player)) return true;
+        SuitData suit = SuitHelper.getSuitData(player);
+        ReactorData reactor = SuitHelper.getReactorData(player);
+        if (suit == null || reactor == null) return true;
+
+        ServerWorld world = (ServerWorld) player.getEntityWorld();
+
+        // 1. Lightning Capacitor ("Power at 400% capacity!" — Avengers 2012)
+        if (source.isOf(DamageTypes.LIGHTNING_BOLT) &&
+            (suit.hasAbility(SuitAbility.LIGHTNING_ABSORB) || reactor.hasMod(ReactorMod.KINETIC_DYNAMO))) {
+            ReactorData overcharged = reactor.addEnergy(reactor.getMaxEnergy(), true);
+            SuitHelper.setReactorData(player, overcharged);
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: Power overcharged! (" +
+                String.format("%,d AE", overcharged.energy()) + ")").formatted(Formatting.AQUA), true);
+            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(),
+                40, 0.6, 0.9, 0.6, 0.2);
+            return false;
+        }
+
+        // 2. Fall Damage Immunity + Hulkbuster / Kinetic Boots Ground Slam
+        if (source.isOf(DamageTypes.FALL) && (SuitHelper.isWearingBoots(player) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER)) && reactor.energy() > 0) {
+            if ((suit.hasAbility(SuitAbility.HULKBUSTER_SERVOS) || suit.hasAbility(SuitAbility.KINETIC_BOOTS)) && amount >= 3.0f) {
+                world.spawnParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY(), player.getZ(), 8, 1.5, 0.2, 1.5, 0.1);
+                world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.PLAYERS, 0.9f, 0.8f);
+                Box slam = Box.of(player.getEntityPos(), 8.0, 3.0, 8.0);
+                for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, slam, e -> e != player && e.isAlive())) {
+                    target.damage(world, world.getDamageSources().playerAttack(player), Math.min(20.0f, amount * 1.5f));
+                    target.addVelocity(0, 0.65, 0);
+                }
+            }
+            return false;
+        }
+
+        // 3. Kinetic Dynamo absorbs a portion of incoming hits as Arc Energy
+        if (reactor.hasMod(ReactorMod.KINETIC_DYNAMO)) {
+            int gained = Math.round(amount * 35);
+            reactor = reactor.addEnergy(gained, false);
+            SuitHelper.setReactorData(player, reactor);
+        }
+
+        // 4. Quantum Phase Shift (30% chance to phase through incoming attacks!)
+        if (suit.hasAbility(SuitAbility.QUANTUM_PHASE) && world.random.nextFloat() < 0.30f) {
+            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 14, 0.4, 0.7, 0.4, 0.15);
+            return false;
+        }
+
+        // 5. Tesla Arc Deflector / Crimson Dynamo Tesla Matrix shocks melee attackers!
+        if ((suit.hasAbility(SuitAbility.ARC_DEFLECTOR) || reactor.hasMod(ReactorMod.TESLA_MATRIX))
+            && source.getAttacker() instanceof LivingEntity attacker && attacker != player) {
+            attacker.damage(world, world.getDamageSources().magic(), 7.0f);
+            SuitCombatHandler.broadcastVisual(world, SuitWeapon.ARC_WHIP_LASH, player.getEyePos(), attacker.getEyePos(), 0x38BDF8, 8);
+        }
+
+        // 6. Vibranium Kinetic Burst reflects absorbed damage as a purple AoE wave!
+        if (suit.hasAbility(SuitAbility.VIBRANIUM_ABSORB) && amount >= 4.0f) {
+            Box burst = Box.of(player.getEntityPos(), 10.0, 6.0, 10.0);
+            for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, burst, t -> t != player && t.isAlive())) {
+                e.damage(world, world.getDamageSources().magic(), amount * 0.5f);
+            }
+            SuitCombatHandler.broadcastVisual(world, SuitWeapon.EMP_PULSE, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0xA855F7, 10);
+        }
+
+        // 6b. Repulsor Projectile Deflector (75% chance to deflect incoming projectiles!)
+        if (suit.hasAbility(SuitAbility.PROJECTILE_DEFLECTOR)
+            && source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_PROJECTILE)
+            && world.random.nextFloat() < 0.75f) {
+            world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ITEM_SHIELD_BLOCK.value(), SoundCategory.PLAYERS, 0.8f, 1.8f);
+            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 14, 0.5, 0.6, 0.5, 0.15);
+            return false;
+        }
+
+        // 6c. Concussive Blast Dampener (Reactor Mod: 50% chance to fully dampen explosions, fire, or projectiles)
+        if (reactor.hasMod(ReactorMod.BLAST_DAMPENER)
+            && (source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_EXPLOSION)
+                || source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_FIRE)
+                || source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_PROJECTILE))
+            && world.random.nextFloat() < 0.50f) {
+            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 12, 0.5, 0.6, 0.5, 0.1);
+            return false;
+        }
+
+        // 6d. Nanotech Auto-Barrier Core (Reactor Mod: absorbs heavy hits >= 30% max HP using Arc Energy!)
+        if (reactor.hasMod(ReactorMod.NANO_BARRIER_CORE) && amount >= player.getMaxHealth() * 0.30f) {
+            int barrierCost = 250;
+            if (player.getAbilities().creativeMode || reactor.canConsume(barrierCost)) {
+                if (!player.getAbilities().creativeMode) {
+                    SuitHelper.setReactorData(player, reactor.consume(barrierCost));
+                }
+                world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ITEM_SHIELD_BLOCK.value(), SoundCategory.PLAYERS, 1.0f, 1.6f);
+                world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.6, 0.8, 0.6, 0.16);
+                return false;
+            }
+        }
+
+        // 7. Hard-Light Energy Shield blocks incoming damage using Arc Energy
+        if (suit.hasAbility(SuitAbility.ENERGY_SHIELD) && suit.shieldEnabled()) {
+            float mult = (reactor.hasMod(ReactorMod.AEGIS_SHIELD_MATRIX) || suit.hasAbility(SuitAbility.AEGIS_DOME)) ? 0.5f : 1.0f;
+            int shieldCost = Math.max(20, Math.round(amount * 45 * mult));
+            if (player.getAbilities().creativeMode || reactor.canConsume(shieldCost)) {
+                if (!player.getAbilities().creativeMode) {
+                    SuitHelper.setReactorData(player, reactor.consume(shieldCost));
+                }
+                world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ITEM_SHIELD_BLOCK.value(), SoundCategory.PLAYERS, 0.9f, 1.4f);
+                world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(),
+                    18, 0.6, 0.7, 0.6, 0.12);
+                return false;
+            }
+        }
+
+        // 8. Phoenix Revive Protocol (Prevents lethal death once every 60s!)
+        if (suit.hasAbility(SuitAbility.PHOENIX_PROTOCOL) && player.getHealth() - amount <= 0.5f) {
+            long now = world.getTime();
+            long ready = PHOENIX_COOLDOWNS.getOrDefault(player.getUuid(), 0L);
+            if (now >= ready && (player.getAbilities().creativeMode || reactor.canConsume(2000))) {
+                PHOENIX_COOLDOWNS.put(player.getUuid(), now + 1200);
+                if (!player.getAbilities().creativeMode) {
+                    SuitHelper.setReactorData(player, reactor.consume(2000));
+                }
+                player.setHealth(player.getMaxHealth() * 0.6f);
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 200, 3));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 160, 2));
+                SuitCombatHandler.broadcastVisual(world, SuitWeapon.EMP_PULSE, player.getEntityPos().add(0, 1, 0),
+                    player.getEntityPos().add(0, 2, 0), 0xF59E0B, 24);
+                world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.ITEM_TOTEM_USE, SoundCategory.PLAYERS, 1.0f, 1.1f);
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: PHOENIX PROTOCOL ENGAGED! Lethal damage averted!").formatted(Formatting.GOLD), true);
+                return false;
+            }
+        }
+
+        return true;
+    }
+}

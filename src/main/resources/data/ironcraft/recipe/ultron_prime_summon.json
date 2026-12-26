@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["VCV", "CRC", "VCV"],
+  "key": { "V": "ironcraft:vibranium_ingot", "C": "ironcraft:stark_circuit", "R": "minecraft:redstone_block" },
+  "result": { "id": "ironcraft:ultron_prime_summon", "count": 1 }
+}

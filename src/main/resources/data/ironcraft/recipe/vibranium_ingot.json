@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["APA", "PNP", "APA"],
+  "key": { "A": "minecraft:amethyst_shard", "P": "ironcraft:palladium_ingot", "N": "minecraft:netherite_scrap" },
+  "result": { "id": "ironcraft:vibranium_ingot", "count": 1 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["CSC", "SVS", "CSC"],
+  "key": { "C": "ironcraft:stark_circuit", "S": "minecraft:ender_pearl", "V": "ironcraft:vibranium_ingot" },
+  "result": { "id": "ironcraft:nanotech_cluster", "count": 1 }
+}

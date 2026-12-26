@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "ICI",
+    "PPP"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "P": "ironcraft:palladium_ingot",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_reinforced_plating",
+    "count": 1
+  }
+}

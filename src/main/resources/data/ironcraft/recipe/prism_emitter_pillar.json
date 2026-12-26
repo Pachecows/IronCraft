@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GAG", "CSC", "GAG"],
+  "key": { "G": "minecraft:glass", "A": "minecraft:amethyst_shard", "C": "ironcraft:stark_circuit", "S": "minecraft:iron_ingot" },
+  "result": { "id": "ironcraft:prism_emitter_pillar", "count": 4 }
+}

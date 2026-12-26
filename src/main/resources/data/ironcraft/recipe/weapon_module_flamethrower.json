@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "F": "minecraft:fire_charge",
+    "P": "ironcraft:palladium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:weapon_module_flamethrower",
+    "count": 1
+  }
+}

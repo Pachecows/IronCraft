@@ -1,0 +1,244 @@
+package com.pachecows.ironcraft.world;
+
+import com.pachecows.ironcraft.block.StarkArmorStandBlockEntity;
+import com.pachecows.ironcraft.registry.ModBlocks;
+import com.pachecows.ironcraft.registry.ModEntities;
+import com.pachecows.ironcraft.registry.ModItems;
+import com.pachecows.ironcraft.suit.SuitAbility;
+import com.pachecows.ironcraft.suit.SuitHelper;
+import com.pachecows.ironcraft.suit.SuitPreset;
+import com.pachecows.ironcraft.suit.SuitWeapon;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.entity.ChestBlockEntity;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.World;
+
+import java.util.Random;
+
+/**
+ * Generates 3 tiers of Stark Industries structures naturally in newly generated Overworld chunks:
+ * - COMMON: Stark Supply Outpost (Tier 1-2 parts & Mark I/III pieces)
+ * - RARE: Stark Research Lab (Armor Stand with mid-tier suit, Stark Station, Vibranium & Tier 2-3 mods)
+ * - LEGENDARY: Stark Orbital Vault (Guarded by a Marvel Boss, Nanotech/Uru/Quantum cores & Suit Capsules!)
+ */
+public class StarkStructureGenerator {
+    public static void register() {
+        ServerChunkEvents.CHUNK_GENERATE.register((world, chunk) -> {
+            if (world.getRegistryKey() != World.OVERWORLD) return;
+            ChunkPos cp = chunk.getPos();
+            long seed = world.getSeed() ^ (cp.x * 341873128712L) ^ (cp.z * 132897987541L);
+            Random rng = new Random(seed);
+
+            int roll = rng.nextInt(420);
+            int rarity;
+            if (roll == 0) rarity = 2;          // ~1 in 420 chunks: LEGENDARY Stark Orbital Vault
+            else if (roll <= 2) rarity = 1;     // ~1 in 210 chunks: RARE Stark Research Lab
+            else if (roll <= 5) rarity = 3;     // ~1 in 140 chunks: VILLAIN BASE (A.I.M. / Ten Rings / Ultron Foundry)
+            else if (roll <= 10) rarity = 0;    // ~1 in 84 chunks: COMMON Stark Supply Outpost
+            else return;
+
+            int wx = cp.getStartX() + 4;
+            int wz = cp.getStartZ() + 4;
+            int wy = chunk.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, 4, 4);
+            if (wy < 62 || wy > 140) return;
+
+            BlockPos origin = new BlockPos(wx, wy, wz);
+            if (rarity == 3) {
+                world.getServer().execute(() -> buildVillainBase(world, origin, rng.nextInt(3), rng));
+            } else {
+                world.getServer().execute(() -> buildStructure(world, origin, rarity, rng));
+            }
+        });
+    }
+
+    private static void buildStructure(ServerWorld world, BlockPos origin, int rarity, Random rng) {
+        if (!world.isChunkLoaded(origin)) return;
+        int half = rarity == 2 ? 4 : (rarity == 1 ? 3 : 2);
+        int height = rarity == 2 ? 5 : 4;
+
+        BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        // Build clean Stark Industries bunker/lab shell
+        for (int dx = -half; dx <= half; dx++) {
+            for (int dz = -half; dz <= half; dz++) {
+                for (int dy = 0; dy <= height; dy++) {
+                    BlockPos p = origin.add(dx, dy, dz);
+                    boolean isEdgeX = Math.abs(dx) == half;
+                    boolean isEdgeZ = Math.abs(dz) == half;
+                    if (dy == 0) {
+                        world.setBlockState(p, (dx == 0 || dz == 0) ? light : floor, 2);
+                    } else if (dy == height) {
+                        world.setBlockState(p, (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) ? light : wall, 2);
+                    } else if (isEdgeX || isEdgeZ) {
+                        // Front doorway on -Z
+                        if (dz == -half && Math.abs(dx) <= 0 && (dy == 1 || dy == 2)) {
+                            world.setBlockState(p, air, 2);
+                        } else if (dy == 2 && !(isEdgeX && isEdgeZ)) {
+                            world.setBlockState(p, glass, 2);
+                        } else {
+                            world.setBlockState(p, wall, 2);
+                        }
+                    } else {
+                        world.setBlockState(p, air, 2);
+                    }
+                }
+            }
+        }
+
+        // Populate interior & rarity-scaled Stark loot chests!
+        BlockPos chestPos = origin.add(0, 1, half - 1);
+        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
+        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
+            fillLoot(chest, rarity, rng);
+        }
+
+        if (rarity >= 1) {
+            // Rare & Legendary structures include a Stark Armor Stand with a pre-mounted suit!
+            BlockPos standPos = origin.add(-half + 1, 1, 0);
+            world.setBlockState(standPos, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
+            if (world.getBlockEntity(standPos) instanceof StarkArmorStandBlockEntity stand) {
+                SuitPreset[] pool = rarity == 2
+                    ? new SuitPreset[]{SuitPreset.MARK_LXXXV, SuitPreset.SUPERIOR_IRON_MAN, SuitPreset.GODKILLER_URU, SuitPreset.HULKBUSTER}
+                    : new SuitPreset[]{SuitPreset.MARK_VII, SuitPreset.WAR_MACHINE, SuitPreset.SILVER_CENTURION, SuitPreset.STEALTH_MK_XV};
+                ItemStack[] pieces = SuitHelper.createPresetSuit(pool[rng.nextInt(pool.length)]);
+                for (int i = 0; i < 4; i++) stand.setPiece(i, pieces[i]);
+            }
+            world.setBlockState(origin.add(half - 1, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState(), 2);
+            world.setBlockState(origin.add(half - 1, 1, 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
+        }
+
+        if (rarity == 2) {
+            // Second Legendary Vault Chest + Villain Boss Guardian!
+            BlockPos chest2 = origin.add(1, 1, half - 1);
+            world.setBlockState(chest2, Blocks.CHEST.getDefaultState(), 2);
+            if (world.getBlockEntity(chest2) instanceof ChestBlockEntity c2) {
+                fillLoot(c2, 2, rng);
+            }
+            var bossType = switch (rng.nextInt(4)) {
+                case 0 -> ModEntities.ULTRON_PRIME;
+                case 1 -> ModEntities.IRON_MONGER;
+                case 2 -> ModEntities.CRIMSON_DYNAMO;
+                default -> ModEntities.TITANIUM_MAN;
+            };
+            var boss = bossType.create(world, SpawnReason.STRUCTURE);
+            if (boss != null) {
+                boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 0.5, 0f, 0f);
+                world.spawnEntity(boss);
+            }
+        }
+    }
+
+    private static void fillLoot(ChestBlockEntity chest, int rarity, Random rng) {
+        if (rarity == 0) {
+            // COMMON: Stark Supply Outpost
+            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(4)));
+            chest.setStack(1, new ItemStack(ModItems.PALLADIUM_INGOT, 2 + rng.nextInt(4)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_MARK_I));
+            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_I));
+            chest.setStack(4, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.REPULSOR)));
+            chest.setStack(5, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.FLIGHT)));
+            chest.setStack(6, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 2));
+        } else if (rarity == 1) {
+            // RARE: Stark Research Lab
+            chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 4 + rng.nextInt(5)));
+            chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 2 + rng.nextInt(3)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_VIBRANIUM));
+            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_II));
+            chest.setStack(4, new ItemStack(ModItems.MOD_SUPERCONDUCTOR));
+            chest.setStack(5, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.UNIBEAM)));
+            chest.setStack(6, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.ENERGY_SHIELD)));
+            chest.setStack(7, SuitHelper.createCapsule(SuitPreset.MARK_III));
+        } else {
+            // LEGENDARY: Stark Orbital Vault
+            chest.setStack(0, new ItemStack(ModItems.NANOTECH_CLUSTER, 3 + rng.nextInt(4)));
+            chest.setStack(1, new ItemStack(ModItems.URU_INGOT, 2 + rng.nextInt(3)));
+            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_QUANTUM));
+            chest.setStack(3, new ItemStack(ModItems.MOD_VIBRANIUM_MATRIX));
+            chest.setStack(4, new ItemStack(ModItems.MOD_MAKLUAN_AMPLIFIER));
+            chest.setStack(5, new ItemStack(ModItems.VERONICA_BEACON));
+            chest.setStack(6, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.ORBITAL_STRIKE)));
+            chest.setStack(7, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.QUANTUM_PHASE)));
+            chest.setStack(8, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
+        }
+    }
+
+    /**
+     * Generates 3 Natural Marvel Villain Bases in the Overworld:
+     * 0 = A.I.M. / Whiplash Tech Bunker (Whiplash or Crimson Dynamo)
+     * 1 = Ten Rings Ancient Temple (The Mandarin)
+     * 2 = Ultron Vibranium Foundry (Ultron Prime or Titanium Man)
+     */
+    private static void buildVillainBase(ServerWorld world, BlockPos origin, int type, Random rng) {
+        if (!world.isChunkLoaded(origin)) return;
+        int half = 4, height = 5;
+        BlockState wall = switch (type) {
+            case 0 -> ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+            case 1 -> Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState();
+            default -> Blocks.DEEPSLATE_TILES.getDefaultState();
+        };
+        BlockState accent = switch (type) {
+            case 0 -> ModBlocks.ACCELERATOR_COIL.getDefaultState();
+            case 1 -> Blocks.GOLD_BLOCK.getDefaultState();
+            default -> Blocks.REDSTONE_BLOCK.getDefaultState();
+        };
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        for (int dx = -half; dx <= half; dx++) {
+            for (int dz = -half; dz <= half; dz++) {
+                for (int dy = 0; dy <= height; dy++) {
+                    BlockPos p = origin.add(dx, dy, dz);
+                    boolean isEdgeX = Math.abs(dx) == half;
+                    boolean isEdgeZ = Math.abs(dz) == half;
+                    if (dy == 0) {
+                        world.setBlockState(p, (Math.abs(dx) == 2 && Math.abs(dz) == 2) ? accent : floor, 2);
+                    } else if (dy == height) {
+                        world.setBlockState(p, (dx == 0 && dz == 0) ? light : wall, 2);
+                    } else if (isEdgeX || isEdgeZ) {
+                        if (dz == -half && Math.abs(dx) <= 1 && dy <= 3) {
+                            world.setBlockState(p, air, 2);
+                        } else if (isEdgeX && isEdgeZ) {
+                            world.setBlockState(p, accent, 2);
+                        } else {
+                            world.setBlockState(p, wall, 2);
+                        }
+                    } else {
+                        world.setBlockState(p, air, 2);
+                    }
+                }
+            }
+        }
+
+        // Villain Loot Chest + Supercharger
+        BlockPos chestPos = origin.add(0, 1, half - 1);
+        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
+        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
+            fillLoot(chest, type == 0 ? 1 : 2, rng);
+        }
+        world.setBlockState(origin.add(-half + 1, 1, half - 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
+
+        // Spawn Villain Boss Guardian!
+        var bossType = switch (type) {
+            case 0 -> rng.nextBoolean() ? ModEntities.WHIPLASH : ModEntities.CRIMSON_DYNAMO;
+            case 1 -> ModEntities.MANDARIN;
+            default -> rng.nextBoolean() ? ModEntities.ULTRON_PRIME : ModEntities.TITANIUM_MAN;
+        };
+        var boss = bossType.create(world, SpawnReason.STRUCTURE);
+        if (boss != null) {
+            boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 0.5, 0f, 0f);
+            world.spawnEntity(boss);
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NVN",
+    "VTV",
+    "NCN"
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "T": "minecraft:totem_of_undying",
+    "N": "ironcraft:nanotech_cluster",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:mod_nano_barrier_core",
+    "count": 1
+  }
+}

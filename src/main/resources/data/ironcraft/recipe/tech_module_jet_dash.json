@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "RCR",
+    " P "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "R": "minecraft:firework_rocket",
+    "P": "ironcraft:palladium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_jet_dash",
+    "count": 1
+  }
+}

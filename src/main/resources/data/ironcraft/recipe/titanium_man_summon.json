@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EGE",
+    "VBV",
+    "EGE"
+  ],
+  "key": {
+    "G": "ironcraft:gold_titanium_ingot",
+    "B": "ironcraft:stark_circuit",
+    "E": "minecraft:emerald_block",
+    "V": "ironcraft:vibranium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:titanium_man_summon",
+    "count": 1
+  }
+}

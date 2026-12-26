@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CLC",
+    "PBP",
+    "CRC"
+  ],
+  "key": {
+    "B": "ironcraft:stark_circuit",
+    "P": "ironcraft:palladium_ingot",
+    "R": "minecraft:redstone_block",
+    "L": "minecraft:lightning_rod",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "ironcraft:whiplash_summon",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["NCN", "CRC", "NCN"],
+  "key": { "N": "ironcraft:nanotech_cluster", "C": "ironcraft:stark_circuit", "R": "ironcraft:arc_reactor_vibranium" },
+  "result": { "id": "ironcraft:arc_reactor_nanotech", "count": 1 }
+}

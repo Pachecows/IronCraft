@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:root",
+  "display": {
+    "icon": { "id": "ironcraft:arc_reactor_mark_i" },
+    "title": "Built in a Cave!",
+    "description": "Forge your first Mark I Palladium Arc Reactor.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:arc_reactor_mark_i" }
+        ]
+      }
+    }
+  }
+}

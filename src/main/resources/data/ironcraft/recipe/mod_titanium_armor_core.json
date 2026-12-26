@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GIG",
+    "ICI",
+    "GIG"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "C": "ironcraft:stark_circuit",
+    "G": "ironcraft:gold_titanium_ingot"
+  },
+  "result": {
+    "id": "ironcraft:mod_titanium_armor_core",
+    "count": 1
+  }
+}

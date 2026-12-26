@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "ironcraft:block/stark_armor_stand", "y": 0 },
+    "facing=east":  { "model": "ironcraft:block/stark_armor_stand", "y": 90 },
+    "facing=south": { "model": "ironcraft:block/stark_armor_stand", "y": 180 },
+    "facing=west":  { "model": "ironcraft:block/stark_armor_stand", "y": 270 }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "ironcraft:veronica_orbital",
+  "display": {
+    "icon": { "id": "ironcraft:arc_reactor_quantum" },
+    "title": "I Am Iron Man",
+    "description": "Master Uru-Quantum technology and forge the ultimate Arc Reactor.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:arc_reactor_quantum" }
+        ]
+      }
+    }
+  }
+}

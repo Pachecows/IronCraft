@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    "ITI",
+    "I I"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "C": "ironcraft:stark_circuit",
+    "I": "minecraft:iron_ingot",
+    "T": "minecraft:crafting_table"
+  },
+  "result": {
+    "id": "ironcraft:stark_fabrication_table",
+    "count": 1
+  }
+}

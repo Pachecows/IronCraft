@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GLG",
+    "CRC",
+    "GLG"
+  ],
+  "key": {
+    "G": "ironcraft:gold_titanium_ingot",
+    "L": "minecraft:lightning_rod",
+    "C": "ironcraft:stark_circuit",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "ironcraft:stark_supercharger",
+    "count": 1
+  }
+}

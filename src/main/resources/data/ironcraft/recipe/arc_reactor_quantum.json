@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["USU", "NRN", "USU"],
+  "key": { "U": "ironcraft:uru_ingot", "S": "minecraft:nether_star", "N": "ironcraft:nanotech_cluster", "R": "ironcraft:arc_reactor_nanotech" },
+  "result": { "id": "ironcraft:arc_reactor_quantum", "count": 1 }
+}

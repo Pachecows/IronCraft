@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["CRC", "RSR", "CRC"],
+  "key": { "C": "minecraft:copper_ingot", "R": "minecraft:redstone", "S": "ironcraft:stark_circuit" },
+  "result": { "id": "ironcraft:accelerator_coil", "count": 4 }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GUG",
+    "SRS",
+    "GUG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "R": "ironcraft:nanotech_cluster",
+    "S": "ironcraft:stark_circuit",
+    "U": "ironcraft:uru_ingot"
+  },
+  "result": {
+    "id": "ironcraft:mod_makluan_amplifier",
+    "count": 1
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "repulsor_fire": {
+    "subtitle": "subtitle.ironcraft.repulsor_fire",
+    "sounds": [
+      { "name": "minecraft:mob/blaze/shoot", "pitch": 1.95, "volume": 0.8 }
+    ]
+  },
+  "unibeam_fire": {
+    "subtitle": "subtitle.ironcraft.unibeam_fire",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_boom", "pitch": 1.45, "volume": 0.95 }
+    ]
+  },
+  "missile_launch": {
+    "subtitle": "subtitle.ironcraft.missile_launch",
+    "sounds": [
+      { "name": "minecraft:fireworks/launch1", "pitch": 1.25, "volume": 0.95 }
+    ]
+  },
+  "laser_sweep": {
+    "subtitle": "subtitle.ironcraft.laser_sweep",
+    "sounds": [
+      { "name": "minecraft:mob/guardian/attack_loop", "pitch": 1.85, "volume": 0.9 }
+    ]
+  },
+  "energy_blade": {
+    "subtitle": "subtitle.ironcraft.energy_blade",
+    "sounds": [
+      { "name": "minecraft:entity/player/attack/sweep1", "pitch": 1.55, "volume": 0.9 }
+    ]
+  },
+  "emp_pulse": {
+    "subtitle": "subtitle.ironcraft.emp_pulse",
+    "sounds": [
+      { "name": "minecraft:ambient/weather/thunder1", "pitch": 1.75, "volume": 0.8 }
+    ]
+  },
+  "cryo_beam": {
+    "subtitle": "subtitle.ironcraft.cryo_beam",
+    "sounds": [
+      { "name": "minecraft:mob/breeze/shoot1", "pitch": 1.5, "volume": 0.85 }
+    ]
+  },
+  "sonic_blast": {
+    "subtitle": "subtitle.ironcraft.sonic_blast",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_boom", "pitch": 0.95, "volume": 0.85 }
+    ]
+  },
+  "plasma_cannon": {
+    "subtitle": "subtitle.ironcraft.plasma_cannon",
+    "sounds": [
+      { "name": "minecraft:random/explode1", "pitch": 1.55, "volume": 0.85 }
+    ]
+  },
+  "minigun_fire": {
+    "subtitle": "subtitle.ironcraft.minigun_fire",
+    "sounds": [
+      { "name": "minecraft:fireworks/blast1", "pitch": 1.75, "volume": 0.75 }
+    ]
+  },
+  "orbital_strike": {
+    "subtitle": "subtitle.ironcraft.orbital_strike",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_boom", "pitch": 0.75, "volume": 1.0 }
+    ]
+  },
+  "suit_deploy": {
+    "subtitle": "subtitle.ironcraft.suit_deploy",
+    "sounds": [
+      { "name": "minecraft:item/armor/equip_netherite1", "pitch": 1.25, "volume": 0.95 }
+    ]
+  },
+  "flight_toggle": {
+    "subtitle": "subtitle.ironcraft.flight_toggle",
+    "sounds": [
+      { "name": "minecraft:mob/breeze/wind_burst1", "pitch": 1.4, "volume": 0.8 }
+    ]
+  },
+  "shield_toggle": {
+    "subtitle": "subtitle.ironcraft.shield_toggle",
+    "sounds": [
+      { "name": "minecraft:block/conduit/activate", "pitch": 1.65, "volume": 0.85 }
+    ]
+  }
+}

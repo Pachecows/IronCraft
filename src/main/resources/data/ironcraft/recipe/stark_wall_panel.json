@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IQI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "Q": "minecraft:quartz_block"
+  },
+  "result": {
+    "id": "ironcraft:stark_wall_panel",
+    "count": 8
+  }
+}

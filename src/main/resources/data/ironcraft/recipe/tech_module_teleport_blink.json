@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "NCN",
+    " E "
+  ],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "N": "ironcraft:nanotech_cluster",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_teleport_blink",
+    "count": 1
+  }
+}

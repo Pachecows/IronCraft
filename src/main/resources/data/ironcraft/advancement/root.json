@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": { "id": "ironcraft:stark_circuit" },
+    "title": "IronCraft: Stark Industries",
+    "description": "Craft a Stark Micro-Circuit to begin building your Iron Man arsenal.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "ironcraft:block/stark_titanium_casing"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "ironcraft:stark_circuit" }
+        ]
+      }
+    }
+  }
+}

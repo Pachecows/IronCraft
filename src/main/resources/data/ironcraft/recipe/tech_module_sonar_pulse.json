@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "GCG",
+    " E "
+  ],
+  "key": {
+    "G": "ironcraft:gold_titanium_ingot",
+    "E": "minecraft:echo_shard",
+    "C": "ironcraft:stark_circuit",
+    "S": "minecraft:spyglass"
+  },
+  "result": {
+    "id": "ironcraft:tech_module_sonar_pulse",
+    "count": 1
+  }
+}
