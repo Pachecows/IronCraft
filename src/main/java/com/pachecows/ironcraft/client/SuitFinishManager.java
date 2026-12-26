@@ -54,6 +54,15 @@ public class SuitFinishManager {
         };
     }
 
+    public static String getBackDisplayName() {
+        return switch (activeBackAttachment) {
+            case BACK_NANO_WINGS -> "NANO WINGS";
+            case BACK_CANNONS -> "CANNON RACK";
+            case BACK_WALDOES -> "IRON SPIDER";
+            default -> "AERO FLAPS";
+        };
+    }
+
     public static String getFinishName(int mode) {
         return switch (Math.floorMod(mode, 5)) {
             case ARC_PULSE -> "ARC PULSE";

@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.0.1] - 2026-12-26 — "UI BUTTON OVERFLOW FIX"
+### Fixed
+- **Stark Armor Station 3D Back Attachment Button Overflow:** Shortened label to crisp dynamic `"3D BACK: AERO FLAPS / NANO WINGS / CANNON RACK / IRON SPIDER"` and added automatic width-safe text trimming inside `StarkButton` so no button label can ever spill past its border.
+
 ## [9.0.0] - 2026-12-26 — "NEXT-GEN VISUAL, PBR & HOLOGRAPHIC OVERHAUL"
 ### Visual, 3D & UI Overhaul
 - **Procedural Studio-Lit 32×32 PBR Block Textures & 64×64 Armor Atlas:**

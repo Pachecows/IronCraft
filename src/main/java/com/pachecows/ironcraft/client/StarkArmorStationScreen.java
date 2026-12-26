@@ -101,7 +101,7 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             addStarkBtn(px + 153, t + 64, 37, 13, "C:" + SuitFinishManager.getCoreShapeShort(), 0x38BDF8, -1,
                 () -> SuitFinishManager.getCoreShape() != SuitFinishManager.CORE_AUTO,
                 () -> { SuitFinishManager.cycleCoreShape(); rebuildWidgets(); });
-            addStarkBtn(px, t + 121, 190, 13, "3D BACK ATTACHMENT: " + SuitFinishManager.getBackShort() + " (AERO / WINGS / CANNONS / WALDOES)", 0xF59E0B, -1,
+            addStarkBtn(px, t + 121, 190, 13, "3D BACK: " + SuitFinishManager.getBackDisplayName(), 0xF59E0B, -1,
                 () -> SuitFinishManager.getBackAttachment() != SuitFinishManager.BACK_AERO,
                 () -> { SuitFinishManager.cycleBackAttachment(); rebuildWidgets(); });
         } else if (activeTab == TAB_WEAPONS) {
@@ -440,9 +440,11 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
 
             var tr = MinecraftClient.getInstance().textRenderer;
             int textColor = active ? 0xFFFFFFFF : (hovered ? 0xFFE0F2FE : 0xFFCBD5E1);
-            int textX = swatchRgb >= 0 ? x + 9 : x + (w - tr.getWidth(labelText)) / 2;
+            int maxW = Math.max(8, swatchRgb >= 0 ? w - 12 : w - 6);
+            String shown = tr.getWidth(labelText) > maxW ? tr.trimToWidth(labelText, maxW) : labelText;
+            int textX = swatchRgb >= 0 ? x + 9 : x + (w - tr.getWidth(shown)) / 2;
             int textY = y + (h - 8) / 2 + 1;
-            ctx.drawTextWithShadow(tr, labelText, textX, textY, textColor);
+            ctx.drawTextWithShadow(tr, shown, textX, textY, textColor);
         }
     }
 
