@@ -6,6 +6,20 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.5.0] - 2026-12-26 — "200,000+ BLOCK TITAN-SCALE MEGA-BUILDS"
+### Changed
+- **Scaled ALL 9 IronCraft Structures to 200,000+ Blocks Each (`MegaBaseBuilder`):**
+  - **Boss Mega-Castle (`115×115 × 68m`):** Deep 11-block mountain plinth, 4-block-thick 16m outer curtain wall, 8 round bastion towers, 65×65 inner curtain wall, and 31×31 × 68m Central Keep (~220k+ blocks).
+  - **Hermitcraft Cyber-Citadel (`121×121 × 112m`):** 121×121 terraced octagonal foundation, 55×55 brutalist lower citadel, 96m tapered central cyber-spire, 4 outer energy pylons, and 3 colossal floating orbital rings (~220k+ blocks).
+  - **MCU Avengers / Stark Tower (`95×95 × 165m`):** 95×95 Manhattan city-block plaza with 4 illuminated reflecting pools, 145m sculpted glass & white diagonal exoskeleton skyscraper, 31×23 cantilevered landing pad, 8 elevator floors, and twin spires to `Y+165` (~230k+ blocks).
+  - **Infinite Ultron Final Boss End Citadel (`115×115 × 92m`):** 115×115 concentric Black/Red/Orange/Yellow End arena with deep 20m inverted obsidian keel, 8 titanic 88m wrench monoliths, massive obsidian-gold chains, and 4 colossal 52m hanging inverted-cone spires (~240k+ blocks).
+  - **S.H.I.E.L.D. Avenger-Class Helicarrier (`165×105 × 44m`):** 165-block-long × 53-wide flight deck with deep 16m armored hull & 2-deck hangar bay, 4 parked Quinjets, 4 gargantuan 27-block VTOL turbine rotors, and 26m Command Bridge Island with 44m radar mast (~240k+ blocks).
+  - **Tony Stark's Malibu Cliffside Estate (`105×85`):** Sculpted coastal stone/sandstone cliffside promontory, 2-story underground glass-fronted 10-Bay Hall of Armor (`r=30`), 3-story curved white/glass Malibu Rotunda, cantilevered West Infinity Pool Wing, and grand ocean takeoff terrace (~235k+ blocks).
+  - **Veronica Orbital Ring-City Spaceship (`241×241 × 133m`):** Thickened 6-layer armored outer ring hull and 5-layer inner saucer core with open space moat, 24 illuminated radial spoke bridges, sloped outer hangars, dense metropolis tiers, and 5 colossal blue ion cones (~250k+ blocks).
+  - **Sector 16 Iron Monger Heavy Industrial Foundry (`105×105 × 62m`):** 105×105 industrial compound, 73×55×28m steel foundry hangar, dual yellow/black overhead gantry cranes, and 4 colossal 62m brick/basalt/copper smokestacks (~230k+ blocks).
+  - **Stark Research Campus (`95×95 × 42m`):** 95×95 illuminated landing campus with deep 16-block foundation, 45×45 curved geodesic glass-and-quartz ribbed dome, and massive radiating research wing hangars (~220k+ blocks).
+- Increased `MegaBaseBuilder.BLOCKS_PER_TICK` to `4500` so every 200k+ block Titan build assembles smoothly without lag.
+
 ## [9.4.0] - 2026-12-26 — "EQUIPPABLE 3D E.D.I.T.H. TACTICAL GLASSES HELMET"
 ### Added
 - **E.D.I.T.H. Glasses Now Equippable as a Helmet (`ModItems` & `EdithGlassesItem`):**
