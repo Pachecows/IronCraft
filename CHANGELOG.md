@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.4.0] - 2026-12-26
+### Added
+- **3D Space-Engineers-Style Auto Cargo Rocket Liftoff Animation (`VeronicaLaunchPadBlock` + `Attack3DRenderer`):**
+  - Launching Veronica from the Veronica Orbital Launch Pad now triggers a full **6-second 3D animated rocket launch** modeled after the Space Engineers Auto Cargo Rocket:
+    - Bulbous white & dark-charcoal paneled payload fairing nosecone, ribbed white/black main booster fuselage, 4 side-mounted booster pods with fiery orange-gold engine nozzles, and roaring plasma exhaust plumes!
+    - Includes ignition pad vibration, expanding smoke & flame shockwave rings, and smooth accelerating ascent 145 blocks into orbit!
+
+---
+
 ## [7.3.0] - 2026-12-26
 ### Changed
 - **Colossal 69-Block S.H.I.E.L.D. Sky-Helicarrier (`MegaBaseBuilder.queueMegaHelicarrier`, ~16,000+ blocks):**

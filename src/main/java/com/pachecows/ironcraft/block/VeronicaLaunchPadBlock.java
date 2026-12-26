@@ -118,11 +118,17 @@ public class VeronicaLaunchPadBlock extends BlockWithEntity {
         String suitName = be != null ? be.getLoadedSuitName() : "Mark XLIV (Hulkbuster)";
         VeronicaSatelliteManager.launch(sw.getServer(), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, customSuit, suitName);
 
-        Vec3d origin = new Vec3d(pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5);
-        // Dramatic rocket launch beam & smoke plume into the sky!
-        SuitCombatHandler.broadcastVisual(sw, SuitWeapon.UNIBEAM, origin, origin.add(0, 90, 0), 0xF59E0B, 42);
-        sw.spawnParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, origin.x, origin.y, origin.z, 35, 1.4, 0.8, 1.4, 0.12);
-        sw.spawnParticles(ParticleTypes.FLAME, origin.x, origin.y, origin.z, 45, 1.2, 0.6, 1.2, 0.25);
+        Vec3d origin = new Vec3d(pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5);
+        // Dramatic 6-second 3D Space-Engineers-style Auto Cargo Rocket Liftoff Animation!
+        var rocketPayload = new com.pachecows.ironcraft.network.AttackVisualPayload(
+            -2, origin.x, origin.y, origin.z, origin.x, origin.y + 145.0, origin.z, 0xF97316, 120);
+        for (var sp : sw.getPlayers()) {
+            if (sp.squaredDistanceTo(origin) < 256.0 * 256.0) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(sp, rocketPayload);
+            }
+        }
+        sw.spawnParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, origin.x, origin.y, origin.z, 55, 2.0, 1.0, 2.0, 0.14);
+        sw.spawnParticles(ParticleTypes.FLAME, origin.x, origin.y, origin.z, 65, 1.6, 0.8, 1.6, 0.28);
         ModSounds.playOrbitalStrike(sw, origin.x, origin.y, origin.z);
 
         player.sendMessage(Text.literal("J.A.R.V.I.S.: VERONICA SATELLITE LAUNCHED INTO ORBIT! Payload: " + suitName + " | Orbital Strikes & 256m House Party Online!").formatted(Formatting.GOLD), true);

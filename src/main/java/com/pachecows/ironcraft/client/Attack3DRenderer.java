@@ -55,14 +55,16 @@ public class Attack3DRenderer {
 
     private static class ActiveEffect {
         final SuitWeapon weapon;
+        final boolean isRocketLaunch;
         final Vec3d start;
         final Vec3d end;
         final int color;
         final long startTimeMs;
         final long durationMs;
 
-        ActiveEffect(SuitWeapon weapon, Vec3d start, Vec3d end, int color, int durationTicks) {
+        ActiveEffect(SuitWeapon weapon, boolean isRocketLaunch, Vec3d start, Vec3d end, int color, int durationTicks) {
             this.weapon = weapon;
+            this.isRocketLaunch = isRocketLaunch;
             this.start = start;
             this.end = end;
             this.color = color;
@@ -76,12 +78,14 @@ public class Attack3DRenderer {
     }
 
     public static void addVisual(AttackVisualPayload payload) {
+        boolean isRocket = payload.weaponOrdinal() == -2;
         SuitWeapon[] vals = SuitWeapon.values();
         SuitWeapon w = payload.weaponOrdinal() >= 0 && payload.weaponOrdinal() < vals.length
             ? vals[payload.weaponOrdinal()] : SuitWeapon.REPULSOR;
         synchronized (EFFECTS) {
             EFFECTS.add(new ActiveEffect(
                 w,
+                isRocket,
                 new Vec3d(payload.startX(), payload.startY(), payload.startZ()),
                 new Vec3d(payload.endX(), payload.endY(), payload.endZ()),
                 payload.colorRgb(),
@@ -198,7 +202,11 @@ public class Attack3DRenderer {
                     continue;
                 }
                 float fade = 1.0f - p;
-                renderEffect(entry, vc, fx, p, fade);
+                if (fx.isRocketLaunch) {
+                    renderSpaceEngineersCargoRocketLaunch(entry, vc, fx.start, p);
+                } else {
+                    renderEffect(entry, vc, fx, p, fade);
+                }
             }
         }
 
@@ -273,6 +281,72 @@ public class Attack3DRenderer {
         if (consumers instanceof VertexConsumerProvider.Immediate imm) {
             imm.draw(RenderLayers.lightning());
         }
+    }
+
+    /**
+     * Renders a dramatic 6-second 3D liftoff animation of a Space-Engineers-style White & Dark-Charcoal
+     * Auto Cargo Rocket with bulbous paneled payload fairing, 4 side boosters, and roaring orange-gold exhaust!
+     */
+    private static void renderSpaceEngineersCargoRocketLaunch(MatrixStack.Entry entry, VertexConsumer vc, Vec3d padBase, float p) {
+        // Phase 1 (0.0 -> 0.16): Ignition rumble on the pad; Phase 2 (0.16 -> 1.0): Accelerating ascent into orbit!
+        double altitude = p < 0.16f ? 0.0 : Math.pow((p - 0.16f) / 0.84f, 2.35) * 145.0;
+        double jitterX = p < 0.28f ? Math.sin(p * 260.0) * 0.08 * (1.0 - p / 0.28) : 0.0;
+        double jitterZ = p < 0.28f ? Math.cos(p * 290.0) * 0.08 * (1.0 - p / 0.28) : 0.0;
+        Vec3d base = padBase.add(jitterX, altitude, jitterZ);
+        float alphaScale = p > 0.90f ? (1.0f - p) / 0.10f : 1.0f;
+        int aSolid = Math.max(20, Math.round(250 * alphaScale));
+
+        // 1. Expanding Ignition Smoke & Shockwave Rings on Launch Pad!
+        if (p < 0.55f) {
+            float rp = p / 0.55f;
+            draw3DRing(entry, vc, padBase.add(0, 0.25, 0), new Vec3d(0, 1, 0),
+                1.5f + rp * 11.0f, 0.55f, 226, 232, 240, Math.round(200 * (1.0f - rp)));
+            draw3DRing(entry, vc, padBase.add(0, 0.55, 0), new Vec3d(0, 1, 0),
+                1.0f + rp * 7.5f, 0.45f, 249, 115, 22, Math.round(220 * (1.0f - rp)));
+        }
+
+        // 2. Main Slender White & Dark-Charcoal Striped Booster Fuselage (Y = +1.0 .. +9.5)
+        draw3DCylinder(entry, vc, base.add(0, 1.0, 0), base.add(0, 9.5, 0), 1.05f, 1.02f, 238, 242, 246, aSolid); // Crisp White hull
+        // Dark-charcoal vertical armor stripes & stage rings
+        for (int i = 0; i < 4; i++) {
+            double ang = i * (Math.PI / 2.0) + Math.PI / 4.0;
+            Vec3d off = new Vec3d(Math.cos(ang) * 0.92, 0, Math.sin(ang) * 0.92);
+            draw3DCylinder(entry, vc, base.add(off).add(0, 2.2, 0), base.add(off).add(0, 8.8, 0), 0.24f, 0.24f, 30, 35, 42, aSolid);
+        }
+        draw3DRing(entry, vc, base.add(0, 3.2, 0), new Vec3d(0, 1, 0), 1.12f, 0.22f, 45, 52, 62, aSolid);
+        draw3DRing(entry, vc, base.add(0, 6.2, 0), new Vec3d(0, 1, 0), 1.12f, 0.22f, 45, 52, 62, aSolid);
+        draw3DRing(entry, vc, base.add(0, 9.3, 0), new Vec3d(0, 1, 0), 1.18f, 0.28f, 148, 163, 184, aSolid); // Stage collar
+
+        // 3. Bulbous Iconic White & Dark-Charcoal Paneled Payload Fairing Nosecone (Y = +9.5 .. +14.8)
+        draw3DCylinder(entry, vc, base.add(0, 9.4, 0), base.add(0, 10.6, 0), 1.08f, 1.55f, 40, 46, 54, aSolid);   // Lower fairing flare
+        draw3DCylinder(entry, vc, base.add(0, 10.6, 0), base.add(0, 13.0, 0), 1.58f, 1.52f, 241, 245, 249, aSolid); // White bulbous fairing
+        draw3DCylinder(entry, vc, base.add(0, 13.0, 0), base.add(0, 14.6, 0), 1.52f, 0.55f, 34, 40, 48, aSolid);    // Charcoal nose cap
+        draw3DSphere(entry, vc, base.add(0, 14.5, 0), 0.55f, 34, 40, 48, aSolid);                                   // Rounded nose tip
+        // Dark-charcoal accent panels on the white bulbous payload fairing (matching the image!)
+        for (int i = 0; i < 4; i++) {
+            double ang = i * (Math.PI / 2.0);
+            Vec3d pOff = new Vec3d(Math.cos(ang) * 1.48, 0, Math.sin(ang) * 1.48);
+            draw3DCylinder(entry, vc, base.add(pOff).add(0, 10.5, 0), base.add(pOff).add(0, 12.9, 0), 0.36f, 0.32f, 32, 38, 46, aSolid);
+        }
+
+        // 4. 4 Side-Mounted Booster Pods + Fiery Orange-Gold Engine Nozzles!
+        for (int i = 0; i < 4; i++) {
+            double ang = i * (Math.PI / 2.0);
+            Vec3d bOff = new Vec3d(Math.cos(ang) * 1.32, 0, Math.sin(ang) * 1.32);
+            // Side booster body (white + dark collar)
+            draw3DCylinder(entry, vc, base.add(bOff).add(0, 0.7, 0), base.add(bOff).add(0, 3.6, 0), 0.44f, 0.36f, 226, 232, 240, aSolid);
+            draw3DCylinder(entry, vc, base.add(bOff).add(0, 3.6, 0), base.add(bOff).add(0, 4.3, 0), 0.36f, 0.08f, 35, 42, 52, aSolid);
+            // Glowing fiery orange-red thruster nozzle bell at bottom of each booster
+            draw3DCylinder(entry, vc, base.add(bOff).add(0, 0.0, 0), base.add(bOff).add(0, 0.75, 0), 0.42f, 0.28f, 234, 88, 12, aSolid);
+            // Individual roaring thruster flame jet
+            double flameLen = 2.8 + Math.sin(p * 180.0 + i) * 0.65 + (p > 0.16f ? 2.5 : 0.0);
+            draw3DCylinder(entry, vc, base.add(bOff).add(0, -flameLen, 0), base.add(bOff).add(0, 0.1, 0), 0.06f, 0.38f, 251, 146, 60, Math.round(230 * alphaScale));
+        }
+
+        // 5. Central Main Engine Fiery Plasma Exhaust Plume!
+        double mainFlame = 4.5 + Math.sin(p * 210.0) * 0.9 + (p > 0.16f ? 5.0 : 0.0);
+        draw3DCylinder(entry, vc, base.add(0, -mainFlame, 0), base.add(0, 1.0, 0), 0.12f, 0.95f, 249, 115, 22, Math.round(215 * alphaScale));
+        draw3DCylinder(entry, vc, base.add(0, -mainFlame * 0.65, 0), base.add(0, 1.0, 0), 0.08f, 0.55f, 254, 240, 138, Math.round(240 * alphaScale));
     }
 
     /**
