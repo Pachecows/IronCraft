@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [5.1.1] - 2026-12-26
+### Fixed
+- **World Loading Performance Fix:** Eliminated cross-chunk cascading during world creation/loading in `StarkStructureGenerator` by centering all structures strictly inside single 16×16 chunks (`+8, +8`), skipping initial spawn chunks, and throttling structure placement to at most 1 structure every 4 ticks after a player joins the world.
+
+---
+
 ## [5.1.0] - 2026-12-26
 ### Added
 - **Stark Base Forcefield Dome Generator (`stark_forcefield_generator`):** Projects a 3D glowing cyan energy dome that repels and zaps hostile mobs within 16 blocks.

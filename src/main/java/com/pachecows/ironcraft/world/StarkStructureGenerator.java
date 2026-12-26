@@ -9,6 +9,7 @@ import com.pachecows.ironcraft.suit.SuitHelper;
 import com.pachecows.ironcraft.suit.SuitPreset;
 import com.pachecows.ironcraft.suit.SuitWeapon;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.ChestBlockEntity;
@@ -20,44 +21,61 @@ import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
+import java.util.Queue;
 import java.util.Random;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
- * Generates 3 tiers of Stark Industries structures naturally in newly generated Overworld chunks:
- * - COMMON: Stark Supply Outpost (Tier 1-2 parts & Mark I/III pieces)
- * - RARE: Stark Research Lab (Armor Stand with mid-tier suit, Stark Station, Vibranium & Tier 2-3 mods)
- * - LEGENDARY: Stark Orbital Vault (Guarded by a Marvel Boss, Nanotech/Uru/Quantum cores & Suit Capsules!)
+ * Generates Stark Industries structures, Villain Bases, Stark Towers, and S.H.I.E.L.D. Helicarriers
+ * strictly within single chunks and throttled (1/tick after world load) so world loading stays instant!
  */
 public class StarkStructureGenerator {
+    private record PendingBuild(ServerWorld world, BlockPos origin, int rarity, long seed) {}
+    private static final Queue<PendingBuild> QUEUE = new ConcurrentLinkedQueue<>();
+
     public static void register() {
         ServerChunkEvents.CHUNK_GENERATE.register((world, chunk) -> {
             if (world.getRegistryKey() != World.OVERWORLD) return;
             ChunkPos cp = chunk.getPos();
+            // Skip initial spawn chunks so world creation / loading is instant!
+            if (Math.abs(cp.x) <= 5 && Math.abs(cp.z) <= 5) return;
+
             long seed = world.getSeed() ^ (cp.x * 341873128712L) ^ (cp.z * 132897987541L);
             Random rng = new Random(seed);
 
-            int roll = rng.nextInt(420);
+            int roll = rng.nextInt(540);
             int rarity;
-            if (roll == 0) rarity = 4;          // ~1 in 420 chunks: LANDMARK Stark Tower Skyscraper OR S.H.I.E.L.D. Sky-Helicarrier!
-            else if (roll == 1) rarity = 2;     // ~1 in 420 chunks: LEGENDARY Stark Orbital Vault
-            else if (roll <= 3) rarity = 1;     // ~1 in 210 chunks: RARE Stark Research Lab
-            else if (roll <= 6) rarity = 3;     // ~1 in 140 chunks: VILLAIN BASE (A.I.M. / Ten Rings / Ultron Foundry)
-            else if (roll <= 11) rarity = 0;    // ~1 in 84 chunks: COMMON Stark Supply Outpost
+            if (roll == 0) rarity = 4;          // LANDMARK: Stark Tower or S.H.I.E.L.D. Helicarrier
+            else if (roll == 1) rarity = 2;     // LEGENDARY: Stark Orbital Vault
+            else if (roll <= 3) rarity = 1;     // RARE: Stark Research Lab
+            else if (roll <= 6) rarity = 3;     // VILLAIN BASE: A.I.M. / Ten Rings / Ultron Foundry
+            else if (roll <= 10) rarity = 0;    // COMMON: Stark Supply Outpost
             else return;
 
-            int wx = cp.getStartX() + 4;
-            int wz = cp.getStartZ() + 4;
-            int wy = chunk.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, 4, 4);
+            // Center strictly at (+8, +8) so every structure stays 100% inside this single 16x16 chunk (zero cross-chunk lag!)
+            int wx = cp.getStartX() + 8;
+            int wz = cp.getStartZ() + 8;
+            int wy = chunk.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, 8, 8);
             if (wy < 62 || wy > 140) return;
 
-            BlockPos origin = new BlockPos(wx, wy, wz);
-            if (rarity == 4) {
-                if (rng.nextBoolean()) world.getServer().execute(() -> buildStarkTower(world, origin, rng));
-                else world.getServer().execute(() -> buildShieldHelicarrier(world, origin.withY(142), rng));
-            } else if (rarity == 3) {
-                world.getServer().execute(() -> buildVillainBase(world, origin, rng.nextInt(3), rng));
+            if (QUEUE.size() < 64) {
+                QUEUE.add(new PendingBuild(world, new BlockPos(wx, wy, wz), rarity, seed));
+            }
+        });
+
+        // Process at most 1 queued structure every 4 ticks AFTER at least one player is in-world!
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (server.getTicks() % 4 != 0 || QUEUE.isEmpty() || server.getPlayerManager().getPlayerList().isEmpty()) return;
+            PendingBuild task = QUEUE.poll();
+            if (task == null || !task.world().isChunkLoaded(task.origin())) return;
+            Random rng = new Random(task.seed() ^ 0x5A5A5A5AL);
+            if (task.rarity() == 4) {
+                if (rng.nextBoolean()) buildStarkTower(task.world(), task.origin(), rng);
+                else buildShieldHelicarrier(task.world(), task.origin().withY(142), rng);
+            } else if (task.rarity() == 3) {
+                buildVillainBase(task.world(), task.origin(), rng.nextInt(3), rng);
             } else {
-                world.getServer().execute(() -> buildStructure(world, origin, rarity, rng));
+                buildStructure(task.world(), task.origin(), task.rarity(), rng);
             }
         });
     }
@@ -289,17 +307,17 @@ public class StarkStructureGenerator {
         BlockState trim = ModBlocks.STARK_WALL_PANEL.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
 
-        for (int dx = -6; dx <= 6; dx++) {
-            for (int dz = -9; dz <= 9; dz++) {
-                boolean rim = Math.abs(dx) == 6 || Math.abs(dz) == 9;
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -6; dz <= 6; dz++) {
+                boolean rim = Math.abs(dx) == 5 || Math.abs(dz) == 6;
                 world.setBlockState(origin.add(dx, 0, dz), rim ? trim : (dx == 0 ? light : deck), 2);
             }
         }
         // 4 Corner glowing turbine rings + 2 Defense Turrets + Legendary Loot Chest!
-        int[][] corners = {{-6, -7}, {6, -7}, {-6, 7}, {6, 7}};
+        int[][] corners = {{-5, -5}, {5, -5}, {-5, 5}, {5, 5}};
         for (int[] c : corners) world.setBlockState(origin.add(c[0], 0, c[1]), light, 2);
-        world.setBlockState(origin.add(-4, 1, -6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
-        world.setBlockState(origin.add(4, 1, 6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(-3, 1, -4), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(3, 1, 4), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
         world.setBlockState(origin.add(0, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
         BlockPos chestPos = origin.add(0, 1, 4);
         world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
