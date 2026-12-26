@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.6.0] - 2026-12-26 — "NATIVE .LITEMATIC & .SCHEM SCHEMATIC LOADER"
+### Added
+- **Built-In `.litematic` & `.schem` Schematic Loader (`LitematicSchematicLoader`):**
+  - Zero-dependency native Litematica (`.litematic`) and Sponge v2/v3 (`.schem`) parser built directly into IronCraft using Minecraft's GZIP/NBT reader — no Litematica or WorldEdit mod required!
+  - Automatically replaces any of IronCraft's 9 structures in-game with zero commands when a matching schematic is placed in either:
+    1. **User Override Folder:** `<minecraft>/config/ironcraft/schematics/<structure_id>.litematic` (or `.schem`)
+    2. **Bundled Mod Resources:** `data/ironcraft/schematics/<structure_id>.litematic` (or `.schem`)
+  - Supported structure IDs: `stark_tower`, `malibu_mansion`, `shield_helicarrier`, `boss_mega_castle`, `cyber_citadel`, `iron_monger_foundry`, `stark_research_campus`, `ultron_end_citadel`, `veronica_space_station`.
+  - Streams loaded schematics through `MegaBaseBuilder`'s progressive 4,500-blocks/tick queue so even 200k+ block schematics spawn smoothly with zero lag.
+
 ## [9.5.1] - 2026-12-26 — "VERONICA ORBITAL ALTITUDE, SPAWN OFFSET & SINGLETON FIX"
 ### Fixed
 - **Overworld Veronica Altitude (`Y = 465`):** Raised Veronica's fixed Overworld sky height above the `Y = 450` Low Earth Orbit transition threshold so you never fly through her when ascending to space.

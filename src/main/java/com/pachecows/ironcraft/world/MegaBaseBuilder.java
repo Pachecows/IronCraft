@@ -59,6 +59,15 @@ public class MegaBaseBuilder {
     private static final java.util.Set<String> BUILT_WORLDGEN_KEYS = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static final int BLOCKS_PER_TICK = 4500;
 
+    private static boolean tryQueueSchematic(ServerWorld world, BlockPos origin, String structureId, Runnable finish) {
+        List<LitematicSchematicLoader.PlacedBlock> schem = LitematicSchematicLoader.tryLoad(structureId, origin);
+        if (schem == null || schem.isEmpty()) return false;
+        List<BlockOp> ops = new ArrayList<>(schem.size());
+        for (var pb : schem) ops.add(new BlockOp(pb.pos(), pb.state()));
+        JOBS.add(new ActiveJob(world, ops, finish));
+        return true;
+    }
+
     public static void enqueueWorldgenStructure(ServerWorld world, BlockPos origin, String kind) {
         // Never allow duplicate copies of the unique Veronica Space Station in Low Earth Orbit!
         if ("veronica_space_station".equals(kind)) {
@@ -85,6 +94,10 @@ public class MegaBaseBuilder {
                 break;
             }
             Random rng = new Random(wg.origin().asLong() ^ 0x57A2C9L);
+            // If a .litematic or .schem exists (in config/ironcraft/schematics/ or bundled in JAR), place it automatically!
+            if (tryQueueSchematic(wg.world(), wg.origin(), wg.kind(), null)) {
+                continue;
+            }
             switch (wg.kind()) {
                 case "stark_tower" -> queueMegaStarkTower(wg.world(), wg.origin(), rng);
                 case "malibu_mansion" -> queueMalibuMansion(wg.world(), wg.origin(), rng);
@@ -118,6 +131,7 @@ public class MegaBaseBuilder {
      * 1. COLOSSAL CONCENTRIC MEGA-CASTLE FORTRESS (220,000+ blocks, 115x115 footprint, 68m Central Keep!)
      */
     public static int queueConcentricMegaCastle(ServerWorld world, BlockPos origin, int bossPick, Random rng) {
+        if (tryQueueSchematic(world, origin, "boss_mega_castle", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(240000);
         BlockState stone = Blocks.STONE_BRICKS.getDefaultState();
         BlockState deep = Blocks.DEEPSLATE_TILES.getDefaultState();
@@ -299,6 +313,7 @@ public class MegaBaseBuilder {
      * 2. HERMITCRAFT-STYLE COLOSSAL CYBER-CITADEL (220,000+ blocks, 121x121 footprint, 112m tall, 3 Floating Rings!)
      */
     public static int queueCyberCitadel(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "cyber_citadel", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(240000);
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
         BlockState dark = Blocks.POLISHED_DEEPSLATE.getDefaultState();
@@ -425,6 +440,7 @@ public class MegaBaseBuilder {
      * 3. MONUMENTAL 115-BLOCK MCU AVENGERS / STARK TOWER SKYSCRAPER (41x41 Plaza, 7 Elevator Floors, 115m Tall!)
      */
     public static int queueMegaStarkTower(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "stark_tower", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(48000);
         BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
         BlockState dark = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
@@ -544,6 +560,7 @@ public class MegaBaseBuilder {
      * - Geometric central arena platform with glowing orange/yellow/red concentric rings & INFINITE ULTRON (Six Stones)!
      */
     public static int queueUltronMegaCitadel(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "ultron_end_citadel", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(26000);
         BlockState black = Blocks.BLACK_CONCRETE.getDefaultState();
         BlockState obs = Blocks.OBSIDIAN.getDefaultState();
@@ -681,6 +698,7 @@ public class MegaBaseBuilder {
      *   Iron Blocks, Polished Deepslate keel, 4 massive 13-block-wide VTOL Rotor Turbines, Lower Hangar Bay & Starboard Command Bridge!
      */
     public static int queueMegaHelicarrier(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "shield_helicarrier", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(18000);
         BlockState hull = Blocks.GRAY_CONCRETE.getDefaultState();
         BlockState hullLight = Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
@@ -830,6 +848,7 @@ public class MegaBaseBuilder {
      * - West Illuminated Infinity Pool Terrace + East Cantilevered Iron Man Takeoff Deck
      */
     public static int queueMalibuMansion(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "malibu_mansion", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(38000);
         BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
@@ -942,6 +961,7 @@ public class MegaBaseBuilder {
      * - 29x29 Geodesic Glass & White-Quartz Ribbed Dome (18m tall) + Dual Side Wing Labs + Rooftop Comms Array
      */
     public static int queueStarkResearchCampus(ServerWorld world, BlockPos origin, int rarity, Random rng) {
+        if (tryQueueSchematic(world, origin, "stark_research_campus", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(22000);
         BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
@@ -1065,6 +1085,7 @@ public class MegaBaseBuilder {
      * - Massive 32m ribbed dark-slate/orange underbelly + giant Red thruster bell + 5 colossal glowing BLUE ion plumes!
      */
     public static int queueVeronicaSpaceStation(ServerWorld orbit, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(orbit, origin, "veronica_space_station", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(190000);
         BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
@@ -1369,6 +1390,7 @@ public class MegaBaseBuilder {
      * recessed Sector 16 Giant Arc Reactor pit in the floor, security perimeter, and Iron Monger boss!
      */
     public static int queueIronMongerFoundry(ServerWorld world, BlockPos origin, Random rng) {
+        if (tryQueueSchematic(world, origin, "iron_monger_foundry", null)) return 1;
         List<BlockOp> ops = new ArrayList<>(18000);
         BlockState basalt = Blocks.POLISHED_BASALT.getDefaultState();
         BlockState deep = Blocks.DEEPSLATE_BRICKS.getDefaultState();
