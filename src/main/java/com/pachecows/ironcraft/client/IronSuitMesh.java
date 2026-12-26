@@ -300,7 +300,15 @@ public class IronSuitMesh {
             // 8-Sided Glowing Repulsor Palm
             octPrismY(entry, vc, palmX, 0.0f, 10.45f, 10.85f, 1.1f, glow, full);
             if (suit.flightEnabled()) {
-                frustum(entry, vc, palmX - 0.8f, -0.8f, palmX + 0.8f, 0.8f, palmX - 0.25f, -0.25f, palmX + 0.25f, 0.25f, 10.8f, 13.2f, glow, 210, full);
+                var mc = net.minecraft.client.MinecraftClient.getInstance();
+                boolean flying = mc.player != null && !mc.player.isOnGround() && mc.player.getAbilities().flying;
+                int fMode = Math.floorMod(suit.flightMode(), 3);
+                if (mc.player != null && mc.player.isSprinting() && fMode == SuitData.FLIGHT_NORMAL) fMode = SuitData.FLIGHT_FAST;
+                boolean suppressRightFist = flying && right && fMode == SuitData.FLIGHT_SUPERSONIC;
+                if (flying && !suppressRightFist) {
+                    float len = fMode == SuitData.FLIGHT_SUPERSONIC ? 11.5f : (fMode == SuitData.FLIGHT_FAST ? 9.5f : 7.5f);
+                    drawTeardropThrusterPlume(entry, vc, palmX, 0.0f, 10.75f, len, 1.25f, full);
+                }
             }
             if (nano) {
                 float lx = right ? -3.9f : 3.7f;
@@ -423,10 +431,56 @@ public class IronSuitMesh {
             // 8-Sided Glowing Boot Jet Nozzle
             octPrismY(entry, vc, 0.0f, 0.0f, 12.0f, 12.45f, 1.65f, glow, full);
             if (suit.flightEnabled()) {
-                frustum(entry, vc, -1.25f, -1.25f, 1.25f, 1.25f, -0.35f, -0.35f, 0.35f, 0.35f, 12.4f, 15.6f, glow, 220, full);
-                frustum(entry, vc, -0.65f, -0.65f, 0.65f, 0.65f, -0.15f, -0.15f, 0.15f, 0.15f, 12.4f, 14.5f, 0xFFFFFF, 245, full);
+                var mc = net.minecraft.client.MinecraftClient.getInstance();
+                boolean flying = mc.player != null && !mc.player.isOnGround() && mc.player.getAbilities().flying;
+                if (flying) {
+                    int fMode = Math.floorMod(suit.flightMode(), 3);
+                    if (mc.player.isSprinting() && fMode == SuitData.FLIGHT_NORMAL) fMode = SuitData.FLIGHT_FAST;
+                    float len = fMode == SuitData.FLIGHT_SUPERSONIC ? 21.0f : (fMode == SuitData.FLIGHT_FAST ? 16.5f : 12.5f);
+                    drawTeardropThrusterPlume(entry, vc, 0.0f, -0.4f, 12.35f, len, 1.78f, full);
+                }
             }
         });
+    }
+
+    /**
+     * Sculpted 8-sided 4-stage teardrop-to-needle golden-cream repulsor thruster plume
+     * (bulbous white-cream emitter swelling -> pale gold mid-body -> sharp golden-amber needle tip!).
+     */
+    private static void drawTeardropThrusterPlume(MatrixStack.Entry entry, VertexConsumer vc,
+                                                  float cx, float cz, float yStart, float baseLen, float bulbR, int light) {
+        float flicker = 0.92f + 0.10f * (float) Math.sin(System.currentTimeMillis() * 0.045);
+        float L = baseLen * flicker;
+        // 4 Smooth octagonal tapered rings forming the iconic teardrop-needle silhouette
+        octFrustumY(entry, vc, cx, cz, yStart,            yStart + L * 0.14f, bulbR * 0.62f, bulbR * 1.05f, 0xFFFBEB, 235, light);
+        octFrustumY(entry, vc, cx, cz, yStart + L * 0.14f, yStart + L * 0.38f, bulbR * 1.05f, bulbR * 0.74f, 0xFEF08A, 220, light);
+        octFrustumY(entry, vc, cx, cz, yStart + L * 0.38f, yStart + L * 0.72f, bulbR * 0.74f, bulbR * 0.30f, 0xFACC15, 200, light);
+        octFrustumY(entry, vc, cx, cz, yStart + L * 0.72f, yStart + L * 1.00f, bulbR * 0.30f, 0.04f,         0xEAB308, 180, light);
+        // White-hot inner core
+        octFrustumY(entry, vc, cx, cz, yStart,            yStart + L * 0.50f, bulbR * 0.45f, 0.04f,         0xFFFFFF, 248, light);
+    }
+
+    private static void octFrustumY(MatrixStack.Entry entry, VertexConsumer vc,
+                                    float cx, float cz, float yTop, float yBot, float rTop, float rBot,
+                                    int rgb, int alpha, int light) {
+        int r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
+        float yT = yTop * S, yB = yBot * S, cX = cx * S, cZ = cz * S, rt = rTop * S, rb = rBot * S;
+        int sides = 8;
+        for (int i = 0; i < sides; i++) {
+            double a0 = i * (Math.PI * 2.0 / sides);
+            double a1 = (i + 1) * (Math.PI * 2.0 / sides);
+            float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0);
+            float c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
+            // Alternate subtle rib shading for that sculpted fluted flame look!
+            float shade = (i % 2 == 0) ? 1.0f : 0.88f;
+            int rr = (int) (r * shade), gg = (int) (g * shade), bb = (int) (b * shade);
+            quad(entry, vc,
+                cX + c0 * rb, yB, cZ + s0 * rb,
+                cX + c1 * rb, yB, cZ + s1 * rb,
+                cX + c1 * rt, yT, cZ + s1 * rt,
+                cX + c0 * rt, yT, cZ + s0 * rt,
+                rr, gg, bb, alpha, light, c0, 0, s0);
+        }
     }
 
     // --- 3D MESH PRIMITIVES ---

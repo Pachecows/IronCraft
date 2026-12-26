@@ -173,11 +173,7 @@ public class Attack3DRenderer {
                 long tNow = System.currentTimeMillis();
                 boolean hasGhost = ghostCenter != null && tNow < ghostEndMs;
                 boolean hasScan = scanOrigin != null && tNow < scanEndMs;
-                MinecraftClient mcCheck = MinecraftClient.getInstance();
-                boolean playerFlyingSuit = mcCheck != null && mcCheck.player != null
-                    && !mcCheck.player.isOnGround() && mcCheck.player.getAbilities().flying
-                    && com.pachecows.ironcraft.suit.SuitHelper.getSuitData(mcCheck.player) != null;
-                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan && !playerFlyingSuit;
+                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan;
             }
         }
         if (empty) return;
@@ -266,14 +262,6 @@ public class Attack3DRenderer {
             }
             for (var st : scanStructures) {
                 draw3DWireCube(entry, vc, st, 0.035f, 250, 204, 21, 230);
-            }
-        }
-
-        // Render 3D Glowing Golden-White Hand & Boot Thruster Flame Cones when flying in Modular Armor!
-        if (client.player != null && !client.player.isOnGround() && client.player.getAbilities().flying) {
-            var suit = com.pachecows.ironcraft.suit.SuitHelper.getSuitData(client.player);
-            if (suit != null && suit.flightEnabled()) {
-                renderFlightThrusterCones(entry, vc, client.player, suit, now);
             }
         }
 

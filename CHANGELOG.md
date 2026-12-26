@@ -6,6 +6,14 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.6.1] - 2026-12-26
+### Changed
+- **Sculpted 3D Limb-Locked Teardrop Thruster Plumes (`IronSuitMesh`):**
+  - Attached 8-sided 4-stage sculpted teardrop-to-needle golden-cream repulsor plumes directly to the 3D armor's **palms and boot soles** (white-hot cream emitter bulb -> pale gold mid-cone -> sharp golden-amber needle spike + inner white plasma core + fluted rib shading).
+  - Locked rigidly to the armor's arms and legs so they track every tilt, banking roll, bent knee, and flight mode seamlessly (scaling longer from Normal Hover -> Fast Cruise -> Supersonic Mach).
+
+---
+
 ## [7.6.0] - 2026-12-26 — "CINEMATIC FLIGHT ANIMATIONS" EDITION
 ### Changed
 - **Full-Body Horizontal Flight Tilt & Smooth Banking (`PlayerFlightTiltMixin`):**
