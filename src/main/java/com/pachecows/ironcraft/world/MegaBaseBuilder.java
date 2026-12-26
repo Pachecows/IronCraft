@@ -812,58 +812,167 @@ public class MegaBaseBuilder {
     }
 
     /**
-     * 7. WALKABLE VERONICA ORBITAL SPACE STATION + DRIFTING VIBRANIUM ASTEROID FIELD (in Low Earth Orbit!)
+     * 7. COLOSSAL WALKABLE VERONICA ORBITAL SPACE-CITY SAUCER STATION (~26,000+ blocks, 65x65 diameter!)
+     * Modeled after the iconic floating sci-fi saucer city:
+     * - Wide 65x65 circular White/Gray outer promenade disc with 12 perimeter orange-accented hangar modules
+     * - Stepped concentric tiered white-and-orange sci-fi city decks rising to a central 26m Command Spire
+     * - TWO floating dotted golden-amber orbital beacon halo rings hovering above the city
+     * - Stepped dark-slate & orange underbelly hull with a giant Red central thruster bell & 5 glowing BLUE ion plasma cones!
+     * - Fully walkable with Repulsor Elevators, Giant Arc Reactor, Supercharger, Holo-Table, DUM-E, Armor Station & 6 Vibranium Asteroids!
      */
     public static int queueVeronicaSpaceStation(ServerWorld orbit, BlockPos origin, Random rng) {
-        List<BlockOp> ops = new ArrayList<>(12000);
+        List<BlockOp> ops = new ArrayList<>(28000);
         BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
+        BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
+        BlockState lightGray = Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
         BlockState dark = Blocks.POLISHED_DEEPSLATE.getDefaultState();
-        BlockState solar = Blocks.BLUE_STAINED_GLASS.getDefaultState();
+        BlockState orange = Blocks.ORANGE_CONCRETE.getDefaultState();
+        BlockState red = Blocks.RED_CONCRETE.getDefaultState();
+        BlockState amberGlow = Blocks.SHROOMLIGHT.getDefaultState();
+        BlockState blueGlow = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState blueGlass = Blocks.BLUE_STAINED_GLASS.getDefaultState();
+        BlockState cyanGlass = Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState();
         BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
-        BlockState light = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState bars = Blocks.IRON_BARS.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // A. Pressurized Octagonal Command Hub (radius 11, height 8)
-        for (int dy = 0; dy <= 8; dy++) {
-            for (int dx = -11; dx <= 11; dx++) {
-                for (int dz = -11; dz <= 11; dz++) {
-                    int man = Math.abs(dx) + Math.abs(dz);
-                    if (man > 16) continue;
-                    boolean shell = Math.abs(dx) == 11 || Math.abs(dz) == 11 || man == 16;
-                    if (dy == 0 || dy == 8) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), shell ? white : ((dx == 0 || dz == 0) ? light : floor)));
-                    } else if (shell) {
-                        boolean airlock = (dz == -11 && Math.abs(dx) <= 2 && dy <= 4);
-                        if (airlock) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
-                        else if (dy >= 3 && dy <= 6) ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
-                        else ops.add(new BlockOp(origin.add(dx, dy, dz), white));
+        // A. Wide 65x65 Circular Floating Saucer Disc (Y = -1 .. 0, radius 32)
+        for (int dx = -32; dx <= 32; dx++) {
+            for (int dz = -32; dz <= 32; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d > 32.4) continue;
+                boolean outerRim = d >= 30.8;
+                boolean innerRing = Math.abs(d - 23.0) < 1.0;
+                boolean cross = (Math.abs(dx) <= 1 || Math.abs(dz) <= 1) && d <= 30.0;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), outerRim ? white : (innerRing ? orange : (cross ? quartz : floor))));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), outerRim ? lightGray : dark));
+            }
+        }
+
+        // B. 12 Perimeter White-and-Orange Hangar Pods studded around the saucer rim (radius 27..30)
+        for (int i = 0; i < 12; i++) {
+            double ang = i * (Math.PI * 2.0 / 12.0);
+            int px = (int) Math.round(Math.cos(ang) * 28.0);
+            int pz = (int) Math.round(Math.sin(ang) * 28.0);
+            for (int ox = -2; ox <= 2; ox++) {
+                for (int oz = -2; oz <= 2; oz++) {
+                    if (Math.abs(ox) + Math.abs(oz) > 3) continue;
+                    boolean edge = Math.abs(ox) == 2 || Math.abs(oz) == 2;
+                    ops.add(new BlockOp(origin.add(px + ox, 1, pz + oz), edge ? white : orange));
+                    ops.add(new BlockOp(origin.add(px + ox, 2, pz + oz), edge ? white : amberGlow));
+                    if (Math.abs(ox) <= 1 && Math.abs(oz) <= 1) {
+                        ops.add(new BlockOp(origin.add(px + ox, 3, pz + oz), (ox == 0 && oz == 0) ? amberGlow : quartz));
+                    }
+                }
+            }
+        }
+
+        // C. Stepped Concentric Tiered Sci-Fi City Decks (Tier 1: r=21 y=1..4, Tier 2: r=15 y=5..8, Tier 3: r=9 y=9..12)
+        int[][] tiers = {{21, 1, 4}, {15, 5, 8}, {9, 9, 12}};
+        for (int[] tr : tiers) {
+            int r = tr[0], y0 = tr[1], y1 = tr[2];
+            for (int dy = y0; dy <= y1; dy++) {
+                for (int dx = -r; dx <= r; dx++) {
+                    for (int dz = -r; dz <= r; dz++) {
+                        double d = Math.hypot(dx, dz);
+                        if (d > r + 0.3) continue;
+                        boolean shell = d >= r - 1.1;
+                        if (dy == y1) {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), shell ? white : ((dx % 4 == 0 && dz % 4 == 0) ? amberGlow : lightGray)));
+                        } else if (shell) {
+                            boolean door = (dz < -r + 2 && Math.abs(dx) <= 2);
+                            if (door) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                            else if (dy == y0 + 1 && ((dx + dz) % 3 == 0)) ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
+                            else if (dy == y1 - 1 && ((dx + dz) % 4 == 0)) ops.add(new BlockOp(origin.add(dx, dy, dz), orange));
+                            else ops.add(new BlockOp(origin.add(dx, dy, dz), ((dx + dz) & 1) == 0 ? white : lightGray));
+                        } else {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        }
+                    }
+                }
+            }
+        }
+
+        // D. Commanding Central White & Orange Citadel Spire Tower (Y = 13 .. 25, radius 4) + 4 Antenna Spires!
+        for (int dy = 13; dy <= 25; dy++) {
+            int rad = dy <= 20 ? 4 : 3;
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dz = -rad; dz <= rad; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) > rad * 2 - 1) continue;
+                    boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad || Math.abs(dx) + Math.abs(dz) == rad * 2 - 1;
+                    if (dy == 19 || dy == 25) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? amberGlow : quartz));
+                    } else if (edge) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0 || dz == 0) ? orange : (dy % 3 == 0 ? glass : white)));
                     } else {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                     }
                 }
             }
         }
-        // B. 4 Giant Orbital Solar Array Wings extending +/- 24 blocks!
-        for (int dir : new int[]{-1, 1}) {
-            for (int dx = 12; dx <= 26; dx++) {
-                ops.add(new BlockOp(origin.add(dir * dx, 4, 0), dark));
-                for (int dz = -4; dz <= 4; dz++) {
-                    if (dz == 0) continue;
-                    ops.add(new BlockOp(origin.add(dir * dx, 4, dz), (dx % 4 == 0) ? white : solar));
+        for (int[] ant : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
+            for (int sy = 26; sy <= 31; sy++) ops.add(new BlockOp(origin.add(ant[0], sy, ant[1]), sy == 31 ? amberGlow : bars));
+        }
+
+        // E. TWO FLOATING DOTTED GOLDEN-AMBER ORBITAL BEACON RINGS hovering in space!
+        int[][] haloRings = {{14, 21, 24}, {26, 16, 36}}; // {radius, y, dashCount}
+        for (int[] hr : haloRings) {
+            int r = hr[0], hy = hr[1], dashes = hr[2];
+            for (int i = 0; i < dashes; i++) {
+                double ang = i * (Math.PI * 2.0 / dashes);
+                int hx = (int) Math.round(Math.cos(ang) * r);
+                int hz = (int) Math.round(Math.sin(ang) * r);
+                ops.add(new BlockOp(origin.add(hx, hy, hz), amberGlow));
+                ops.add(new BlockOp(origin.add(hx, hy + 1, hz), orange));
+            }
+        }
+
+        // F. Stepped Dark-Slate & Orange Underbelly Hull (Y = -2 .. -10) + Red Main Bell + 5 Glowing BLUE Ion Plumes!
+        for (int dy = -2; dy >= -10; dy--) {
+            int rad = Math.max(4, 22 + (dy + 2) * 2);
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dz = -rad; dz <= rad; dz++) {
+                    double d = Math.hypot(dx, dz);
+                    if (d > rad + 0.3) continue;
+                    boolean rim = d >= rad - 1.4;
+                    if (rim || dy == -10) {
+                        BlockState m = (dy <= -9) ? red : ((dy % 3 == 0 && (dx == 0 || dz == 0)) ? orange : (dy % 2 == 0 ? dark : lightGray));
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), m));
+                    }
                 }
             }
         }
-        // Station Equipment
-        ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-4, 1, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 1, 5), ModBlocks.STARK_DUME_BOT.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 9, 0), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 3, -15), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+        // 5 Roaring Blue-Cyan Plasma Ion Thruster Cones hanging underneath (Center Main + 4 Cardinal Auxiliary!)
+        int[][] ionJets = {{0, 0, -11, 10, 4}, {11, 0, -7, 7, 2}, {-11, 0, -7, 7, 2}, {0, 11, -7, 7, 2}, {0, -11, -7, 7, 2}};
+        for (int[] jet : ionJets) {
+            int jx = jet[0], jz = jet[1], topY = jet[2], len = jet[3], maxR = jet[4];
+            for (int s = 0; s < len; s++) {
+                double frac = 1.0 - (s / (double) len);
+                double rad = Math.max(0.6, maxR * frac);
+                int ir = (int) Math.ceil(rad);
+                for (int ox = -ir; ox <= ir; ox++) {
+                    for (int oz = -ir; oz <= ir; oz++) {
+                        double d = Math.hypot(ox, oz);
+                        if (d > rad) continue;
+                        BlockState jm = d <= rad * 0.45 ? blueGlow : (s % 2 == 0 ? cyanGlass : blueGlass);
+                        ops.add(new BlockOp(origin.add(jx + ox, topY - s, jz + oz), jm));
+                    }
+                }
+            }
+        }
 
-        // C. 6 Drifting Space Asteroids packed with Mineable Vibranium, Palladium & Amethyst!
-        int[][] astCoords = {{28, 8, -22}, {-30, 12, -18}, {24, -6, 26}, {-26, -4, 24}, {0, 18, 32}, {0, -8, -32}};
+        // G. Walkable Station Equipment & 4-Level Repulsor Elevators!
+        for (int ey : new int[]{0, 4, 8, 12, 19}) ops.add(new BlockOp(origin.add(3, ey, 0), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 13, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-2, 13, 2), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(2, 13, 2), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 3, -34), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+
+        // H. 6 Drifting Space Asteroids orbiting safely outside the saucer (radius 44) packed with Vibranium & Palladium!
+        int[][] astCoords = {{44, 8, -26}, {-44, 12, -24}, {42, -6, 30}, {-42, -4, 28}, {0, 20, 46}, {0, -8, -46}};
         for (int[] ac : astCoords) {
             int rad = 4 + rng.nextInt(2);
             for (int dx = -rad; dx <= rad; dx++) {
@@ -882,9 +991,11 @@ public class MegaBaseBuilder {
         }
 
         Runnable finish = () -> {
-            BlockPos cp = origin.add(0, 1, 7);
-            orbit.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
-            if (orbit.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            for (int cx : new int[]{-5, 5}) {
+                BlockPos cp = origin.add(cx, 1, 5);
+                orbit.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+                if (orbit.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            }
         };
 
         JOBS.add(new ActiveJob(orbit, ops, finish));

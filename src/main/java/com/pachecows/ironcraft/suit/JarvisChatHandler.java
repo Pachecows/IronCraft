@@ -86,6 +86,10 @@ public class JarvisChatHandler {
             } else if (cmd.contains("monger") || cmd.contains("sector") || cmd.contains("foundry")) {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueIronMongerFoundry(world, target, rng);
                 label = "Sector 16 — Iron Monger Heavy Industrial Foundry";
+            } else if (cmd.contains("veronica") || cmd.contains("station")) {
+                BlockPos skyTarget = target.withY(Math.max(target.getY() + 26, 120));
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueVeronicaSpaceStation(world, skyTarget, rng);
+                label = "65x65 Floating Saucer Veronica Orbital Space Station";
             } else {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueConcentricMegaCastle(world, target, -1, rng);
                 label = "Concentric Stark-Medieval Mega-Castle";

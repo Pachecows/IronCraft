@@ -6,6 +6,19 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.4.0] - 2026-12-26 — "FLOATING SAUCER VERONICA SPACE STATION" EDITION
+### Changed
+- **Redesigned Walkable Veronica Orbital Space Station (`MegaBaseBuilder.queueVeronicaSpaceStation`, ~26,000+ blocks, 65×65 diameter!):**
+  - Transformed the Low Earth Orbit Veronica Station into a colossal **multi-tiered floating sci-fi saucer city**:
+    - Wide **65×65 circular White/Gray promenade disc** studded with **12 perimeter white-and-orange hangar pods**.
+    - **3 concentric stepped sci-fi city decks** rising to a **central 26-block White & Orange Command Spire** with 4 glowing comms antennas.
+    - **2 floating dotted golden-amber orbital beacon halo rings** hovering above the station!
+    - Sculpted dark-slate & orange underbelly hull with a **Red central thruster bell** and **5 roaring glowing Blue-Cyan ion plasma thruster cones** underneath!
+    - Fully walkable with 5-level Space/Shift Repulsor Elevators, Giant Arc Reactor, Supercharger, Holo-Table, DUM-E, Armor Station, Sky Boost Ring & 6 orbiting Vibranium/Palladium Asteroids.
+  - Also buildable anytime via `jarvis build veronica` (or `jarvis build station`).
+
+---
+
 ## [8.3.0] - 2026-12-26 — "ALL-3D DIRECTIONAL MACHINES & TURRETS" EDITION
 ### Changed
 - **Every Functional Stark Block is Now Directional (`DirectionalStarkBlock` + `FACING`):**
