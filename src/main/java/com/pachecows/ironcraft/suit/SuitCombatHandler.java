@@ -29,6 +29,26 @@ import java.util.UUID;
 
 public class SuitCombatHandler {
     private static final Map<UUID, Map<SuitWeapon, Long>> COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, Float> VIBRANIUM_KINETIC = new java.util.concurrent.ConcurrentHashMap<>();
+    public static final float VIBRANIUM_THRESHOLD = 15.0f;
+    public static final float VIBRANIUM_MAX_CHARGE = 60.0f;
+
+    public static void absorbVibraniumKinetic(ServerPlayerEntity player, float amount) {
+        if (amount <= 0.1f) return;
+        float prev = VIBRANIUM_KINETIC.getOrDefault(player.getUuid(), 0.0f);
+        float next = Math.min(VIBRANIUM_MAX_CHARGE, prev + amount);
+        VIBRANIUM_KINETIC.put(player.getUuid(), next);
+        if (player.getEntityWorld() instanceof ServerWorld sw) {
+            sw.spawnParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1.0, player.getZ(), 10, 0.45, 0.6, 0.45, 0.05);
+        }
+        int pct = Math.min(400, Math.round((next / VIBRANIUM_THRESHOLD) * 100f));
+        if (prev < VIBRANIUM_THRESHOLD && next >= VIBRANIUM_THRESHOLD) {
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: VIBRANIUM KINETIC WAVE CHARGED & READY! (" + pct + "%)").formatted(Formatting.LIGHT_PURPLE), true);
+        } else {
+            player.sendMessage(Text.literal(String.format("Vibranium Kinetic Charge: %d%% (%.0f / %.0f DMG)",
+                pct, next, VIBRANIUM_THRESHOLD)).formatted(Formatting.LIGHT_PURPLE), true);
+        }
+    }
     private static final List<ActiveRocket> ACTIVE_ROCKETS = new ArrayList<>();
 
     private static class ActiveRocket {
@@ -661,13 +681,28 @@ public class SuitCombatHandler {
                 fireBeam(world, player, weapon, 40.0, 1.5, damage, true, ParticleTypes.FLAME, 1.0, true, false, destroyBlocks, 0xFB923C, 14);
             }
             case VIBRANIUM_WAVE -> {
-                ModSounds.playEmp(world, player.getX(), player.getY(), player.getZ());
-                broadcastVisual(world, SuitWeapon.VIBRANIUM_WAVE, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0xA855F7, 18);
-                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 24, 12, 24), t -> t != player && t.isAlive())) {
-                    Vec3d push = e.getEntityPos().subtract(player.getEntityPos()).normalize().multiply(1.6).add(0, 0.8, 0);
-                    e.setVelocity(push);
-                    e.damage(world, world.getDamageSources().magic(), damage);
+                float stored = VIBRANIUM_KINETIC.getOrDefault(player.getUuid(), 0.0f);
+                if (stored < VIBRANIUM_THRESHOLD) {
+                    world.spawnParticles(ParticleTypes.WITCH, player.getX(), player.getY() + 1.0, player.getZ(), 8, 0.4, 0.5, 0.4, 0.04);
+                    player.sendMessage(Text.literal(String.format(
+                        "J.A.R.V.I.S.: Vibranium Kinetic Charge too low (%.0f / %.0f DMG absorbed)! Take damage first to charge!",
+                        stored, VIBRANIUM_THRESHOLD)).formatted(Formatting.LIGHT_PURPLE), true);
+                    break;
                 }
+                VIBRANIUM_KINETIC.put(player.getUuid(), 0.0f);
+                float mult = Math.min(4.0f, stored / VIBRANIUM_THRESHOLD);
+                float kineticDamage = damage * mult;
+                double radius = Math.min(36.0, 20.0 + mult * 4.0);
+                ModSounds.playEmp(world, player.getX(), player.getY(), player.getZ());
+                broadcastVisual(world, SuitWeapon.VIBRANIUM_WAVE, player.getEntityPos().add(0, 1, 0), player.getEntityPos().add(0, 2, 0), 0xA855F7, 20);
+                for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), radius, 12, radius), t -> t != player && t.isAlive())) {
+                    Vec3d push = e.getEntityPos().subtract(player.getEntityPos()).normalize().multiply(1.4 + mult * 0.45).add(0, 0.75 + mult * 0.15, 0);
+                    e.setVelocity(push);
+                    e.damage(world, world.getDamageSources().magic(), kineticDamage);
+                }
+                player.sendMessage(Text.literal(String.format(
+                    "J.A.R.V.I.S.: VIBRANIUM KINETIC DISCHARGE! (%.0f DMG absorbed -> %.1fx Blast!)",
+                    stored, mult)).formatted(Formatting.LIGHT_PURPLE), true);
             }
             case NANO_HAMMER -> {
                 ModSounds.playTankBuster(world, player.getX(), player.getY(), player.getZ());

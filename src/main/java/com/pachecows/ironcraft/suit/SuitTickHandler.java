@@ -662,7 +662,11 @@ public class SuitTickHandler {
             SuitCombatHandler.broadcastVisual(world, SuitWeapon.ARC_WHIP_LASH, player.getEyePos(), attacker.getEyePos(), 0x38BDF8, 8);
         }
 
-        // 6. Vibranium Kinetic Burst reflects absorbed damage as a purple AoE wave!
+        // 6. Vibranium Kinetic Charge (Absorbs incoming damage to power Vibranium Wave, just like in the movies!)
+        if (suit.hasWeapon(SuitWeapon.VIBRANIUM_WAVE) || suit.hasAbility(SuitAbility.VIBRANIUM_ABSORB)) {
+            SuitCombatHandler.absorbVibraniumKinetic(player, amount);
+        }
+        // Passive Vibranium Kinetic Burst reflection
         if (suit.hasAbility(SuitAbility.VIBRANIUM_ABSORB) && amount >= 4.0f) {
             Box burst = Box.of(player.getEntityPos(), 10.0, 6.0, 10.0);
             for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, burst, t -> t != player && t.isAlive())) {

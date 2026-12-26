@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.2] - 2026-12-26
+### Changed
+- **Movie-Accurate Vibranium Kinetic Wave (`VIBRANIUM_WAVE`):**
+  - Now absorbs incoming damage into a per-player **Vibranium Kinetic Charge** pool (with live purple spark & HUD charge % feedback).
+  - Firing `VIBRANIUM_WAVE` before absorbing at least **15 damage** deals **0 damage** and alerts you with your current charge (`X / 15 DMG`).
+  - Once charged (`>= 15 DMG`, up to `60 DMG` max), firing discharges all stored kinetic energy in a massive purple shockwave whose **damage, knockback, and blast radius scale up to 4.0×** based on how much damage you absorbed!
+
+---
+
 ## [7.2.1] - 2026-12-26
 ### Fixed
 - **Water Rendering Behind Fired Weapons:** Moved `Attack3DRenderer` from `WorldRenderEvents.AFTER_ENTITIES` (which ran before translucent terrain/water and caused glowing weapon beams to occlude water behind them) to `WorldRenderEvents.END_MAIN` with an explicit `RenderLayers.lightning()` flush so water, ice, and stained glass render cleanly behind all weapon fire!

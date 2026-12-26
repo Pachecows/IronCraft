@@ -27,7 +27,7 @@ public enum SuitWeapon {
     ACID_SPRAY("acid_spray", "Corrosive Nano-Acid Jet", "Continuous corrosive jet melting enemy armor", 260, 12, 12.0f, 2),
     HOMING_SWARM("homing_swarm", "Mark VII 6-Missile Swarm", "Launches 6 simultaneous homing micro-missiles", 1300, 50, 20.0f, 3),
     THERMAL_LANCE("thermal_lance", "Superheated Plasma Lance", "Piercing white-hot thermal beam igniting all targets", 680, 28, 25.0f, 3),
-    VIBRANIUM_WAVE("vibranium_wave", "Wakandan Kinetic Shockwave", "Purple kinetic blast wave launching all enemies back", 720, 36, 22.0f, 3),
+    VIBRANIUM_WAVE("vibranium_wave", "Wakandan Kinetic Shockwave", "Absorbs 15+ incoming DMG to unleash a scaling purple kinetic blast", 720, 36, 22.0f, 3),
     NANO_HAMMER("nano_hammer", "Mark L Nanotech Battering Ram", "Colossal close-range Titan shockwave slam", 540, 22, 30.0f, 3),
     NANO_SHIELD_BASH("nano_shield_bash", "Hard-Light Ramming Charge", "Rocket-boosted dash smashing through all enemies", 450, 26, 24.0f, 3),
     FREEZE_NOVA("freeze_nova", "Absolute Zero Cryo Nova", "Freezes every hostile within 12 blocks solid", 780, 42, 18.0f, 3),
