@@ -76,6 +76,10 @@ public class JarvisChatHandler {
             } else if (cmd.contains("ultron")) {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueUltronMegaCitadel(world, target, rng);
                 label = "Ultron Prime 61x61 Floating Mega-Citadel";
+            } else if (cmd.contains("carrier") || cmd.contains("heli")) {
+                BlockPos skyTarget = target.withY(Math.max(target.getY() + 28, 130));
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueMegaHelicarrier(world, skyTarget, rng);
+                label = "69-Block S.H.I.E.L.D. Sky-Helicarrier";
             } else {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueConcentricMegaCastle(world, target, -1, rng);
                 label = "Concentric Stark-Medieval Mega-Castle";

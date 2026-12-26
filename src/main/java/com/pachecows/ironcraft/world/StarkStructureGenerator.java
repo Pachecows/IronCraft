@@ -112,7 +112,7 @@ public class StarkStructureGenerator {
                 int landmark = rng.nextInt(3);
                 if (landmark == 0) MegaBaseBuilder.queueMegaStarkTower(task.world(), task.origin(), rng);
                 else if (landmark == 1) MegaBaseBuilder.queueCyberCitadel(task.world(), task.origin(), rng);
-                else buildShieldHelicarrier(task.world(), task.origin().withY(142), rng);
+                else MegaBaseBuilder.queueMegaHelicarrier(task.world(), task.origin().withY(152), rng);
             } else {
                 buildStructure(task.world(), task.origin(), task.rarity(), rng);
             }

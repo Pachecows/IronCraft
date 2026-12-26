@@ -6,6 +6,18 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.3.0] - 2026-12-26
+### Changed
+- **Colossal 69-Block S.H.I.E.L.D. Sky-Helicarrier (`MegaBaseBuilder.queueMegaHelicarrier`, ~16,000+ blocks):**
+  - Expanded the Sky-Helicarrier into a massive **69-block-long, 45-block-wingspan** naval sky-carrier with a tapered armored Gray/Light Gray Concrete hull, Black Concrete asphalt flight deck, Yellow/White runway markings, 6-layer Polished Deepslate underbelly keel, **4 giant 13-block-wide circular VTOL rotor turbines**, a walkable **Lower Hangar Bay** (with Holo-Table, DUM-E, Armor Station & Repulsor Elevator), a multi-story **Starboard Command Bridge Tower** with radar mast, 4 Defense Turrets, and a bow Sky-Highway Boost Ring!
+  - Summonable anytime via `jarvis build helicarrier` (or `jarvis build carrier`).
+- **Authentic Thematic Block Palettes Across All Mega-Structures:**
+  - **Mega-Castles:** Upgraded to authentic Stone Bricks, Deepslate Tiles, Polished Andesite roads, Dark Oak wooden approach bridges, Sea Lanterns, and lore-accurate villain accents (Iron Blocks, Polished Basalt, Red Nether Bricks, Dark Prismarine, Gilded Blackstone, Crying Obsidian).
+  - **Cyber-Citadel:** Upgraded to sleek Smooth Quartz, White Concrete, Polished Deepslate, Cyan Terracotta, Reinforced Glass, and Sea Lanterns.
+  - **Ultron 61×61 End Mega-Citadel:** Replaced raw solid Redstone Blocks with Obsidian, End Stone Bricks, Polished Blackstone Bricks, Red Nether Bricks, Shroomlights, and Red Stained Glass.
+
+---
+
 ## [7.2.8] - 2026-12-26
 ### Changed
 - **Balanced Structure & Mega-Base Loot (No More Free Endgame Gear!):**
