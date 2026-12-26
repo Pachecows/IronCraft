@@ -6,6 +6,19 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.2.0] - 2026-12-26
+### Changed
+- **Redesigned End Final Boss Mega-Citadel for Infinite Ultron (Six Infinity Stones):**
+  - Replaced Ultron Prime with the true **Final Boss — Infinite Ultron (Six Stones)** inside all 4 Cardinal 500k End Mega-Citadels!
+  - Completely redesigned the End Mega-Citadel (~24,000+ blocks) in **Black, Red, Orange & Yellow** modeled after the iconic **8-Wrench-Monolith + Chained 4-Hanging-Cone Mega-Base**:
+    - **8 colossal 46-block-tall angular outward-bent Wrench Monoliths** in a grand circle framed in Obsidian/Black Concrete with blazing Red/Orange/Yellow cores and Gold trim.
+    - **4 giant inverted-cone stalactite spires** suspended high above the central arena by massive diagonal Obsidian & Gold chains!
+    - Geometric concentric Black/Red/Orange/Yellow central boss arena with Giant Arc Reactor, Superchargers & 4 Vault Chests.
+### Fixed
+- **Boss Bases No Longer Kill Their Own Boss:** Removed player-allied `STARK_DEFENSE_TURRET` blocks from Infinite Ultron's End Citadel, Boss Mega-Castles, and Sector 16 Iron Monger Foundry so bosses are never shot by their own base!
+
+---
+
 ## [8.1.0] - 2026-12-26
 ### Added
 - **Sector 16 — Iron Monger Heavy Industrial Foundry & Arc Reactor Plant (`MegaBaseBuilder.queueIronMongerFoundry`, ~16,500+ blocks):**

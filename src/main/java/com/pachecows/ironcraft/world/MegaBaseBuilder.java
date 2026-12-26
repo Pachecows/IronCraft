@@ -227,16 +227,12 @@ public class MegaBaseBuilder {
         }
         for (int sy = 37; sy <= 43; sy++) ops.add(new BlockOp(origin.add(0, sy, 0), sy == 43 ? light : Blocks.IRON_BARS.getDefaultState()));
 
-        // Interior Equipment: Elevators, Giant Arc Reactor, Defense Turrets, Armor Stands, Vault Chests & Boss!
+        // Interior Equipment: Elevators, Giant Arc Reactor, Armor Stands, Vault Chests & Boss! (No friendly turrets shooting the boss!)
         ops.add(new BlockOp(origin.add(4, 0, 4), ModBlocks.STARK_ELEVATOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(4, 9, 4), ModBlocks.STARK_ELEVATOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(4, 18, 4), ModBlocks.STARK_ELEVATOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(4, 28, 4), ModBlocks.STARK_ELEVATOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-5, 19, -5), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(5, 19, -5), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-5, 19, 5), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(5, 19, 5), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
 
         Runnable finish = () -> {
             for (int cx : new int[]{-3, 0, 3}) {
@@ -454,108 +450,129 @@ public class MegaBaseBuilder {
     }
 
     /**
-     * 4. ULTRON PRIME'S COLOSSAL 61x61 FLOATING END MEGA-CASTLE CITADEL (~22,000+ blocks!)
-     * - Inverted Obsidian Keel underneath (-12..0)
-     * - Concentric 61x61 Obsidian-Crimson Curtain Wall + 8 Bastion Towers
-     * - 4 Sweeping 44-Block Curved Crimson Spire Buttresses arching inward
-     * - Levitating Giant Crimson Plasma Sphere suspended over Ultron Prime's Throne Keep!
+     * 4. INFINITE ULTRON (FINAL BOSS) 61x61 END MEGA-CITADEL (~24,000+ blocks!)
+     * Modeled after the iconic 8-Wrench-Monolith + Chained 4-Hanging-Cone Mega-Base in BLACK, RED, ORANGE & YELLOW!
+     * - 8 Colossal 46-block-tall angular outward-bent Wrench Monoliths arranged in a circle (radius 27)
+     * - 4 Giant Inverted-Cone Hanging Spires suspended in the center by massive diagonal obsidian-gold chains
+     * - Geometric central arena platform with glowing orange/yellow/red concentric rings & INFINITE ULTRON (Six Stones)!
      */
     public static int queueUltronMegaCitadel(ServerWorld world, BlockPos origin, Random rng) {
-        List<BlockOp> ops = new ArrayList<>(24000);
+        List<BlockOp> ops = new ArrayList<>(26000);
+        BlockState black = Blocks.BLACK_CONCRETE.getDefaultState();
         BlockState obs = Blocks.OBSIDIAN.getDefaultState();
-        BlockState black = Blocks.POLISHED_BLACKSTONE_BRICKS.getDefaultState();
-        BlockState red = Blocks.RED_NETHER_BRICKS.getDefaultState();
+        BlockState red = Blocks.RED_CONCRETE.getDefaultState();
+        BlockState darkRed = Blocks.RED_NETHER_BRICKS.getDefaultState();
+        BlockState orange = Blocks.ORANGE_CONCRETE.getDefaultState();
+        BlockState yellow = Blocks.YELLOW_CONCRETE.getDefaultState();
         BlockState glow = Blocks.SHROOMLIGHT.getDefaultState();
-        BlockState dark = Blocks.END_STONE_BRICKS.getDefaultState();
-        BlockState light = Blocks.RED_STAINED_GLASS.getDefaultState();
+        BlockState gold = Blocks.GOLD_BLOCK.getDefaultState();
 
-        // A. Inverted Obsidian Pyramid Keel underneath (dy = -12..-1)
-        for (int dy = -12; dy <= -1; dy++) {
-            int rad = Math.max(2, 24 + dy * 2);
-            for (int dx = -rad; dx <= rad; dx++) {
-                for (int dz = -rad; dz <= rad; dz++) {
-                    if (Math.abs(dx) + Math.abs(dz) > rad * 2 - 6) continue;
-                    boolean rim = Math.abs(dx) == rad || Math.abs(dz) == rad || Math.abs(dx) + Math.abs(dz) == rad * 2 - 6;
-                    if (rim || dy == -1) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), (dy % 3 == 0 && rim) ? red : obs));
+        // A. Central Geometric Octagonal Arena Platform at Y = 0 (radius 18) + Concentric Black/Red/Orange/Yellow Rings!
+        for (int dx = -18; dx <= 18; dx++) {
+            for (int dz = -18; dz <= 18; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d > 18.4) continue;
+                BlockState top;
+                if (d < 3.5) top = glow;
+                else if (d < 5.0) top = yellow;
+                else if (d < 8.5) top = black;
+                else if (d < 10.0) top = orange;
+                else if (d < 14.5) top = darkRed;
+                else if (d < 16.2) top = red;
+                else top = obs;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), top));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), obs));
+                if (d <= 12.0) ops.add(new BlockOp(origin.add(dx, -2, dz), black));
+            }
+        }
+
+        // B. 8 COLOSSAL ANGULAR "WRENCH" MONOLITH PILLARS in a grand circle (radius 24..30, height 46!)
+        for (int i = 0; i < 8; i++) {
+            double ang = i * (Math.PI * 2.0 / 8.0);
+            double cos = Math.cos(ang), sin = Math.sin(ang);
+            double perpX = -sin, perpZ = cos;
+
+            for (int dy = -4; dy <= 44; dy++) {
+                // Iconic angular outward-bent wrench profile: base(22) -> flare out(28) -> vertical(28) -> angle back in(23)
+                double rCenter;
+                if (dy < 8) rCenter = 22.0;
+                else if (dy < 16) rCenter = 22.0 + ((dy - 8) / 8.0) * 6.5;
+                else if (dy < 34) rCenter = 28.5;
+                else rCenter = 28.5 - ((dy - 34) / 10.0) * 5.5;
+
+                // Thick 5x3 framed monolith cross-section (black obsidian frame + red/orange/yellow glowing core!)
+                for (int w = -2; w <= 2; w++) {
+                    for (int t = -1; t <= 1; t++) {
+                        int bx = (int) Math.round(cos * (rCenter + t) + perpX * w);
+                        int bz = (int) Math.round(sin * (rCenter + t) + perpZ * w);
+                        boolean frame = (Math.abs(w) == 2 || Math.abs(t) == 1 || dy == 44 || dy == -4);
+                        BlockState mat;
+                        if (frame) {
+                            mat = (dy % 10 == 0 && Math.abs(w) == 2) ? gold : ((dy % 2 == 0) ? black : obs);
+                        } else {
+                            // Inner blazing Red -> Orange -> Yellow gradient!
+                            if (dy >= 34) mat = yellow;
+                            else if (dy >= 20) mat = (w == 0 ? glow : orange);
+                            else mat = (w == 0 ? orange : red);
+                        }
+                        ops.add(new BlockOp(origin.add(bx, dy, bz), mat));
+                    }
+                }
+            }
+
+            // Massive Diagonal Obsidian-and-Gold Chains suspending the 4 central hanging cones from the monolith tops!
+            double startR = 23.0, endR = 9.0;
+            for (int step = 0; step <= 18; step++) {
+                double f = step / 18.0;
+                double cr = startR + (endR - startR) * f;
+                double sag = Math.sin(f * Math.PI) * 3.8;
+                int cx = (int) Math.round(cos * cr);
+                int cz = (int) Math.round(sin * cr);
+                int cy = (int) Math.round(41.0 - f * 4.0 - sag);
+                ops.add(new BlockOp(origin.add(cx, cy, cz), step % 3 == 0 ? gold : obs));
+                ops.add(new BlockOp(origin.add(cx, cy - 1, cz), black));
+            }
+        }
+
+        // C. 4 COLOSSAL HANGING INVERTED-CONE / STALACTITE TOWERS suspended above the arena (Y = 16..42!)
+        int[][] cones = {{-7, -7}, {7, -7}, {-7, 7}, {7, 7}};
+        for (int[] c : cones) {
+            for (int dy = 16; dy <= 42; dy++) {
+                double f = (dy - 16) / 26.0; // 0 at sharp bottom point, 1 at wide ringed top!
+                double rad = 0.6 + f * 4.6;
+                int ir = (int) Math.ceil(rad);
+                for (int ox = -ir; ox <= ir; ox++) {
+                    for (int oz = -ir; oz <= ir; oz++) {
+                        double d = Math.hypot(ox, oz);
+                        if (d > rad) continue;
+                        boolean rim = d >= rad - 1.1;
+                        BlockState m;
+                        if (dy >= 39) m = (dy == 40 ? yellow : (rim ? gold : black));
+                        else if (dy % 5 == 0 && rim) m = orange;
+                        else if (dy <= 22) m = (rim ? red : glow);
+                        else m = rim ? ((ox + oz) % 2 == 0 ? black : darkRed) : obs;
+                        ops.add(new BlockOp(origin.add(c[0] + ox, dy, c[1] + oz), m));
                     }
                 }
             }
         }
 
-        // B. 61x61 Floating Octagonal War-Deck & Outer Curtain Wall (height 12)
-        int outerR = 30;
-        for (int dx = -outerR; dx <= outerR; dx++) {
-            for (int dz = -outerR; dz <= outerR; dz++) {
-                int man = Math.abs(dx) + Math.abs(dz);
-                if (man > 44) continue;
-                boolean wallRim = Math.abs(dx) >= outerR - 1 || Math.abs(dz) >= outerR - 1 || man >= 43;
-                boolean cross = Math.abs(dx) <= 1 || Math.abs(dz) <= 1;
-                ops.add(new BlockOp(origin.add(dx, 0, dz), wallRim ? obs : (cross ? glow : ((dx + dz) % 2 == 0 ? black : dark))));
-                if (wallRim) {
-                    for (int dy = 1; dy <= 12; dy++) {
-                        if (dy == 12 && ((dx + dz) & 1) == 0) ops.add(new BlockOp(origin.add(dx, dy, dz), red));
-                        else if (dy < 12) ops.add(new BlockOp(origin.add(dx, dy, dz), dy == 6 ? glow : black));
-                    }
-                }
-            }
-        }
-
-        // C. 4 Sweeping 44-Block-Tall Curved Crimson Spire Buttresses arching inward!
-        int[][] dirs = {{-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
-        for (int[] d : dirs) {
-            for (int dy = 1; dy <= 44; dy++) {
-                int dist = Math.max(8, 26 - (dy * 18) / 44);
-                int sx = d[0] * dist;
-                int sz = d[1] * dist;
-                for (int ox = -2; ox <= 2; ox++) {
-                    for (int oz = -2; oz <= 2; oz++) {
-                        if (Math.abs(ox) + Math.abs(oz) > 3) continue;
-                        ops.add(new BlockOp(origin.add(sx + ox, dy, sz + oz), (ox == 0 && oz == 0) ? glow : (dy % 4 == 0 ? red : obs)));
-                    }
-                }
-            }
-        }
-
-        // D. Levitating Crimson Energy Sphere hovering at Y = 36!
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dy = -4; dy <= 4; dy++) {
-                for (int dz = -4; dz <= 4; dz++) {
-                    double r2 = dx * dx + dy * dy + dz * dz;
-                    if (r2 <= 18.0) {
-                        ops.add(new BlockOp(origin.add(dx, 36 + dy, dz), r2 <= 8.0 ? glow : red));
-                    }
-                }
-            }
-        }
-
-        // E. Raised Central Throne Dais + Turrets + Superchargers + Giant Arc Reactor
-        for (int dx = -7; dx <= 7; dx++) {
-            for (int dz = -7; dz <= 7; dz++) {
-                if (Math.abs(dx) + Math.abs(dz) <= 10) {
-                    ops.add(new BlockOp(origin.add(dx, 1, dz), (Math.abs(dx) == 7 || Math.abs(dz) == 7) ? glow : black));
-                    if (Math.abs(dx) <= 4 && Math.abs(dz) <= 4) ops.add(new BlockOp(origin.add(dx, 2, dz), dark));
-                }
-            }
-        }
-        ops.add(new BlockOp(origin.add(0, 3, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-5, 2, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
-        ops.add(new BlockOp(origin.add(5, 2, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
-        for (int[] t : new int[][]{{-14, -14}, {14, -14}, {-14, 14}, {14, 14}}) {
-            ops.add(new BlockOp(origin.add(t[0], 1, t[1]), light));
-            ops.add(new BlockOp(origin.add(t[0], 2, t[1]), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        }
+        // Arena Equipment (No friendly turrets that would shoot Infinite Ultron!)
+        ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-5, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(5, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
 
         Runnable finish = () -> {
             for (int[] cp : new int[][]{{-6, 6}, {6, 6}, {-6, -6}, {6, -6}}) {
-                BlockPos pos = origin.add(cp[0], 2, cp[1]);
+                BlockPos pos = origin.add(cp[0], 1, cp[1]);
                 world.setBlockState(pos, Blocks.CHEST.getDefaultState(), 2);
                 if (world.getBlockEntity(pos) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
             }
-            var ultron = ModEntities.ULTRON_PRIME.create(world, SpawnReason.STRUCTURE);
-            if (ultron != null) {
-                ultron.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 3.5, origin.getZ() + 4.0, 0f, 0f);
-                world.spawnEntity(ultron);
+            // Spawn the FINAL BOSS: INFINITE ULTRON (Six Infinity Stones)!
+            var finalBoss = ModEntities.INFINITE_ULTRON.create(world, SpawnReason.STRUCTURE);
+            if (finalBoss != null) {
+                finalBoss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 2.0, origin.getZ() + 4.5, 0f, 0f);
+                world.spawnEntity(finalBoss);
             }
         };
 
@@ -996,8 +1013,6 @@ public class MegaBaseBuilder {
             ops.add(new BlockOp(origin.add(i, 2, hz - 2), copper));
             ops.add(new BlockOp(origin.add(i, 3, hz - 2), iron));
         }
-        ops.add(new BlockOp(origin.add(-14, 19, -10), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(14, 19, -10), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
         ops.add(new BlockOp(origin.add(-12, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
         ops.add(new BlockOp(origin.add(12, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
 

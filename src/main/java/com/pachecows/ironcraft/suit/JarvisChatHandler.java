@@ -195,8 +195,8 @@ public class JarvisChatHandler {
 
         if (cmd.contains("locate") || cmd.contains("citadel") || cmd.contains("ultron base")) {
             ServerPlayNetworking.send(player, new JarvisVoicePayload("orbital_scan"));
-            player.sendMessage(Text.literal("J.A.R.V.I.S.: ULTRON PRIME MEGA CITADELS (THE END) -> North (0, 72, -500000) | South (0, 72, 500000) | East (500000, 72, 0) | West (-500000, 72, 0)").formatted(Formatting.RED), false);
-            player.sendMessage(Text.literal("J.A.R.V.I.S.: Other Marvel Boss Mega Bases generate rarely beyond 2,500 blocks from Overworld spawn (Infinite Ultron past 10,000 blocks).").formatted(Formatting.AQUA), false);
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: INFINITE ULTRON (FINAL BOSS) END MEGA CITADELS -> North (0, 72, -500000) | South (0, 72, 500000) | East (500000, 72, 0) | West (-500000, 72, 0)").formatted(Formatting.RED), false);
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: Sector 16 Iron Monger Foundry spawns ultra-rarely beyond 4,000 blocks from Overworld spawn; Boss Mega Castles past 2,500 blocks.").formatted(Formatting.AQUA), false);
             return;
         }
 
