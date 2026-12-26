@@ -714,6 +714,166 @@ public class MegaBaseBuilder {
         return ops.size();
     }
 
+    /**
+     * 6. TONY STARK'S MALIBU CLIFFSIDE MANSION & UNDERGROUND 7-BAY HALL OF ARMOR (~11,500+ blocks!)
+     */
+    public static int queueMalibuMansion(ServerWorld world, BlockPos origin, Random rng) {
+        List<BlockOp> ops = new ArrayList<>(13000);
+        BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
+        BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
+        BlockState wood = Blocks.DARK_OAK_PLANKS.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState dark = Blocks.POLISHED_DEEPSLATE.getDefaultState();
+        BlockState light = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        // A. Underground Glass-Walled Malibu Workshop Garage (Y = -8 .. -1, radius 16)
+        for (int dy = -8; dy <= -1; dy++) {
+            for (int dx = -16; dx <= 16; dx++) {
+                for (int dz = -14; dz <= 14; dz++) {
+                    if (Math.hypot(dx * 0.9, dz) > 15.5) continue;
+                    boolean rim = Math.hypot(dx * 0.9, dz) >= 14.3;
+                    if (dy == -8) ops.add(new BlockOp(origin.add(dx, dy, dz), (dx % 4 == 0 && dz % 4 == 0) ? light : floor));
+                    else if (rim) ops.add(new BlockOp(origin.add(dx, dy, dz), (dz < -8 && dy >= -6 && dy <= -2) ? glass : dark));
+                    else ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                }
+            }
+        }
+        // B. Iconic Curved White & Glass Malibu Mansion Upper Floors (Y = 0 .. 12)
+        for (int dy = 0; dy <= 12; dy++) {
+            int rad = dy <= 6 ? 15 : 11;
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dz = -rad; dz <= rad; dz++) {
+                    double d = Math.hypot(dx * 0.85, dz);
+                    if (d > rad + 0.3) continue;
+                    boolean rim = d >= rad - 0.9;
+                    if (dy == 0 || dy == 6 || dy == 12) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), rim ? white : (dy == 12 ? quartz : wood)));
+                    } else if (rim) {
+                        boolean panoramic = (dy >= 2 && dy <= 5) || (dy >= 8 && dy <= 11);
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), (panoramic && Math.abs(dx) % 5 != 0) ? glass : white));
+                    } else {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                    }
+                }
+            }
+        }
+        // Cantilevered Ocean-View Takeoff Balcony (-Z at Y = 0)
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -22; dz <= -14; dz++) {
+                boolean edge = Math.abs(dx) == 8 || dz == -22;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), edge ? light : quartz));
+            }
+        }
+        // Underground Garage Equipment: 7-Bay Hall of Armor, DUM-E, Holo-Table, Fabrication Table, Elevators!
+        for (int ey : new int[]{-8, 0, 6, 12}) ops.add(new BlockOp(origin.add(5, ey, 5), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, -7, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-4, -7, 2), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(4, -7, -2), ModBlocks.STARK_FABRICATION_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-4, -7, -2), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, -7, -5), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 2, -23), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+
+        Runnable finish = () -> {
+            SuitPreset[] hallSuits = {SuitPreset.MARK_I, SuitPreset.MARK_III, SuitPreset.MARK_IV, SuitPreset.MARK_V, SuitPreset.MARK_VII, SuitPreset.MARK_XLII, SuitPreset.STARBOOST};
+            for (int i = 0; i < 7; i++) {
+                BlockPos sp = origin.add(-9 + i * 3, -7, 9);
+                world.setBlockState(sp, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
+                if (world.getBlockEntity(sp) instanceof StarkArmorStandBlockEntity stand) {
+                    ItemStack[] pieces = SuitHelper.createPresetSuit(hallSuits[i]);
+                    stand.setPiece(0, pieces[0]); // Prototype helmet display for balanced survival
+                }
+            }
+            BlockPos cp = origin.add(0, -7, 6);
+            world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+            if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+        };
+
+        JOBS.add(new ActiveJob(world, ops, finish));
+        return ops.size();
+    }
+
+    /**
+     * 7. WALKABLE VERONICA ORBITAL SPACE STATION + DRIFTING VIBRANIUM ASTEROID FIELD (in Low Earth Orbit!)
+     */
+    public static int queueVeronicaSpaceStation(ServerWorld orbit, BlockPos origin, Random rng) {
+        List<BlockOp> ops = new ArrayList<>(12000);
+        BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
+        BlockState dark = Blocks.POLISHED_DEEPSLATE.getDefaultState();
+        BlockState solar = Blocks.BLUE_STAINED_GLASS.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState light = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        // A. Pressurized Octagonal Command Hub (radius 11, height 8)
+        for (int dy = 0; dy <= 8; dy++) {
+            for (int dx = -11; dx <= 11; dx++) {
+                for (int dz = -11; dz <= 11; dz++) {
+                    int man = Math.abs(dx) + Math.abs(dz);
+                    if (man > 16) continue;
+                    boolean shell = Math.abs(dx) == 11 || Math.abs(dz) == 11 || man == 16;
+                    if (dy == 0 || dy == 8) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), shell ? white : ((dx == 0 || dz == 0) ? light : floor)));
+                    } else if (shell) {
+                        boolean airlock = (dz == -11 && Math.abs(dx) <= 2 && dy <= 4);
+                        if (airlock) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        else if (dy >= 3 && dy <= 6) ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
+                        else ops.add(new BlockOp(origin.add(dx, dy, dz), white));
+                    } else {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                    }
+                }
+            }
+        }
+        // B. 4 Giant Orbital Solar Array Wings extending +/- 24 blocks!
+        for (int dir : new int[]{-1, 1}) {
+            for (int dx = 12; dx <= 26; dx++) {
+                ops.add(new BlockOp(origin.add(dir * dx, 4, 0), dark));
+                for (int dz = -4; dz <= 4; dz++) {
+                    if (dz == 0) continue;
+                    ops.add(new BlockOp(origin.add(dir * dx, 4, dz), (dx % 4 == 0) ? white : solar));
+                }
+            }
+        }
+        // Station Equipment
+        ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-4, 1, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 1, 5), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 9, 0), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 3, -15), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+
+        // C. 6 Drifting Space Asteroids packed with Mineable Vibranium, Palladium & Amethyst!
+        int[][] astCoords = {{28, 8, -22}, {-30, 12, -18}, {24, -6, 26}, {-26, -4, 24}, {0, 18, 32}, {0, -8, -32}};
+        for (int[] ac : astCoords) {
+            int rad = 4 + rng.nextInt(2);
+            for (int dx = -rad; dx <= rad; dx++) {
+                for (int dy = -rad; dy <= rad; dy++) {
+                    for (int dz = -rad; dz <= rad; dz++) {
+                        if (dx * dx + dy * dy + dz * dz <= rad * rad) {
+                            int roll = rng.nextInt(12);
+                            BlockState m = roll == 0 ? ModBlocks.VIBRANIUM_ORE.getDefaultState()
+                                : (roll == 1 ? ModBlocks.DEEPSLATE_PALLADIUM_ORE.getDefaultState()
+                                : (roll == 2 ? Blocks.AMETHYST_BLOCK.getDefaultState() : Blocks.DEEPSLATE.getDefaultState()));
+                            ops.add(new BlockOp(origin.add(ac[0] + dx, ac[1] + dy, ac[2] + dz), m));
+                        }
+                    }
+                }
+            }
+        }
+
+        Runnable finish = () -> {
+            BlockPos cp = origin.add(0, 1, 7);
+            orbit.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+            if (orbit.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+        };
+
+        JOBS.add(new ActiveJob(orbit, ops, finish));
+        return ops.size();
+    }
+
     private static void addRoundTower(List<BlockOp> ops, BlockPos base, int r, int height,
                                       BlockState deep, BlockState stone, BlockState accent, BlockState light, BlockState glass) {
         double rMax = r + 0.45;

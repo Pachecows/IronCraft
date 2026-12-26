@@ -150,8 +150,38 @@ public class IronSuitMesh {
             float wingSpan = suit.flightEnabled()
                 ? (fMode == SuitData.FLIGHT_SUPERSONIC ? 7.4f : (fMode == SuitData.FLIGHT_FAST ? 5.2f : (nano ? 4.0f : 2.8f)))
                 : (nano ? 1.8f : 0.8f);
-            frustum(entry, vc, -3.9f - wingSpan, 3.8f, -3.4f, 4.4f, -3.5f - wingSpan * 0.65f, 3.9f, -3.2f, 4.5f, 1.2f, 5.8f, pri, 255, light);
-            frustum(entry, vc, 3.4f, 3.8f, 3.9f + wingSpan, 4.4f, 3.2f, 3.9f, 3.5f + wingSpan * 0.65f, 4.5f, 1.2f, 5.8f, pri, 255, light);
+            // Modular 3D Back Attachments: Aero Flaps / Endgame Nano-Wings / Heavy Cannon Rack / Iron Spider 4 Golden Waldoes!
+            int backMode = SuitFinishManager.getBackAttachment();
+            boolean isIronSpider = suit.suitName().toLowerCase(java.util.Locale.ROOT).contains("spider");
+            if (backMode == SuitFinishManager.BACK_WALDOES || (backMode == SuitFinishManager.BACK_AERO && isIronSpider)) {
+                // 4 Articulated Golden Iron Spider Mechanical Waldoes extending dramatically behind shoulders!
+                int waldoGold = 0xEAB308;
+                int waldoRed = 0xB91C1C;
+                float[][] legs = {{-3.2f, 1.5f, -9.8f, -5.2f}, {3.2f, 1.5f, 9.8f, -5.2f}, {-3.2f, 4.2f, -10.5f, 2.2f}, {3.2f, 4.2f, 10.5f, 2.2f}};
+                for (float[] lg : legs) {
+                    float sx = lg[0], sy = lg[1], ex = lg[2], ey = lg[3];
+                    float mx = (sx + ex) * 0.55f, my = Math.min(sy, ey) - 3.2f;
+                    frustum(entry, vc, Math.min(sx, mx) - 0.45f, 3.6f, Math.max(sx, mx) + 0.45f, 5.4f,
+                        Math.min(sx, mx) - 0.35f, 5.2f, Math.max(sx, mx) + 0.35f, 6.8f, my, sy + 0.5f, waldoGold, 255, light);
+                    frustum(entry, vc, Math.min(mx, ex) - 0.35f, 5.4f, Math.max(mx, ex) + 0.35f, 6.8f,
+                        ex - 0.2f, 3.2f, ex + 0.2f, 4.2f, my, ey + 2.4f, waldoRed, 255, light);
+                }
+            } else if (backMode == SuitFinishManager.BACK_NANO_WINGS) {
+                // Sweeping Endgame Mark L / LXXXV Nano-Tech Energy Wings!
+                frustum(entry, vc, -12.8f, 3.8f, -3.5f, 4.8f, -9.5f, 4.2f, -3.2f, 5.0f, -1.5f, 5.2f, pri, 255, light);
+                frustum(entry, vc, 3.5f, 3.8f, 12.8f, 4.8f, 3.2f, 4.2f, 9.5f, 5.0f, -1.5f, 5.2f, pri, 255, light);
+                frustum(entry, vc, -11.6f, 4.0f, -4.0f, 4.6f, -8.5f, 4.3f, -3.6f, 4.9f, 5.2f, 8.8f, sec, 255, light);
+                frustum(entry, vc, 4.0f, 4.0f, 11.6f, 4.6f, 3.6f, 4.3f, 8.5f, 4.9f, 5.2f, 8.8f, sec, 255, light);
+            } else if (backMode == SuitFinishManager.BACK_CANNONS) {
+                // Twin Heavy Over-Shoulder Cannon Rack!
+                box(entry, vc, -6.2f, -3.8f, 1.5f, -3.6f, 1.2f, 4.8f, gunmetal, 255, light);
+                box(entry, vc, 3.6f, -3.8f, 1.5f, 6.2f, 1.2f, 4.8f, gunmetal, 255, light);
+                octPrismZ(entry, vc, -4.9f, -2.6f, -6.2f, 1.8f, 0.95f, dark, light);
+                octPrismZ(entry, vc, 4.9f, -2.6f, -6.2f, 1.8f, 0.95f, dark, light);
+            } else {
+                frustum(entry, vc, -3.9f - wingSpan, 3.8f, -3.4f, 4.4f, -3.5f - wingSpan * 0.65f, 3.9f, -3.2f, 4.5f, 1.2f, 5.8f, pri, 255, light);
+                frustum(entry, vc, 3.4f, 3.8f, 3.9f + wingSpan, 4.4f, 3.2f, 3.9f, 3.5f + wingSpan * 0.65f, 4.5f, 1.2f, 5.8f, pri, 255, light);
+            }
 
             // 8-Sided Recessed Arc Reactor Titanium Bezel Housing
             octPrismZ(entry, vc, 0.0f, 3.25f, -3.9f - ch, -3.1f - ch, 2.0f, gunmetal, light);
@@ -198,10 +228,21 @@ public class IronSuitMesh {
         });
 
         queue.submitCustom(matrices, emissiveLayer(), (entry, vc) -> {
-            // Glowing 3D Arc Reactor Core (Triangular stepped for Tier 3+, Circular 8-sided for Tier 1-2!)
-            if (reactorTier >= 3) {
+            // Customizable 3D Arc Reactor Chest Core Shape (Circle / Triangle / Hexagon / Broad Heartbreaker!)
+            int coreShape = SuitFinishManager.getCoreShape();
+            if (coreShape == SuitFinishManager.CORE_AUTO) {
+                coreShape = reactorTier >= 3 ? SuitFinishManager.CORE_TRIANGLE : SuitFinishManager.CORE_CIRCLE;
+            }
+            if (coreShape == SuitFinishManager.CORE_TRIANGLE) {
                 frustum(entry, vc, -1.55f, -4.1f - ch, 1.55f, -3.7f - ch, -0.15f, -4.1f - ch, 0.15f, -3.7f - ch, 2.0f, 4.55f, glow, 255, full);
                 frustum(entry, vc, -0.95f, -4.2f - ch, 0.95f, -3.95f - ch, -0.1f, -4.2f - ch, 0.1f, -3.95f - ch, 2.35f, 3.95f, 0xFFFFFF, 255, full);
+            } else if (coreShape == SuitFinishManager.CORE_HEARTBREAKER) {
+                // Wide Heartbreaker RT-Class Broad Chest Unibeam Core!
+                box(entry, vc, -2.35f, 2.2f, -4.15f - ch, 2.35f, 4.3f, -3.75f - ch, glow, 255, full);
+                box(entry, vc, -1.55f, 2.65f, -4.25f - ch, 1.55f, 3.85f, -3.95f - ch, 0xFFFFFF, 255, full);
+            } else if (coreShape == SuitFinishManager.CORE_HEXAGON) {
+                octPrismZ(entry, vc, 0.0f, 3.25f, -4.15f - ch, -3.75f - ch, 1.65f, glow, full);
+                box(entry, vc, -0.95f, 2.55f, -4.24f - ch, 0.95f, 3.95f, -3.95f - ch, 0xFFFFFF, 255, full);
             } else {
                 octPrismZ(entry, vc, 0.0f, 3.25f, -4.12f - ch, -3.75f - ch, 1.45f, glow, full);
                 octPrismZ(entry, vc, 0.0f, 3.25f, -4.22f - ch, -3.95f - ch, 0.85f, 0xFFFFFF, full);

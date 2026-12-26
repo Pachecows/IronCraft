@@ -31,6 +31,7 @@ public class UltronPrimeEntity extends HostileEntity {
     private final ServerBossBar bossBar = new ServerBossBar(
         Text.literal("ULTRON PRIME — Vibranium Core"), BossBar.Color.RED, BossBar.Style.NOTCHED_12);
     private int beamCooldown = 30;
+    private boolean phase2 = false;
 
     public UltronPrimeEntity(EntityType<? extends HostileEntity> type, World world) {
         super(type, world);
@@ -60,7 +61,17 @@ public class UltronPrimeEntity extends HostileEntity {
         super.tick();
         if (this.getEntityWorld().isClient()) return;
         ServerWorld sw = (ServerWorld) this.getEntityWorld();
-        bossBar.setPercent(this.getHealth() / this.getMaxHealth());
+        float pct = this.getHealth() / this.getMaxHealth();
+        bossBar.setPercent(pct);
+
+        // PHASE 2 ("AGE OF ULTRON" at <50% HP): Faster beams + Speed II + Shockwave!
+        if (!phase2 && pct <= 0.50f) {
+            phase2 = true;
+            bossBar.setName(Text.literal("ULTRON PRIME — PHASE II: AGE OF ULTRON"));
+            this.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SPEED, 6000, 1));
+            SuitCombatHandler.broadcastVisual(sw, SuitWeapon.EMP_PULSE, this.getEntityPos().add(0, 1, 0), this.getEntityPos().add(0, 2, 0), 0xEF4444, 24);
+            ModSounds.playEmp(sw, this.getX(), this.getY(), this.getZ());
+        }
 
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive()) {
@@ -70,8 +81,8 @@ public class UltronPrimeEntity extends HostileEntity {
                 Vec3d end = target.getEyePos();
                 SuitCombatHandler.broadcastVisual(sw, SuitWeapon.UNIBEAM, start, end, 0xFF1E1E, 14);
                 ModSounds.playUnibeam(sw, start.x, start.y, start.z);
-                target.damage(sw, sw.getDamageSources().mobAttack(this), 14.0f);
-                beamCooldown = 42;
+                target.damage(sw, sw.getDamageSources().mobAttack(this), phase2 ? 19.0f : 14.0f);
+                beamCooldown = phase2 ? 26 : 42;
             }
         }
     }

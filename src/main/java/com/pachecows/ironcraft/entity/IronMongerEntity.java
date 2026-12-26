@@ -31,6 +31,7 @@ public class IronMongerEntity extends HostileEntity {
     private final ServerBossBar bossBar = new ServerBossBar(
         Text.literal("IRON MONGER — Obadiah Stane"), BossBar.Color.BLUE, BossBar.Style.NOTCHED_10);
     private int rangedCooldown = 40;
+    private boolean phase2 = false;
 
     public IronMongerEntity(EntityType<? extends HostileEntity> type, World world) {
         super(type, world);
@@ -60,7 +61,17 @@ public class IronMongerEntity extends HostileEntity {
         super.tick();
         if (this.getEntityWorld().isClient()) return;
         ServerWorld sw = (ServerWorld) this.getEntityWorld();
-        bossBar.setPercent(this.getHealth() / this.getMaxHealth());
+        float pct = this.getHealth() / this.getMaxHealth();
+        bossBar.setPercent(pct);
+
+        // PHASE 2 ("OVERHEATED BERSERK" at <50% HP): Strength II, Speed I, fiery smoke & rapid rockets!
+        if (!phase2 && pct <= 0.50f) {
+            phase2 = true;
+            bossBar.setName(Text.literal("IRON MONGER — PHASE II: OVERHEATED BERSERK"));
+            this.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.STRENGTH, 6000, 1));
+            this.addStatusEffect(new net.minecraft.entity.effect.StatusEffectInstance(net.minecraft.entity.effect.StatusEffects.SPEED, 6000, 0));
+            SuitCombatHandler.broadcastVisual(sw, SuitWeapon.EMP_PULSE, this.getEntityPos().add(0, 1, 0), this.getEntityPos().add(0, 2, 0), 0xF97316, 22);
+        }
 
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive()) {
@@ -71,8 +82,8 @@ public class IronMongerEntity extends HostileEntity {
                 SuitCombatHandler.broadcastVisual(sw, SuitWeapon.MICRO_MISSILES, start, end, 0xFF6B00, 12);
                 SuitCombatHandler.broadcastVisual(sw, SuitWeapon.MICRO_MISSILES, end, end, 0xFF6B00, 24);
                 ModSounds.playMissile(sw, start.x, start.y, start.z);
-                target.damage(sw, sw.getDamageSources().mobAttack(this), 11.0f);
-                rangedCooldown = 55;
+                target.damage(sw, sw.getDamageSources().mobAttack(this), phase2 ? 15.0f : 11.0f);
+                rangedCooldown = phase2 ? 32 : 55;
             }
         }
     }

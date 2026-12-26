@@ -3,7 +3,8 @@ package com.pachecows.ironcraft.client;
 import java.awt.Color;
 
 /**
- * Dynamic Animated 3D Suit Finish Modes (Arc Pulse, Vibranium Pulse, Molten Core, Holographic Chroma)!
+ * Dynamic Animated 3D Suit Finish Modes + Modular 3D Armor Cosmetics
+ * (Arc Reactor Chest Shapes & 3D Back Attachments including Iron Spider Waldoes)!
  */
 public class SuitFinishManager {
     public static final int NORMAL = 0;
@@ -12,13 +13,46 @@ public class SuitFinishManager {
     public static final int MOLTEN_CORE = 3;
     public static final int HOLO_CHROMA = 4;
 
-    private static int activeFinish = NORMAL;
+    public static final int CORE_AUTO = 0;
+    public static final int CORE_CIRCLE = 1;
+    public static final int CORE_TRIANGLE = 2;
+    public static final int CORE_HEXAGON = 3;
+    public static final int CORE_HEARTBREAKER = 4;
 
-    public static void setFinish(int mode) {
-        activeFinish = Math.floorMod(mode, 5);
+    public static final int BACK_AERO = 0;
+    public static final int BACK_NANO_WINGS = 1;
+    public static final int BACK_CANNONS = 2;
+    public static final int BACK_WALDOES = 3;
+
+    private static int activeFinish = NORMAL;
+    private static int activeCoreShape = CORE_AUTO;
+    private static int activeBackAttachment = BACK_AERO;
+
+    public static void setFinish(int mode) { activeFinish = Math.floorMod(mode, 5); }
+    public static int getFinish() { return activeFinish; }
+
+    public static void cycleCoreShape() { activeCoreShape = (activeCoreShape + 1) % 5; }
+    public static int getCoreShape() { return activeCoreShape; }
+    public static String getCoreShapeShort() {
+        return switch (activeCoreShape) {
+            case CORE_CIRCLE -> "CIR";
+            case CORE_TRIANGLE -> "TRI";
+            case CORE_HEXAGON -> "HEX";
+            case CORE_HEARTBREAKER -> "HRT";
+            default -> "AUT";
+        };
     }
 
-    public static int getFinish() { return activeFinish; }
+    public static void cycleBackAttachment() { activeBackAttachment = (activeBackAttachment + 1) % 4; }
+    public static int getBackAttachment() { return activeBackAttachment; }
+    public static String getBackShort() {
+        return switch (activeBackAttachment) {
+            case BACK_NANO_WINGS -> "WNG";
+            case BACK_CANNONS -> "CAN";
+            case BACK_WALDOES -> "WLD";
+            default -> "AER";
+        };
+    }
 
     public static String getFinishName(int mode) {
         return switch (Math.floorMod(mode, 5)) {

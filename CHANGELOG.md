@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.0.0] - 2026-12-26 — "AVENGERS: COSMIC FRONTIER" EDITION
+### Added
+- **Living Low Earth Orbit Space Frontier (`MegaBaseBuilder.queueVeronicaSpaceStation`):**
+  - Entering `ironcraft:low_orbit` now generates a full **Walkable Veronica Orbital Space Station** (pressurized octagonal glass hub, 4 giant blue solar array wings, Giant Arc Reactor, Supercharger, Holo-Table, DUM-E, Defense Turret, Sky Boost Ring) surrounded by **6 Drifting Space Asteroids** packed with mineable **Vibranium Ore, Palladium Ore & Amethyst**!
+- **Modular 3D Armor Cosmetics (`SuitFinishManager`, `IronSuitMesh`, `StarkArmorStationScreen`):**
+  - Customize your suit's 3D silhouette right in the Stark Armor Station `DESIGN` tab:
+    - **Arc Reactor Chest Core Shape (`C:`):** *Auto*, *Circle (Mk.III)*, *Triangle (Mk.VI)*, *Hexagon (Mk.LXXXV)*, or *Broad Heartbreaker Core*.
+    - **3D Back Attachments:** *Aero Flight Flaps*, *Endgame Nano-Wings*, *Heavy Over-Shoulder Cannon Rack*, or *Iron Spider 4 Golden Mechanical Waldoes*!
+- **Battle-Damaged Cracked Visor HUD (`JarvisHudOverlay`):**
+  - Heavy combat damage (helmet durability `<45%` or HP `<35%`) cracks the corners of your J.A.R.V.I.S. visor glass with spiderweb fractures, crimson damage vignette, and a flickering `VISOR INTEGRITY CRITICAL` warning!
+- **Tony Stark's Malibu Cliffside Mansion & 7-Bay Underground Hall of Armor (`MegaBaseBuilder.queueMalibuMansion`):**
+  - Iconic curved white-concrete & reinforced-glass cliffside mansion above a glass-walled underground Malibu Garage with 7 Armor Stand bays, DUM-E, Holo-Table, Fabrication Table, Armor Station, Supercharger, 4-floor Elevators & ocean takeoff deck (generates naturally as a rare landmark + `jarvis build malibu`)!
+- **Dynamic Vibranium Meteor Crashes & Multi-Phase Boss Fights:**
+  - Night-time **Vibranium Meteors** streak down into the Overworld (or trigger anytime via `jarvis meteor`), leaving a smoking magma/obsidian crater with **Vibranium Ore**!
+  - **Phase 2 Boss Escalations (<50% HP):** *Ultron Prime* enters *Phase II: Age of Ultron* (Speed II + rapid 19-DMG beams), *Iron Monger* enters *Phase II: Overheated Berserk* (Strength II + rapid rockets), and *The Mandarin* cycles elemental *Ten Rings* modes (Inferno Fire / Cryo Freeze / Vortex Wither)!
+- **Multiplayer Flight Sync & Avengers Co-Op Commands:**
+  - Upgraded `PlayerFlightTiltMixin` & `BipedFlightPoseMixin` to track per-player flight angles so **every player on a multiplayer server** sees each other's horizontal flight tilt, superhero poses, and sculpted teardrop thrusters!
+  - `jarvis send suit <player>` — Mid-air emergency suit transfer onto a friend (*Iron Man 3* style)!
+  - `jarvis share energy` — Wirelessly beams `+15,000 AE` to allied players within 32m!
+
+---
+
 ## [7.6.1] - 2026-12-26
 ### Changed
 - **Sculpted 3D Limb-Locked Teardrop Thruster Plumes (`IronSuitMesh`):**

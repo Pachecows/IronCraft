@@ -80,6 +80,9 @@ public class JarvisChatHandler {
                 BlockPos skyTarget = target.withY(Math.max(target.getY() + 28, 130));
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueMegaHelicarrier(world, skyTarget, rng);
                 label = "69-Block S.H.I.E.L.D. Sky-Helicarrier";
+            } else if (cmd.contains("malibu") || cmd.contains("mansion")) {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueMalibuMansion(world, target, rng);
+                label = "Tony Stark's Malibu Cliffside Mansion & 7-Bay Garage";
             } else {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueConcentricMegaCastle(world, target, -1, rng);
                 label = "Concentric Stark-Medieval Mega-Castle";
@@ -87,6 +90,68 @@ public class JarvisChatHandler {
             ServerPlayNetworking.send(player, new JarvisVoicePayload("online"));
             player.sendMessage(Text.literal("J.A.R.V.I.S.: Assembling " + label + " (" + String.format("%,d", count)
                 + " blocks) at (" + target.getX() + ", " + target.getY() + ", " + target.getZ() + ")!").formatted(Formatting.AQUA), false);
+            return;
+        }
+
+        if (cmd.contains("meteor")) {
+            SuitTickHandler.triggerVibraniumMeteor(world, player);
+            return;
+        }
+
+        if (cmd.contains("share energy") || cmd.contains("transfer energy")) {
+            if (reactor == null || reactor.energy() < 15000) {
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Need at least 15,000 AE to share with squadmates.").formatted(Formatting.YELLOW), true);
+                return;
+            }
+            int shared = 0;
+            for (ServerPlayerEntity ally : world.getServer().getPlayerManager().getPlayerList()) {
+                if (ally == player || ally.getEntityWorld() != world || ally.squaredDistanceTo(player) > 32.0 * 32.0) continue;
+                ReactorData allyR = SuitHelper.getReactorData(ally);
+                if (allyR != null) {
+                    SuitHelper.setReactorData(ally, allyR.addEnergy(15000, true));
+                    SuitCombatHandler.broadcastVisual(world, SuitWeapon.ARC_WHIP_LASH, player.getEyePos(), ally.getEyePos(), 0x38BDF8, 16);
+                    ally.sendMessage(Text.literal("J.A.R.V.I.S.: Received +15,000 AE wireless power link from " + player.getName().getString() + "!").formatted(Formatting.AQUA), true);
+                    shared++;
+                }
+            }
+            if (shared > 0 && !player.getAbilities().creativeMode) {
+                SuitHelper.setReactorData(player, reactor.consume(15000));
+            }
+            player.sendMessage(Text.literal(shared > 0 ? ("J.A.R.V.I.S.: Shared +15,000 AE with " + shared + " ally(s)!")
+                : "J.A.R.V.I.S.: No allied players with Arc Reactors within 32m.").formatted(Formatting.AQUA), true);
+            return;
+        }
+
+        if (cmd.contains("send suit")) {
+            ServerPlayerEntity recipient = null;
+            for (ServerPlayerEntity other : world.getServer().getPlayerManager().getPlayerList()) {
+                if (other != player && (cmd.contains(other.getName().getString().toLowerCase(Locale.ROOT)) || other.squaredDistanceTo(player) < 48.0 * 48.0)) {
+                    recipient = other;
+                    break;
+                }
+            }
+            if (recipient == null) {
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: No target player found for mid-air suit transfer!").formatted(Formatting.YELLOW), true);
+                return;
+            }
+            EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+            boolean transferred = false;
+            for (EquipmentSlot s : slots) {
+                ItemStack piece = player.getEquippedStack(s);
+                if (piece.getItem() instanceof ModularArmorItem) {
+                    ItemStack prev = recipient.getEquippedStack(s).copy();
+                    recipient.equipStack(s, piece.copy());
+                    player.equipStack(s, ItemStack.EMPTY);
+                    if (!prev.isEmpty() && !recipient.getInventory().insertStack(prev)) recipient.dropItem(prev, false);
+                    transferred = true;
+                }
+            }
+            if (transferred) {
+                SuitCombatHandler.broadcastVisual(world, SuitWeapon.UNIBEAM, player.getEyePos(), recipient.getEyePos(), 0x38BDF8, 18);
+                ModSounds.playSuitDeploy(world, recipient.getX(), recipient.getY(), recipient.getZ());
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Suit transferred mid-air to " + recipient.getName().getString() + "!").formatted(Formatting.GOLD), true);
+                recipient.sendMessage(Text.literal("J.A.R.V.I.S.: Emergency Iron Man Suit deployed onto you by " + player.getName().getString() + "!").formatted(Formatting.GOLD), true);
+            }
             return;
         }
 

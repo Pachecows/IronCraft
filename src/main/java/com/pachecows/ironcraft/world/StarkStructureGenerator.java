@@ -109,9 +109,10 @@ public class StarkStructureGenerator {
                 int bossPick = ultraFar ? rng.nextInt(6) : rng.nextInt(5);
                 MegaBaseBuilder.queueConcentricMegaCastle(task.world(), task.origin(), bossPick, rng);
             } else if (task.rarity() == 4) {
-                int landmark = rng.nextInt(3);
+                int landmark = rng.nextInt(4);
                 if (landmark == 0) MegaBaseBuilder.queueMegaStarkTower(task.world(), task.origin(), rng);
                 else if (landmark == 1) MegaBaseBuilder.queueCyberCitadel(task.world(), task.origin(), rng);
+                else if (landmark == 2) MegaBaseBuilder.queueMalibuMansion(task.world(), task.origin(), rng);
                 else MegaBaseBuilder.queueMegaHelicarrier(task.world(), task.origin().withY(152), rng);
             } else {
                 buildStructure(task.world(), task.origin(), task.rarity(), rng);

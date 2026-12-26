@@ -99,7 +99,7 @@ public class SuitTickHandler {
                 int bx = (int) Math.floor(tx), bz = (int) Math.floor(tz);
                 net.minecraft.util.math.BlockPos padOrigin = new net.minecraft.util.math.BlockPos((bx / 64) * 64, 120, (bz / 64) * 64);
                 if (BUILT_ORBIT_PADS.add(padOrigin) && orbitWorld.getBlockState(padOrigin).isAir()) {
-                    buildOrbitalPlatform(orbitWorld, padOrigin);
+                    com.pachecows.ironcraft.world.MegaBaseBuilder.queueVeronicaSpaceStation(orbitWorld, padOrigin, new java.util.Random(orbitWorld.getSeed() ^ padOrigin.asLong()));
                 }
                 player.teleport(orbitWorld, padOrigin.getX() + 0.5, padOrigin.getY() + 3.0, padOrigin.getZ() + 0.5,
                     java.util.Set.of(), player.getYaw(), player.getPitch(), false);
@@ -120,6 +120,39 @@ public class SuitTickHandler {
                 player.sendMessage(Text.literal("J.A.R.V.I.S.: Atmospheric Re-Entry complete — Welcome back to Earth!").formatted(Formatting.GOLD), true);
             }
         }
+
+        // 5. Dynamic Night-Time Vibranium Meteor Crash Events in the Overworld!
+        if (dim.equals(net.minecraft.world.World.OVERWORLD) && world.isNight() && time > 12000 && time % 24000 == 18000) {
+            triggerVibraniumMeteor(world, player);
+        }
+    }
+
+    public static void triggerVibraniumMeteor(ServerWorld world, ServerPlayerEntity player) {
+        java.util.Random rng = new java.util.Random(world.getTime() ^ player.getUuid().getMostSignificantBits());
+        double ang = rng.nextDouble() * Math.PI * 2.0;
+        int dist = 36 + rng.nextInt(28);
+        int mx = (int) Math.floor(player.getX() + Math.cos(ang) * dist);
+        int mz = (int) Math.floor(player.getZ() + Math.sin(ang) * dist);
+        int my = world.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, mx, mz);
+        net.minecraft.util.math.BlockPos impact = new net.minecraft.util.math.BlockPos(mx, my, mz);
+
+        // Fiery 3D Meteor Streak from Sky + Crater with Vibranium Ore & Magma!
+        Vec3d sky = new Vec3d(mx + 14.0, my + 68.0, mz + 10.0);
+        Vec3d hit = Vec3d.ofCenter(impact);
+        SuitCombatHandler.broadcastVisual(world, SuitWeapon.ORBITAL_STRIKE, sky, hit, 0xF97316, 26);
+        world.spawnParticles(ParticleTypes.EXPLOSION, hit.x, hit.y + 1.0, hit.z, 8, 2.0, 1.0, 2.0, 0.08);
+        world.playSound(null, impact, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.AMBIENT, 1.5f, 0.65f);
+
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d > 3.4) continue;
+                world.setBlockState(impact.add(dx, 0, dz), d <= 1.3 ? com.pachecows.ironcraft.registry.ModBlocks.VIBRANIUM_ORE.getDefaultState()
+                    : (rng.nextInt(3) == 0 ? net.minecraft.block.Blocks.MAGMA_BLOCK.getDefaultState() : net.minecraft.block.Blocks.OBSIDIAN.getDefaultState()), 2);
+                world.setBlockState(impact.add(dx, 1, dz), net.minecraft.block.Blocks.AIR.getDefaultState(), 2);
+            }
+        }
+        player.sendMessage(Text.literal("J.A.R.V.I.S.: VIBRANIUM METEOR IMPACT DETECTED at (" + mx + ", " + my + ", " + mz + ")!").formatted(Formatting.GOLD), false);
     }
 
     private static void buildOrbitalPlatform(ServerWorld orbit, net.minecraft.util.math.BlockPos origin) {

@@ -49,6 +49,7 @@ public class MarvelVillainEntity extends HostileEntity {
     private final VillainKind kind;
     private final ServerBossBar bossBar;
     private int attackCd = 35;
+    private int mandarinPhase = 0;
 
     public MarvelVillainEntity(EntityType<? extends HostileEntity> type, World world, VillainKind kind) {
         super(type, world);
@@ -107,10 +108,15 @@ public class MarvelVillainEntity extends HostileEntity {
                         target.damage(sw, sw.getDamageSources().mobAttack(this), 15.0f);
                     }
                     case MANDARIN -> {
+                        // Cycles Ten Rings Elemental Modes (0=Inferno Fire, 1=Cryo Freeze, 2=Vortex Lightning)!
+                        int elem = (mandarinPhase++) % 3;
+                        int elemCol = elem == 0 ? 0xF97316 : (elem == 1 ? 0x38BDF8 : 0xA855F7);
+                        SuitCombatHandler.broadcastVisual(sw, SuitWeapon.TEN_RINGS_BEAM, start, end, elemCol, 16);
                         ModSounds.playUnibeam(sw, start.x, start.y, start.z);
-                        target.damage(sw, sw.getDamageSources().magic(), 16.0f);
-                        target.setOnFireFor(4);
-                        target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 2));
+                        target.damage(sw, sw.getDamageSources().magic(), this.getHealth() < this.getMaxHealth() * 0.5f ? 20.0f : 16.0f);
+                        if (elem == 0) target.setOnFireFor(5);
+                        else if (elem == 1) target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 80, 3));
+                        else target.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 60, 1));
                     }
                     case INFINITE_ULTRON -> {
                         ModSounds.playOrbitalStrike(sw, end.x, end.y, end.z);

@@ -117,6 +117,13 @@ public class JarvisHudOverlay {
             if (suit.shieldEnabled() && suit.hasAbility(SuitAbility.ENERGY_SHIELD)) {
                 renderEnergyShieldShimmer(ctx, sw, sh, accent);
             }
+            // Battle-Damaged Cracked Visor Glass when helmet durability < 45% or player HP < 35%!
+            var helm = player.getEquippedStack(net.minecraft.entity.EquipmentSlot.HEAD);
+            float helmDmgPct = (helm.getMaxDamage() > 0) ? (float) helm.getDamage() / helm.getMaxDamage() : 0f;
+            float hpPct = player.getHealth() / Math.max(1f, player.getMaxHealth());
+            if (helmDmgPct >= 0.55f || hpPct <= 0.35f) {
+                renderCrackedVisorOverlay(ctx, tr, sw, sh, Math.max(helmDmgPct, 1.0f - hpPct));
+            }
             renderLeftAltitudeSpeedTape(ctx, tr, player, sh, cyan, cyanSoft, alertRed, alertSoft);
             renderCenterCurvedPitchAndTarget(ctx, tr, player, sw, sh, cyan, cyanSoft, alertRed, alertSoft, cdRemaining, cdPct);
         }
@@ -504,6 +511,25 @@ public class JarvisHudOverlay {
         ctx.fill(2, sh - 5, sw - 2, sh - 2, inner);
         ctx.fill(2, 5, 5, sh - 5, inner);
         ctx.fill(sw - 5, 5, sw - 2, sh - 5, inner);
+    }
+
+    private static void renderCrackedVisorOverlay(DrawContext ctx, TextRenderer tr, int sw, int sh, float severity) {
+        int crackCol = 0xAAFFE4E6;
+        int redTint = ((int) (24 + severity * 34) << 24) | 0xEF4444;
+        // Subtle crimson corner damage vignette
+        ctx.fill(0, 0, sw, 4, redTint);
+        ctx.fill(0, sh - 4, sw, sh, redTint);
+        // Spiderweb glass crack fractures radiating from top-left and bottom-right visor corners!
+        for (int i = 0; i < 38; i++) {
+            ctx.fill(i * 2, i, i * 2 + 2, i + 1, crackCol);
+            if (i > 12 && i < 28) ctx.fill(i * 2, i + (i - 12), i * 2 + 1, i + (i - 12) + 2, crackCol);
+            ctx.fill(sw - i * 2 - 2, sh - i - 1, sw - i * 2, sh - i, crackCol);
+            if (i > 10 && i < 26) ctx.fill(sw - i * 2 - (i - 10), sh - i - 1, sw - i * 2 - (i - 10) + 2, sh - i, crackCol);
+        }
+        if ((System.currentTimeMillis() / 450L) % 2 == 0) {
+            String warn = "⚠ VISOR INTEGRITY CRITICAL — REPAIR AT STARK SUPERCHARGER";
+            ctx.drawTextWithShadow(tr, warn, sw / 2 - tr.getWidth(warn) / 2, 12, 0xFFEF4444);
+        }
     }
 
     private static String formatCompact(int val) {

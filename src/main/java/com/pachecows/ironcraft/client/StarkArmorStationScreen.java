@@ -91,13 +91,19 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
                 },
                 () -> sendAction(StationActionPayload.TOGGLE_BLOCK_DESTRUCTION, ""));
 
-            // Custom RGB Channel Selector + Quick Preset Cycler
-            addStarkBtn(px, t + 64, 46, 13, "MAIN", 0x38BDF8, -1, () -> colorChannel == 0, () -> colorChannel = 0);
-            addStarkBtn(px + 48, t + 64, 46, 13, "TRIM", 0xE6B83A, -1, () -> colorChannel == 1, () -> colorChannel = 1);
-            addStarkBtn(px + 96, t + 64, 46, 13, "GLOW", 0x22D3EE, -1, () -> colorChannel == 2, () -> colorChannel = 2);
-            addStarkBtn(px + 144, t + 64, 46, 13, "FX:" + SuitFinishManager.getFinishName(SuitFinishManager.getFinish()).substring(0, 3), 0xC084FC, -1,
+            // Custom RGB Channel Selector + 3D Cosmetics (FX / CORE / BACK)
+            addStarkBtn(px, t + 64, 36, 13, "MAIN", 0x38BDF8, -1, () -> colorChannel == 0, () -> colorChannel = 0);
+            addStarkBtn(px + 38, t + 64, 36, 13, "TRIM", 0xE6B83A, -1, () -> colorChannel == 1, () -> colorChannel = 1);
+            addStarkBtn(px + 76, t + 64, 36, 13, "GLOW", 0x22D3EE, -1, () -> colorChannel == 2, () -> colorChannel = 2);
+            addStarkBtn(px + 114, t + 64, 37, 13, "FX:" + SuitFinishManager.getFinishName(SuitFinishManager.getFinish()).substring(0, 2), 0xC084FC, -1,
                 () -> SuitFinishManager.getFinish() != SuitFinishManager.NORMAL,
                 () -> { SuitFinishManager.setFinish(SuitFinishManager.getFinish() + 1); rebuildWidgets(); });
+            addStarkBtn(px + 153, t + 64, 37, 13, "C:" + SuitFinishManager.getCoreShapeShort(), 0x38BDF8, -1,
+                () -> SuitFinishManager.getCoreShape() != SuitFinishManager.CORE_AUTO,
+                () -> { SuitFinishManager.cycleCoreShape(); rebuildWidgets(); });
+            addStarkBtn(px, t + 121, 190, 13, "3D BACK ATTACHMENT: " + SuitFinishManager.getBackShort() + " (AERO / WINGS / CANNONS / WALDOES)", 0xF59E0B, -1,
+                () -> SuitFinishManager.getBackAttachment() != SuitFinishManager.BACK_AERO,
+                () -> { SuitFinishManager.cycleBackAttachment(); rebuildWidgets(); });
         } else if (activeTab == TAB_WEAPONS) {
             SuitWeapon[] weapons = SuitWeapon.values();
             int perPage = 12;
