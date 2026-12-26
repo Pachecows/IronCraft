@@ -194,13 +194,18 @@ public class StarkStructureGenerator {
             world.setBlockState(standPos, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
             if (world.getBlockEntity(standPos) instanceof StarkArmorStandBlockEntity stand) {
                 SuitPreset[] pool = rarity == 2
-                    ? new SuitPreset[]{SuitPreset.MARK_LXXXV, SuitPreset.SUPERIOR_IRON_MAN, SuitPreset.GODKILLER_URU, SuitPreset.HULKBUSTER}
-                    : new SuitPreset[]{SuitPreset.MARK_VII, SuitPreset.WAR_MACHINE, SuitPreset.SILVER_CENTURION, SuitPreset.STEALTH_MK_XV};
+                    ? new SuitPreset[]{SuitPreset.MARK_IV, SuitPreset.MARK_V, SuitPreset.MARK_VII}
+                    : new SuitPreset[]{SuitPreset.MARK_I, SuitPreset.MARK_III};
                 ItemStack[] pieces = SuitHelper.createPresetSuit(pool[rng.nextInt(pool.length)]);
-                for (int i = 0; i < 4; i++) stand.setPiece(i, pieces[i]);
+                // Place only 1-2 salvaged prototype armor pieces instead of a full free suit!
+                int slotA = rng.nextInt(4);
+                stand.setPiece(slotA, pieces[slotA]);
+                if (rarity == 2) {
+                    int slotB = (slotA + 1 + rng.nextInt(3)) % 4;
+                    stand.setPiece(slotB, pieces[slotB]);
+                }
             }
             world.setBlockState(origin.add(r - 2, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState(), 2);
-            world.setBlockState(origin.add(r - 2, 1, 1), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
         }
 
         if (rarity == 2) {
@@ -533,35 +538,44 @@ public class StarkStructureGenerator {
 
     private static void fillLoot(ChestBlockEntity chest, int rarity, Random rng) {
         if (rarity == 0) {
-            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(4)));
-            chest.setStack(1, new ItemStack(ModItems.PALLADIUM_INGOT, 2 + rng.nextInt(4)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_MARK_I));
-            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_I));
-            chest.setStack(4, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.REPULSOR)));
-            chest.setStack(5, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.FLIGHT)));
-            chest.setStack(6, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 2));
+            // Common Outpost: basic starter materials & supplies
+            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 1 + rng.nextInt(3)));
+            chest.setStack(1, new ItemStack(ModItems.RAW_PALLADIUM, 1 + rng.nextInt(2)));
+            chest.setStack(2, new ItemStack(net.minecraft.item.Items.IRON_INGOT, 3 + rng.nextInt(4)));
+            chest.setStack(3, new ItemStack(net.minecraft.item.Items.COPPER_INGOT, 3 + rng.nextInt(4)));
+            chest.setStack(4, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 1 + rng.nextInt(2)));
+            if (rng.nextInt(3) == 0) chest.setStack(5, new ItemStack(ModItems.ARC_BATTERY_CELL, 1));
         } else if (rarity == 1) {
-            chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 4 + rng.nextInt(5)));
-            chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 2 + rng.nextInt(3)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_VIBRANIUM));
-            chest.setStack(3, new ItemStack(ModItems.MOD_CAPACITOR_II));
-            chest.setStack(4, new ItemStack(ModItems.MOD_SUPERCONDUCTOR));
-            chest.setStack(5, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.UNIBEAM)));
-            chest.setStack(6, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.ENERGY_SHIELD)));
-            chest.setStack(7, SuitHelper.createCapsule(SuitPreset.MARK_III));
+            // Rare Research Lab: early-mid alloys + chance for a Tier 1-2 mod/module
+            chest.setStack(0, new ItemStack(ModItems.STARK_CIRCUIT, 2 + rng.nextInt(3)));
+            chest.setStack(1, new ItemStack(ModItems.PALLADIUM_INGOT, 1 + rng.nextInt(3)));
+            chest.setStack(2, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 1 + rng.nextInt(2)));
+            chest.setStack(3, new ItemStack(ModItems.ARC_BATTERY_CELL, 1));
+            chest.setStack(4, new ItemStack(ModItems.CHLOROPHYLL_ELIXIR, 2));
+            if (rng.nextInt(2) == 0) {
+                chest.setStack(5, new ItemStack(rng.nextBoolean() ? ModItems.MOD_CAPACITOR_I : ModItems.MOD_SOLAR_ARRAY));
+            }
+            if (rng.nextInt(3) == 0) {
+                chest.setStack(6, new ItemStack(rng.nextBoolean()
+                    ? ModItems.WEAPON_MODULES.get(SuitWeapon.REPULSOR)
+                    : ModItems.TECH_MODULES.get(SuitAbility.THERMAL_OPTICS)));
+            }
         } else {
-            chest.setStack(0, new ItemStack(ModItems.NANOTECH_CLUSTER, 3 + rng.nextInt(4)));
-            chest.setStack(1, new ItemStack(ModItems.URU_INGOT, 2 + rng.nextInt(3)));
-            chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_QUANTUM));
-            chest.setStack(3, new ItemStack(ModItems.MOD_VIBRANIUM_MATRIX));
-            chest.setStack(4, new ItemStack(ModItems.MOD_MAKLUAN_AMPLIFIER));
-            chest.setStack(5, new ItemStack(ModItems.VERONICA_BEACON));
-            chest.setStack(6, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.ORBITAL_STRIKE)));
-            chest.setStack(7, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.QUANTUM_PHASE)));
-            chest.setStack(8, new ItemStack(ModItems.ARC_BATTERY_CELL, 2));
-            chest.setStack(9, new ItemStack(ModItems.STARK_SUPPLY_FLARE, 1));
-            if (rng.nextInt(4) == 0) chest.setStack(10, new ItemStack(ModItems.STARK_NANO_SWORD));
-            chest.setStack(8, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
+            // Legendary Vault / Tower / Helicarrier: mid-late components, NO free Quantum/Mark LXXXV!
+            chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 2 + rng.nextInt(3)));
+            chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 1 + rng.nextInt(2)));
+            chest.setStack(2, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(3)));
+            chest.setStack(3, new ItemStack(ModItems.ARC_BATTERY_CELL, 1 + rng.nextInt(2)));
+            if (rng.nextInt(3) == 0) chest.setStack(4, new ItemStack(ModItems.NANOTECH_CLUSTER, 1));
+            if (rng.nextInt(2) == 0) {
+                chest.setStack(5, new ItemStack(rng.nextBoolean() ? ModItems.MOD_CAPACITOR_II : ModItems.MOD_SUPERCONDUCTOR));
+            }
+            if (rng.nextInt(3) == 0) {
+                chest.setStack(6, new ItemStack(rng.nextBoolean()
+                    ? ModItems.WEAPON_MODULES.get(SuitWeapon.MICRO_MISSILES)
+                    : ModItems.TECH_MODULES.get(SuitAbility.ENERGY_SHIELD)));
+            }
+            if (rng.nextInt(4) == 0) chest.setStack(7, new ItemStack(ModItems.STARK_SUPPLY_FLARE, 1));
         }
     }
 }

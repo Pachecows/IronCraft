@@ -360,8 +360,9 @@ public class MegaBaseBuilder {
             BlockPos standPos = origin.add(0, 1, 8);
             world.setBlockState(standPos, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
             if (world.getBlockEntity(standPos) instanceof StarkArmorStandBlockEntity stand) {
-                ItemStack[] pieces = SuitHelper.createPresetSuit(SuitPreset.MARK_LXXXV);
-                for (int i = 0; i < 4; i++) stand.setPiece(i, pieces[i]);
+                ItemStack[] pieces = SuitHelper.createPresetSuit(SuitPreset.MARK_III);
+                stand.setPiece(0, pieces[0]); // Prototype helmet & chestplate display
+                stand.setPiece(1, pieces[1]);
             }
         };
 
@@ -608,15 +609,20 @@ public class MegaBaseBuilder {
     }
 
     private static void fillMegaLoot(ChestBlockEntity chest, Random rng) {
-        chest.setStack(0, new ItemStack(ModItems.NANOTECH_CLUSTER, 4 + rng.nextInt(5)));
-        chest.setStack(1, new ItemStack(ModItems.URU_INGOT, 3 + rng.nextInt(4)));
-        chest.setStack(2, new ItemStack(ModItems.ARC_REACTOR_QUANTUM));
-        chest.setStack(3, new ItemStack(ModItems.ARC_BATTERY_CELL, 4));
-        chest.setStack(4, new ItemStack(ModItems.STARK_SUPPLY_FLARE, 2));
-        chest.setStack(5, new ItemStack(ModItems.EDITH_GLASSES));
-        chest.setStack(6, new ItemStack(ModItems.STARK_NANO_SWORD));
-        chest.setStack(7, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.PROTON_CANNON)));
-        chest.setStack(8, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.OMEGA_PROTOCOL)));
-        chest.setStack(9, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
+        // Balanced Mega-Base / Boss Castle vault loot (rewarding without skipping progression!)
+        chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 3 + rng.nextInt(4)));
+        chest.setStack(1, new ItemStack(ModItems.VIBRANIUM_INGOT, 2 + rng.nextInt(3)));
+        chest.setStack(2, new ItemStack(ModItems.STARK_CIRCUIT, 3 + rng.nextInt(4)));
+        chest.setStack(3, new ItemStack(ModItems.ARC_BATTERY_CELL, 2));
+        if (rng.nextInt(2) == 0) chest.setStack(4, new ItemStack(ModItems.NANOTECH_CLUSTER, 1 + rng.nextInt(2)));
+        if (rng.nextInt(4) == 0) chest.setStack(5, new ItemStack(ModItems.URU_INGOT, 1));
+        if (rng.nextInt(2) == 0) {
+            chest.setStack(6, new ItemStack(rng.nextBoolean() ? ModItems.MOD_CAPACITOR_III : ModItems.MOD_RAPID_CYCLER));
+        }
+        if (rng.nextInt(3) == 0) {
+            chest.setStack(7, new ItemStack(rng.nextBoolean()
+                ? ModItems.WEAPON_MODULES.get(SuitWeapon.UNIBEAM)
+                : ModItems.TECH_MODULES.get(SuitAbility.JET_DASH)));
+        }
     }
 }

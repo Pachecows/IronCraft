@@ -62,18 +62,12 @@ public class StarkSupplyFlareItem extends Item {
             sw.setBlockState(dropPos, Blocks.CHEST.getDefaultState(), 3);
             if (sw.getBlockEntity(dropPos) instanceof ChestBlockEntity chest) {
                 Random rng = new Random(sw.getTime() ^ user.getUuid().getMostSignificantBits());
-                chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 4 + rng.nextInt(5)));
-                chest.setStack(1, new ItemStack(ModItems.STARK_CIRCUIT, 4 + rng.nextInt(5)));
-                chest.setStack(2, new ItemStack(ModItems.ARC_BATTERY_CELL, 2 + rng.nextInt(3)));
-                chest.setStack(3, new ItemStack(ModItems.PALLADIUM_INGOT, 3 + rng.nextInt(4)));
-                chest.setStack(4, new ItemStack(ModItems.VIBRANIUM_INGOT, 1 + rng.nextInt(3)));
-                if (rng.nextInt(3) == 0) chest.setStack(5, new ItemStack(ModItems.NANOTECH_CLUSTER, 1 + rng.nextInt(2)));
-                if (rng.nextInt(5) == 0) chest.setStack(6, new ItemStack(ModItems.URU_INGOT, 1));
-                Item[] bonusMods = {
-                    ModItems.MOD_CAPACITOR_II, ModItems.MOD_SUPERCONDUCTOR, ModItems.MOD_RAPID_CYCLER,
-                    ModItems.MOD_PLASMA_FOCUSER, ModItems.MOD_CRYO_COOLANT, ModItems.MOD_AEGIS_SHIELD_MATRIX
-                };
-                chest.setStack(7, new ItemStack(bonusMods[rng.nextInt(bonusMods.length)]));
+                chest.setStack(0, new ItemStack(ModItems.GOLD_TITANIUM_INGOT, 2 + rng.nextInt(3)));
+                chest.setStack(1, new ItemStack(ModItems.STARK_CIRCUIT, 2 + rng.nextInt(3)));
+                chest.setStack(2, new ItemStack(ModItems.ARC_BATTERY_CELL, 1 + rng.nextInt(2)));
+                chest.setStack(3, new ItemStack(ModItems.PALLADIUM_INGOT, 1 + rng.nextInt(3)));
+                if (rng.nextInt(2) == 0) chest.setStack(4, new ItemStack(ModItems.VIBRANIUM_INGOT, 1));
+                if (rng.nextInt(4) == 0) chest.setStack(5, new ItemStack(ModItems.MOD_CAPACITOR_I));
             }
 
             ServerPlayNetworking.send(sp, new JarvisVoicePayload("supply_drop"));

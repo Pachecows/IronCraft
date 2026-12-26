@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.8] - 2026-12-26
+### Changed
+- **Balanced Structure & Mega-Base Loot (No More Free Endgame Gear!):**
+  - **Common Outposts:** Now contain starter supplies (`Stark Circuits`, `Raw Palladium`, `Iron/Copper`, `Chlorophyll Elixir`, and occasional `Arc Battery Cell`) instead of free Arc Reactors & weapons.
+  - **Rare Research Labs:** Contain `Palladium/Gold-Titanium`, `Arc Battery`, and a chance for 1 Tier 1–2 mod/module; Armor Stands hold only 1 salvaged Mark I/III piece.
+  - **Legendary Vaults / Towers / Helicarriers:** Contain `Gold-Titanium/Vibranium`, `Circuits`, `Arc Batteries`, and rare chances for `Nanotech` or Tier 2–3 mods (removed free Quantum Reactors, Veronica Beacons, Mark LXXXV Capsules, and Orbital Strike). Armor Stands hold 1–2 salvaged Mark IV/V/VII pieces.
+  - **Mega-Castles, Cyber Citadels & Ultron 500k End Citadels:** Rewarding high-tier alloy/component vaults (`Vibranium`, `Nanotech`, rare `Uru`, Tier 3–4 mods) without giving away free Quantum Cores, E.D.I.T.H. Glasses, Nano-Swords, or full Mark LXXXV suits.
+  - **Stark Orbital Supply Flare:** Rebalanced to drop useful field alloys, circuits, and batteries without free endgame Uru/Nanotech.
+
+---
+
 ## [7.2.7] - 2026-12-26
 ### Fixed
 - **Arc Reactor Core Right-Click Consumption:** Right-clicking an Arc Reactor Core to implant it now always consumes the item from your hand (in both Survival and Creative), safely returning any previously implanted core to your inventory in Survival.
