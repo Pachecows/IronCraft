@@ -38,6 +38,7 @@ public class SuitTickHandler {
     private static final Map<UUID, Integer> THRUSTER_HEAT = new HashMap<>();
     private static final Set<UUID> BROKE_MACH = new HashSet<>();
     private static final Set<UUID> FAST_DIVE_FLAG = new HashSet<>();
+    private static final Map<UUID, net.minecraft.registry.RegistryKey<net.minecraft.world.World>> LAST_DIMENSION = new HashMap<>();
 
     public static void clearPalladiumToxicity(UUID playerId) {
         PALLADIUM_TOXICITY.remove(playerId);
@@ -115,6 +116,21 @@ public class SuitTickHandler {
 
         ServerWorld world = (ServerWorld) player.getEntityWorld();
 
+        // 0. Dimension Entry J.A.R.V.I.S. Tactical Alerts (Nether / The End)
+        var dimKey = world.getRegistryKey();
+        var prevDim = LAST_DIMENSION.put(player.getUuid(), dimKey);
+        if (prevDim != null && prevDim != dimKey) {
+            if (dimKey == net.minecraft.world.World.NETHER) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                    new com.pachecows.ironcraft.network.JarvisVoicePayload("nether_enter"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Warning — Entering the Nether! Engaging thermal shielding.").formatted(Formatting.GOLD), true);
+            } else if (dimKey == net.minecraft.world.World.END) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                    new com.pachecows.ironcraft.network.JarvisVoicePayload("end_enter"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Entering the End! Scanning 500km cardinal sectors for Ultron Prime...").formatted(Formatting.LIGHT_PURPLE), true);
+            }
+        }
+
         // 1. Passive Arc Reactor Recharge + Low Power Alert + Iron Man 2 Palladium Toxicity (once per second)
         if (time % 20 == 0) {
             boolean inSunlight = world.isDay() && world.isSkyVisible(player.getBlockPos().up());
@@ -122,6 +138,20 @@ public class SuitTickHandler {
             if (reactor.energy() < reactor.getMaxEnergy()) {
                 reactor = reactor.addEnergy(recharge, false);
                 SuitHelper.setReactorData(player, reactor);
+            }
+            // Thunderstorm Auto-Lightning Overcharge (Avengers 2012 "400% capacity" moment!)
+            if (time % 240 == 0 && world.isThundering() && world.isSkyVisible(player.getBlockPos().up())
+                && (suit.hasAbility(SuitAbility.LIGHTNING_ABSORB) || reactor.hasMod(ReactorMod.KINETIC_DYNAMO))) {
+                int cap150 = Math.round(reactor.getMaxEnergy() * 1.5f);
+                if (reactor.energy() < cap150) {
+                    int gain = Math.min(15_000, cap150 - reactor.energy());
+                    reactor = reactor.addEnergy(gain, true);
+                    SuitHelper.setReactorData(player, reactor);
+                    world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.2, player.getZ(), 24, 0.5, 0.7, 0.5, 0.14);
+                    world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.5f, 1.6f);
+                    player.sendMessage(Text.literal("J.A.R.V.I.S.: Atmospheric lightning absorbed! +" + String.format("%,d AE", gain) + " overcharge!").formatted(Formatting.AQUA), true);
+                }
             }
             if (!creative && reactor.getMaxEnergy() > 0 && reactor.energy() < reactor.getMaxEnergy() * 0.15f && time % 200 == 0) {
                 net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload("low_power"));

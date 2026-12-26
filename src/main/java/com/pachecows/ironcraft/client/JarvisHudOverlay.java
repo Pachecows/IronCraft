@@ -114,6 +114,9 @@ public class JarvisHudOverlay {
             if (player.getAbilities().flying && (suit.flightMode() == SuitData.FLIGHT_SUPERSONIC || player.isSprinting())) {
                 renderMachSpeedlines(ctx, sw, sh, suit.flightMode() == SuitData.FLIGHT_SUPERSONIC ? 0x88E0F2FE : cyanSoft);
             }
+            if (suit.shieldEnabled() && suit.hasAbility(SuitAbility.ENERGY_SHIELD)) {
+                renderEnergyShieldShimmer(ctx, sw, sh, accent);
+            }
             renderLeftAltitudeSpeedTape(ctx, tr, player, sh, cyan, cyanSoft, alertRed, alertSoft);
             renderCenterCurvedPitchAndTarget(ctx, tr, player, sw, sh, cyan, cyanSoft, alertRed, alertSoft, cdRemaining, cdPct);
         }
@@ -484,6 +487,23 @@ public class JarvisHudOverlay {
         ctx.drawTextWithShadow(tr, name, x + 28, y + 5, 0xFFFFFFFF);
         ctx.drawTextWithShadow(tr, status, x + 28, y + 16, info.placed() ? 0xFF4ADE80 : 0xFF7DD3FC);
         ctx.drawTextWithShadow(tr, net.minecraft.text.Text.literal(modTag).formatted(net.minecraft.util.Formatting.BLUE, net.minecraft.util.Formatting.ITALIC), x + 28, y + 26, 0xFF60A5FA);
+    }
+
+    private static void renderEnergyShieldShimmer(DrawContext ctx, int sw, int sh, int rgb) {
+        double pulse = 0.5 + 0.5 * Math.sin(System.currentTimeMillis() * 0.004);
+        int a1 = (int) (32 + pulse * 36);
+        int a2 = (int) (14 + pulse * 18);
+        int edge = (a1 << 24) | (rgb & 0xFFFFFF);
+        int inner = (a2 << 24) | (rgb & 0xFFFFFF);
+        // Subtle hexagonal hard-light peripheral frame around viewport edges
+        ctx.fill(0, 0, sw, 2, edge);
+        ctx.fill(0, sh - 2, sw, sh, edge);
+        ctx.fill(0, 2, 2, sh - 2, edge);
+        ctx.fill(sw - 2, 2, sw, sh - 2, edge);
+        ctx.fill(2, 2, sw - 2, 5, inner);
+        ctx.fill(2, sh - 5, sw - 2, sh - 2, inner);
+        ctx.fill(2, 5, 5, sh - 5, inner);
+        ctx.fill(sw - 5, 5, sw - 2, sh - 5, inner);
     }
 
     private static String formatCompact(int val) {

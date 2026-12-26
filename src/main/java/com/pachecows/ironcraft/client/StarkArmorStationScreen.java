@@ -525,6 +525,9 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case GODBUSTER -> "Godbuster";
             case RESCUE -> "Rescue XLIX";
             case INFINITE_ULTRON -> "Inf. Ultron";
+            case MARK_XLVI -> "Mark XLVI";
+            case STARBOOST -> "Starboost";
+            case HEARTBREAKER -> "Heartbrkr";
         };
     }
 }

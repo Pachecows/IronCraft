@@ -12,7 +12,9 @@ public enum SuitPaint {
     IRON_PATRIOT("iron_patriot", "Iron Patriot", 0x1D4ED8, 0xDC2626, 0xF8FAFC),
     GODKILLER_URU("godkiller_uru", "Godkiller Uru", 0x3B1D7A, 0xF59E0B, 0xC084FC),
     RESCUE_BLUE("rescue_blue", "Rescue Cobalt & Silver", 0x1E3A8A, 0xCBD5E1, 0x38BDF8),
-    THORBUSTER_ASGARD("thorbuster_asgard", "Thorbuster Asgardian", 0x1E293B, 0xFACC15, 0x60A5FA);
+    THORBUSTER_ASGARD("thorbuster_asgard", "Thorbuster Asgardian", 0x1E293B, 0xFACC15, 0x60A5FA),
+    STARBOOST_WHITE("starboost_white", "Starboost Orbital White", 0xF1F5F9, 0x1E293B, 0xF59E0B),
+    HEARTBREAKER_RED("heartbreaker_red", "Heartbreaker Crimson", 0x991B1B, 0xFCD34D, 0x38BDF8);
 
     private final String id;
     private final String displayName;

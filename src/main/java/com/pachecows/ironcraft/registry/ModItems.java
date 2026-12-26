@@ -158,6 +158,10 @@ public class ModItems {
         s -> new com.pachecows.ironcraft.item.SuitBlueprintDiskItem(s.rarity(Rarity.UNCOMMON)));
     public static final Item SHIELD_CONTRACT = register("shield_contract",
         s -> new com.pachecows.ironcraft.item.ShieldContractItem(s.rarity(Rarity.RARE)));
+    public static final Item STARK_NANO_SWORD = register("stark_nano_sword",
+        s -> new com.pachecows.ironcraft.item.StarkNanoSwordItem(s.rarity(Rarity.EPIC).maxCount(1)));
+    public static final Item ARC_BATTERY_CELL = register("arc_battery_cell",
+        s -> new com.pachecows.ironcraft.item.ArcBatteryCellItem(s.rarity(Rarity.UNCOMMON).maxCount(16)));
 
     // Craftable Weapon Modules (12) & Tech Modules (14)
     public static final Map<SuitWeapon, Item> WEAPON_MODULES = new EnumMap<>(SuitWeapon.class);

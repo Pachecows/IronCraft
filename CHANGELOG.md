@@ -6,6 +6,31 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [6.0.0] - 2026-12-26 — "STARK LEGACY" EDITION
+### Added
+- **3 New Iconic MCU Pre-Made Suits (22 Total Pre-Made Suits!) + 2 New Metallic Finishes:**
+  - **Mark XLVI (*Captain America: Civil War*):** Rapid-Cycler & Bio-Sync tactical combat armor with Micro-Missiles, Sonic Disruptor, EMP Pulse, and Precision Crit Targeting.
+  - **Mark XXXIX (*Starboost / Gemini* — *Iron Man 3*):** High-altitude orbital white/obsidian space suit with Graviton Stabilizer, Solar Array, Cryo Coolant, Photon Cannon, and Gravity Beam.
+  - **Mark XVII (*Heartbreaker* — *Iron Man 3*):** Heavy Artillery RT-Class suit with Plasma Focuser, Overclock Core, Unibeam, Gamma Unibeam, and Tank Buster.
+- **Stark Repulsor Elevator Pad (`stark_elevator`):**
+  - Right-click to ascend up to 48 blocks vertically to the next aligned Elevator Pad; `Shift + Right-Click` to descend, with a 3D cyan repulsor beam and spoken J.A.R.V.I.S. confirmation.
+  - Automatically installed linking all 3 floors inside every newly generated **Stark Tower Skyscraper**.
+- **Handheld 3D Nanotech Energy Greatsword (`stark_nano_sword`):**
+  - Sculpted 3D crimson-gold & hard-light plasma greatsword model; right-click unleashes a 3D sweeping plasma crescent wave that scales with your personal Arc Reactor tier.
+- **Portable Emergency Arc Battery Cell (`arc_battery_cell`):**
+  - Consumable field power pack that instantly injects `+25,000 AE` (up to 125% overcharge) into your personal Arc Reactor with a spoken J.A.R.V.I.S. alert.
+- **4 New Spoken J.A.R.V.I.S. Voice Lines (22 Total Spoken Clips):**
+  - Automatic **Dimension Entry Alerts** when stepping into **The Nether** (thermal shielding engaged) or **The End** (scanning 500km cardinal sectors for Ultron Prime), plus **Elevator** and **Emergency Battery** voice confirmations.
+- **Thunderstorm Auto-Lightning Overcharge:**
+  - Standing outdoors during a thunderstorm with *Lightning Absorption* or *Kinetic Dynamo* automatically channels ambient lightning into your personal Arc Reactor (`+15,000 AE` up to 150% overcharge) — inspired by *The Avengers (2012)*.
+- **First-Person Hard-Light Energy Shield HUD Shimmer:**
+  - Activating your suit's Energy Shield (`G`) now renders a pulsing hard-light energy rim around the edges of your J.A.R.V.I.S. helmet visor.
+### Changed
+- **Stark Arc Supercharger Upgrade:** Right-clicking a Supercharger now also **repairs 50% durability** on all worn Modular Iron Man Armor pieces in addition to 150% Arc Reactor overcharge.
+- **JEI / REI / EMI Integration:** Added full standard crafting recipes & Stark Fabrication Table recipes for `stark_elevator`, `stark_nano_sword`, and `arc_battery_cell`.
+
+---
+
 ## [5.3.0] - 2026-12-26
 ### Changed
 - **Complete Architectural Redesign of Every World Structure (`StarkStructureGenerator`):**

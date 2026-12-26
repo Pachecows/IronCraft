@@ -138,6 +138,27 @@ public enum SuitPreset {
         List.of(ReactorMod.INFINITY_CELL, ReactorMod.COSMIC_CONDUIT, ReactorMod.RAPID_CYCLER, ReactorMod.NANO_BARRIER_CORE),
         List.of(SuitWeapon.ANTIMATTER_NOVA, SuitWeapon.BIFROST_BEAM, SuitWeapon.PROTON_CANNON, SuitWeapon.ORBITAL_STRIKE, SuitWeapon.TEN_RINGS_BEAM),
         List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OMEGA_PROTOCOL, SuitAbility.GODBUSTER_OVERCLOCK, SuitAbility.PHOENIX_PROTOCOL, SuitAbility.AEGIS_DOME, SuitAbility.BLAST_IMMUNITY, SuitAbility.AUTO_TURRET, SuitAbility.TELEPORT_BLINK)
+    ),
+    MARK_XLVI(
+        "mark_xlvi", "Mark XLVI (Civil War)", "Captain America: Civil War (2016)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.RAPID_CYCLER, ReactorMod.BIO_SYNC_REGULATOR),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.MICRO_MISSILES, SuitWeapon.SONIC_DISRUPTOR, SuitWeapon.EMP_PULSE, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.COMBAT_AI, SuitAbility.CRIT_TARGETING, SuitAbility.JET_DASH, SuitAbility.ENERGY_SHIELD)
+    ),
+    STARBOOST(
+        "starboost", "Mark XXXIX (Starboost)", "Iron Man 3 (2013)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.STARBOOST_WHITE, ReactorTier.NANOTECH,
+        List.of(ReactorMod.GRAVITON_STABILIZER, ReactorMod.SOLAR_ARRAY, ReactorMod.CRYO_COOLANT),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.PHOTON_CANNON, SuitWeapon.PLASMA_CANNON, SuitWeapon.GRAVITY_BEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.LIFE_SUPPORT, SuitAbility.JET_DASH, SuitAbility.ENERGY_SHIELD, SuitAbility.THERMAL_OPTICS)
+    ),
+    HEARTBREAKER(
+        "heartbreaker", "Mark XVII (Heartbreaker)", "Iron Man 3 (2013)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.HEARTBREAKER_RED, ReactorTier.NANOTECH,
+        List.of(ReactorMod.PLASMA_FOCUSER, ReactorMod.OVERCLOCK_CORE, ReactorMod.CAPACITOR_III),
+        List.of(SuitWeapon.UNIBEAM, SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.REPULSOR, SuitWeapon.TANK_BUSTER),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.REINFORCED_PLATING, SuitAbility.BLAST_IMMUNITY)
     );
 
     private final String id;
@@ -172,7 +193,7 @@ public enum SuitPreset {
     public SuitScale getScale() {
         return switch (this) {
             case HULKBUSTER, THORBUSTER -> SuitScale.HULKBUSTER;
-            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON -> SuitScale.HEAVY;
+            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON, HEARTBREAKER -> SuitScale.HEAVY;
             default -> SuitScale.STANDARD;
         };
     }

@@ -41,6 +41,21 @@ public class StarkSuperchargerBlock extends Block {
         ReactorData charged = reactor.addEnergy(Math.max(0, targetEnergy - reactor.energy()), true);
         SuitHelper.setReactorData(player, charged);
 
+        // Also repair 50% durability on all worn Modular Iron Man Armor pieces!
+        boolean repaired = false;
+        net.minecraft.entity.EquipmentSlot[] slots = {
+            net.minecraft.entity.EquipmentSlot.HEAD, net.minecraft.entity.EquipmentSlot.CHEST,
+            net.minecraft.entity.EquipmentSlot.LEGS, net.minecraft.entity.EquipmentSlot.FEET
+        };
+        for (var slot : slots) {
+            net.minecraft.item.ItemStack st = player.getEquippedStack(slot);
+            if (!st.isEmpty() && st.isDamaged()) {
+                int fix = Math.max(1, st.getMaxDamage() / 2);
+                st.setDamage(Math.max(0, st.getDamage() - fix));
+                repaired = true;
+            }
+        }
+
         if (world instanceof ServerWorld sw) {
             Vec3d from = Vec3d.ofCenter(pos).add(0, 0.5, 0);
             Vec3d to = player.getEyePos().add(0, -0.3, 0);
@@ -48,8 +63,8 @@ public class StarkSuperchargerBlock extends Block {
             sw.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.1, player.getZ(), 35, 0.5, 0.7, 0.5, 0.16);
         }
         world.playSound(null, pos, SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.BLOCKS, 1.0f, 1.4f);
-        player.sendMessage(Text.literal("J.A.R.V.I.S.: Personal Arc Reactor SUPERCHARGED to " +
-            String.format("%,d AE (150%%)!", charged.energy())).formatted(Formatting.AQUA), true);
+        player.sendMessage(Text.literal("J.A.R.V.I.S.: Arc Reactor SUPERCHARGED to " +
+            String.format("%,d AE (150%%)", charged.energy()) + (repaired ? " + Suit Armor Repaired!" : "!")).formatted(Formatting.AQUA), true);
         return ActionResult.SUCCESS;
     }
 }

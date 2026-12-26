@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" P ", "CRC", " P "],
+  "key": {
+    "P": "ironcraft:palladium_ingot",
+    "C": "ironcraft:stark_circuit",
+    "R": "minecraft:redstone_block"
+  },
+  "result": { "id": "ironcraft:arc_battery_cell", "count": 2 }
+}

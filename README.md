@@ -2,7 +2,7 @@
 
 A modern **Iron Man** mod for **Minecraft 1.21.11 (Fabric)** created by **Pachecows**.
 
-Build your own **per-player Arc Reactor**, customize modular 3D Iron Man armors with **10 alloys**, **20 reactor mods**, **20 3D weapons**, **33 tech upgrades**, **18 movie & comic pre-made suits**, custom RGB paint, transforming 3D multiblocks, **Veronica** orbital satellite drops, **Hall of Armor** & **House Party Protocol**, **6 Marvel boss villains**, and naturally generating **Stark Industries structures & Villain Bases**.
+Build your own **per-player Arc Reactor**, customize modular 3D Iron Man armors with **10 alloys**, **26 reactor mods**, **36 3D weapons**, **39 tech upgrades**, **22 movie & comic pre-made suits**, custom RGB paint & animated 3D finishes, transforming 3D multiblocks, **Veronica** 42-block orbital battleship drops, **Hall of Armor** & **House Party Protocol**, **22 spoken J.A.R.V.I.S. voice lines**, **7 Marvel boss villains** (including *Infinite Ultron*), **Stark Repulsor Elevators**, **3D Nanotech Greatsword**, and sculpted **Stark Industries structures, Stark Towers, S.H.I.E.L.D. Helicarriers & 500km End Boss Mega Citadels**.
 
 ---
 

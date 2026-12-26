@@ -215,5 +215,8 @@
   "block.ironcraft.stark_quantum_pad": "Stark Quantum Teleportation Pad",
   "item.ironcraft.stark_quantum_pad": "Stark Quantum Teleportation Pad",
   "item.ironcraft.infinite_ultron_summon": "Infinite Ultron Secret Boss Summon",
-  "entity.ironcraft.infinite_ultron": "Infinite Ultron (Six Stones)"
+  "entity.ironcraft.infinite_ultron": "Infinite Ultron (Six Stones)",
+  "block.ironcraft.stark_elevator": "Stark Repulsor Elevator Pad",
+  "item.ironcraft.stark_nano_sword": "Nanotech Energy Greatsword",
+  "item.ironcraft.arc_battery_cell": "Emergency Arc Battery Cell"
 }

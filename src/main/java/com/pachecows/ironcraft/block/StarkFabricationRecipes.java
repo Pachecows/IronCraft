@@ -200,6 +200,12 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(ModItems.VIBRANIUM_INGOT, 4), new Ingredient(Items.BEACON, 1), new Ingredient(Items.SHIELD, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
         r.add(new Recipe("block_quantum_pad", CAT_SUITS, "Stark Quantum Teleport Pad", ModBlocks.STARK_QUANTUM_PAD.asItem(), 2,
             List.of(new Ingredient(ModItems.NANOTECH_CLUSTER, 2), new Ingredient(Items.ENDER_EYE, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
+        r.add(new Recipe("block_elevator", CAT_SUITS, "Stark Repulsor Elevator Pad (x2)", ModBlocks.STARK_ELEVATOR.asItem(), 2,
+            List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.PISTON, 2), new Ingredient(Items.REDSTONE, 4))));
+        r.add(new Recipe("item_nano_sword", CAT_WEAPONS, "Nanotech Energy Greatsword", ModItems.STARK_NANO_SWORD, 1,
+            List.of(new Ingredient(ModItems.NANOTECH_CLUSTER, 3), new Ingredient(ModItems.VIBRANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
+        r.add(new Recipe("item_arc_battery", CAT_REACTORS, "Emergency Arc Battery Cell (x2)", ModItems.ARC_BATTERY_CELL, 2,
+            List.of(new Ingredient(ModItems.PALLADIUM_INGOT, 2), new Ingredient(Items.REDSTONE_BLOCK, 1), new Ingredient(ModItems.STARK_CIRCUIT, 2))));
         r.add(new Recipe("boss_inf_ultron", CAT_SUITS, "Infinite Ultron Secret Boss Summon", ModItems.INFINITE_ULTRON_SUMMON, 1,
             List.of(new Ingredient(ModItems.ULTRON_PRIME_SUMMON, 1), new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(Items.NETHER_STAR, 2))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,
