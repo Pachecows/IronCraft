@@ -6,6 +6,13 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.4] - 2026-12-26
+### Fixed
+- **Missing BlockItem Translation Keys:** Added `.useBlockPrefixedTranslationKey()` to `ModBlocks.registerBlock` and added `item.ironcraft.*` entries for `stark_elevator`, `stark_trophy_pedestal`, `stark_dume_bot`, and `stark_boost_ring` in `en_us.json` so zero raw translation keys appear anywhere in tooltips or Creative tabs.
+- **3D Isometric Block Icons in Inventory/Hotbar:** Added `"parent": "minecraft:block/block"` to `stark_trophy_pedestal`, `stark_dume_bot`, and `stark_boost_ring` so they render at the proper isometric 3D block angle in the hotbar and inventory instead of flat straight-on.
+
+---
+
 ## [7.2.3] - 2026-12-26
 ### Fixed
 - **Strict Weapon Cooldown Enforcement:** Fixed an issue where pressing or holding the fire key (`F`) on continuous weapons bypassed the per-weapon cooldown in `SuitCombatHandler.fireContinuousWeapon` and `IronCraftClient`. Both client and server now strictly block firing until the weapon's cooldown has fully elapsed.

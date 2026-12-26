@@ -225,5 +225,9 @@
   "block.ironcraft.stark_trophy_pedestal": "Stark Expo Holo-Pedestal",
   "item.ironcraft.stark_manual": "Stark OS Field Manual",
   "block.ironcraft.stark_dume_bot": "DUM-E Workshop Robot Arm",
-  "block.ironcraft.stark_boost_ring": "Stark Sky-Highway Boost Ring"
+  "item.ironcraft.stark_dume_bot": "DUM-E Workshop Robot Arm",
+  "block.ironcraft.stark_boost_ring": "Stark Sky-Highway Boost Ring",
+  "item.ironcraft.stark_boost_ring": "Stark Sky-Highway Boost Ring",
+  "item.ironcraft.stark_elevator": "Stark Repulsor Elevator Pad",
+  "item.ironcraft.stark_trophy_pedestal": "Stark Expo Holo-Pedestal"
 }

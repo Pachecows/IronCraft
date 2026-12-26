@@ -202,7 +202,7 @@ public class ModBlocks {
         Registry.register(Registries.BLOCK, blockKey, block);
 
         RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, id);
-        Registry.register(Registries.ITEM, itemKey, new BlockItem(block, new Item.Settings().registryKey(itemKey)));
+        Registry.register(Registries.ITEM, itemKey, new BlockItem(block, new Item.Settings().registryKey(itemKey).useBlockPrefixedTranslationKey()));
         return block;
     }
 
