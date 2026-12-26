@@ -280,21 +280,19 @@ public class Attack3DRenderer {
             renderSupersonicAndReentryVfx(entry, vc, client.player, playerSuit, now);
         }
 
-        // Render Colossal Veronica Orbital Capital-Ship Satellite (White/Slate/Gold Battleship!) visibly in the sky when launched!
-        if (JarvisHudOverlay.isVeronicaOnline() && client.player != null) {
-            Vec3d pPos = client.player.getEntityPos();
+        // Render Colossal Veronica Orbital Capital-Ship Satellite FIXED IN PLACE at her world launch coordinates (Overworld only)!
+        boolean inOverworld = client.world.getRegistryKey().getValue().getPath().equals("overworld");
+        if (JarvisHudOverlay.isVeronicaOnline() && inOverworld) {
             Vec3d base = JarvisHudOverlay.getVeronicaOrbitPos();
-            double hoverX = pPos.x + Math.max(-24, Math.min(24, base.x - pPos.x));
-            double hoverY = Math.max(pPos.y + 68.0, 155.0);
-            double hoverZ = pPos.z + Math.max(-24, Math.min(24, base.z - pPos.z));
-            double orbitDrift = Math.sin(now * 0.0004) * 3.5;
-            Vec3d sat = new Vec3d(hoverX + orbitDrift, hoverY, hoverZ);
-            renderVeronicaCapitalShip(entry, vc, sat);
+            Vec3d sat = new Vec3d(base.x, Math.max(base.y, 175.0), base.z);
+            renderVeronicaCapitalShipSolid(matrices, consumers, sat);
         }
 
         matrices.pop();
         if (consumers instanceof VertexConsumerProvider.Immediate imm) {
             imm.draw(RenderLayers.lightning());
+            imm.draw(IronSuitMesh.solidLayer());
+            imm.draw(IronSuitMesh.emissiveLayer());
         }
     }
 
@@ -456,34 +454,53 @@ public class Attack3DRenderer {
     }
 
     /**
-     * Renders a colossal Space-Engineers-style White/Slate/Gold Orbital Battleship Carrier for Veronica!
+     * Renders Veronica as an opaque, shaded 3D Capital-Ship Satellite FIXED in world space
+     * (using IronSuitMesh solid & emissive layers so it never washes out into an additive white silhouette!).
      */
-    private static void renderVeronicaCapitalShip(MatrixStack.Entry entry, VertexConsumer vc, Vec3d sat) {
-        // 1. Long tapered main armored fuselage (42 blocks long along Z: +20 bow to -22 stern!)
-        draw3DCylinder(entry, vc, sat.add(0, 0, -18), sat.add(0, 0, 12), 4.6f, 3.4f, 226, 232, 240, 245); // White hull
-        draw3DCylinder(entry, vc, sat.add(0, 0, 12), sat.add(0, -0.3, 22), 3.4f, 0.8f, 226, 232, 240, 245); // Pointed armored bow
-        // Dark-slate upper flight deck spine + gold hazard stripes
-        draw3DCylinder(entry, vc, sat.add(0, 2.5, -14), sat.add(0, 1.8, 17), 2.5f, 1.8f, 51, 65, 85, 250);
-        for (int z = -10; z <= 14; z += 6) {
-            draw3DCylinder(entry, vc, sat.add(-2.4, 3.0, z), sat.add(2.4, 3.0, z), 0.45f, 0.45f, 234, 179, 8, 245); // Gold stripes
+    private static void renderVeronicaCapitalShipSolid(MatrixStack matrices, VertexConsumerProvider consumers, Vec3d sat) {
+        int full = net.minecraft.client.render.LightmapTextureManager.MAX_LIGHT_COORDINATE;
+        matrices.push();
+        matrices.translate(sat.x, sat.y, sat.z);
+        matrices.scale(16.0f, 16.0f, 16.0f); // IronSuitMesh uses 1/16th block units; scaling by 16x renders 1 unit = 1 block!
+        MatrixStack.Entry e = matrices.peek();
+
+        // 1. Opaque Shaded Armored Hull (White-Silver, Dark-Slate, Gold Hazard Stripes & Stark Red Trim)
+        VertexConsumer solid = consumers.getBuffer(IronSuitMesh.solidLayer());
+        // Main fuselage (40 blocks long along Z: -20 stern to +20 bow)
+        IronSuitMesh.octPrismZ(e, solid, 0f, 0f, -18f, 10f, 4.2f, 0xCBD5E1, full);
+        // Pointed armored bow prow
+        IronSuitMesh.frustum(e, solid, -0.7f, -0.7f, 0.7f, 0.7f, -3.6f, -3.2f, 3.6f, 3.2f, 10f, 22f, 0x94A3B8, 255, full);
+        // Dark-slate upper flight deck spine
+        IronSuitMesh.box(e, solid, -2.6f, 2.2f, -15f, 2.6f, 3.8f, 15f, 0x334155, 255, full);
+        // Gold deck hazard stripes
+        for (int z = -10; z <= 12; z += 5) {
+            IronSuitMesh.box(e, solid, -2.75f, 3.65f, z - 0.6f, 2.75f, 3.95f, z + 0.6f, 0xEAB308, 255, full);
         }
-        // 2. Wide Mid-Ship Armored Hangar Wings (Left & Right)
-        draw3DCylinder(entry, vc, sat.add(-12.5, -0.4, -7), sat.add(12.5, -0.4, -7), 2.6f, 2.6f, 203, 213, 225, 240);
-        draw3DCylinder(entry, vc, sat.add(-15.5, -0.6, -9), sat.add(-10.0, -0.6, -2), 1.8f, 1.2f, 71, 85, 105, 240);
-        draw3DCylinder(entry, vc, sat.add(15.5, -0.6, -9), sat.add(10.0, -0.6, -2), 1.8f, 1.2f, 71, 85, 105, 240);
-        // 3. Elevated Rear Command Bridge Tower + Twin Radar Wings
-        draw3DCylinder(entry, vc, sat.add(0, 2.2, -14), sat.add(0, 8.2, -16), 2.8f, 2.1f, 226, 232, 240, 245);
-        draw3DCylinder(entry, vc, sat.add(-7.5, 6.8, -16), sat.add(7.5, 6.8, -16), 1.1f, 1.1f, 148, 163, 184, 245);
-        // Glowing cyan command bridge viewport
-        draw3DCylinder(entry, vc, sat.add(-2.2, 6.4, -14.2), sat.add(2.2, 6.4, -14.2), 0.75f, 0.75f, 56, 189, 248, 250);
-        // 4. Twin Glowing Cyan Ion Thruster Exhausts at Stern
-        draw3DSphere(entry, vc, sat.add(-3.2, 0.0, -19.5), 2.1f, 56, 189, 248, 235);
-        draw3DSphere(entry, vc, sat.add(3.2, 0.0, -19.5), 2.1f, 56, 189, 248, 235);
-        draw3DRing(entry, vc, sat.add(-3.2, 0.0, -21.0), new Vec3d(0, 0, 1), 2.6f, 0.35f, 224, 242, 254, 210);
-        draw3DRing(entry, vc, sat.add(3.2, 0.0, -21.0), new Vec3d(0, 0, 1), 2.6f, 0.35f, 224, 242, 254, 210);
-        // 5. Underslung Glowing Veronica Orbital Drop-Pod Bay + Beacon Ring
-        draw3DSphere(entry, vc, sat.add(0, -3.8, 2.0), 2.2f, 245, 158, 11, 235);
-        draw3DRing(entry, vc, sat.add(0, -4.2, 2.0), new Vec3d(0, 1, 0), 5.8f, 0.35f, 56, 189, 248, 195);
+        // Wide Mid-Ship Armored Hangar Wings (Left & Right) + Dark-Slate Engine Pods
+        IronSuitMesh.box(e, solid, -13.5f, -1.6f, -10.0f, 13.5f, 1.4f, -3.5f, 0x94A3B8, 255, full);
+        IronSuitMesh.box(e, solid, -16.5f, -2.2f, -12.0f, -11.5f, 1.8f, -1.5f, 0x334155, 255, full);
+        IronSuitMesh.box(e, solid, 11.5f, -2.2f, -12.0f, 16.5f, 1.8f, -1.5f, 0x334155, 255, full);
+        IronSuitMesh.box(e, solid, -14.2f, 1.4f, -9.2f, -12.2f, 2.1f, -4.0f, 0xB21818, 255, full);
+        IronSuitMesh.box(e, solid, 12.2f, 1.4f, -9.2f, 14.2f, 2.1f, -4.0f, 0xB21818, 255, full);
+        // Elevated Rear Command Bridge Tower + Twin Radar Wings
+        IronSuitMesh.box(e, solid, -2.8f, 3.6f, -17.0f, 2.8f, 9.2f, -11.5f, 0xCBD5E1, 255, full);
+        IronSuitMesh.box(e, solid, -8.5f, 7.2f, -16.2f, 8.5f, 8.6f, -14.2f, 0x475569, 255, full);
+        // Underslung Dark-Slate Drop-Pod Bay Housing
+        IronSuitMesh.octPrismY(e, solid, 0f, 2.0f, -5.2f, -2.4f, 3.2f, 0x1E293B, full);
+
+        // 2. Glowing Emissive Accents (Cyan Bridge Window, Ion Thrusters, Amber Drop-Pod Core)
+        VertexConsumer em = consumers.getBuffer(IronSuitMesh.emissiveLayer());
+        // Bridge viewport
+        IronSuitMesh.box(e, em, -2.4f, 6.8f, -11.6f, 2.4f, 8.2f, -11.2f, 0x38BDF8, 255, full);
+        // Twin stern ion thrusters + wing pod thrusters
+        IronSuitMesh.octPrismZ(e, em, -2.8f, 0f, -20.2f, -18.0f, 1.8f, 0x38BDF8, full);
+        IronSuitMesh.octPrismZ(e, em, 2.8f, 0f, -20.2f, -18.0f, 1.8f, 0x38BDF8, full);
+        IronSuitMesh.octPrismZ(e, em, -14.0f, -0.2f, -13.5f, -12.0f, 1.1f, 0x22D3EE, full);
+        IronSuitMesh.octPrismZ(e, em, 14.0f, -0.2f, -13.5f, -12.0f, 1.1f, 0x22D3EE, full);
+        // Underslung Amber Veronica Drop-Pod Beacon
+        IronSuitMesh.octPrismY(e, em, 0f, 2.0f, -5.8f, -4.8f, 2.1f, 0xF59E0B, full);
+
+        matrices.pop();
     }
 
     private static void renderGantryAnimation(MatrixStack.Entry entry, VertexConsumer vc, ActiveGantryVisual g, float p) {

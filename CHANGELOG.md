@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.0.2] - 2026-12-26 — "FIXED-WORLD SHADED VERONICA SATELLITE"
+### Fixed
+- **Veronica Orbital Satellite Fixed in World Space:** Anchored Veronica permanently at her launched world coordinates `(orbitX, orbitY, orbitZ)` in the Overworld instead of following the player or drifting across the sky.
+- **Opaque Shaded 3D Capital Ship Rendering:** Switched Veronica's hull from additive `RenderLayers.lightning()` (which washed her out into a bright white silhouette) to opaque shaded `IronSuitMesh.solidLayer()` (titanium-white, dark-slate, gold hazard stripes, red trim) with a separate `emissiveLayer()` pass for glowing cyan thrusters, bridge window, and amber drop-pod bay.
+
 ## [9.0.1] - 2026-12-26 — "UI BUTTON OVERFLOW FIX"
 ### Fixed
 - **Stark Armor Station 3D Back Attachment Button Overflow:** Shortened label to crisp dynamic `"3D BACK: AERO FLAPS / NANO WINGS / CANNON RACK / IRON SPIDER"` and added automatic width-safe text trimming inside `StarkButton` so no button label can ever spill past its border.

@@ -35,12 +35,8 @@ public class VeronicaSatelliteManager {
     }
 
     public static Vec3d getSatellitePos(Vec3d fallbackTarget) {
-        // Veronica hovers high in orbit slightly offset above the launch site / battlefield so beams visibly angle from her!
-        return new Vec3d(
-            fallbackTarget.x + Math.max(-24, Math.min(24, orbitX - fallbackTarget.x)),
-            Math.max(fallbackTarget.y + 68.0, 155.0),
-            fallbackTarget.z + Math.max(-24, Math.min(24, orbitZ - fallbackTarget.z))
-        );
+        // Veronica stays fixed in place in the world at her exact launched orbital coordinates!
+        return new Vec3d(orbitX, Math.max(orbitY, 175.0), orbitZ);
     }
 
     public static double getOrbitX() { return orbitX; }
