@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ironcraft:ultron_end_citadel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 128,
+    "separation": 64,
+    "salt": 19401008
+  }
+}

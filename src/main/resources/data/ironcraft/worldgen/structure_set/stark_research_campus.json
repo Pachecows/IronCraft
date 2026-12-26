@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ironcraft:stark_research_campus",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 46,
+    "separation": 24,
+    "salt": 19401001
+  }
+}

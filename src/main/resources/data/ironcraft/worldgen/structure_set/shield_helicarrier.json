@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ironcraft:shield_helicarrier",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 88,
+    "separation": 44,
+    "salt": 19401005
+  }
+}

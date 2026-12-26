@@ -6,6 +6,21 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.3.0] - 2026-12-26 — "NATIVE /LOCATE STRUCTURE SUPPORT FOR ALL BUILDS"
+### Added
+- **Full Native `/locate structure ironcraft:<name>` Support (`IronCraftStructure` & `IronCraftStructures`):**
+  - Registered custom 1.21.11 `StructureType` (`ironcraft:mega_structure`) and lightweight `StructurePieceType` (`ironcraft:mega_marker`) wired directly into `MegaBaseBuilder` via thread-safe worldgen queueing.
+  - Added native data-driven `worldgen/structure` & `worldgen/structure_set` definitions for all **9 massive IronCraft builds**:
+    - `/locate structure ironcraft:stark_research_campus` (Overworld)
+    - `/locate structure ironcraft:stark_tower` (Overworld)
+    - `/locate structure ironcraft:malibu_mansion` (Overworld)
+    - `/locate structure ironcraft:cyber_citadel` (Overworld)
+    - `/locate structure ironcraft:shield_helicarrier` (Overworld)
+    - `/locate structure ironcraft:boss_mega_castle` (Overworld)
+    - `/locate structure ironcraft:iron_monger_foundry` (Overworld — ultra-rare)
+    - `/locate structure ironcraft:ultron_end_citadel` (The End)
+    - `/locate structure ironcraft:veronica_space_station` (Low Earth Orbit dimension)
+
 ## [9.2.0] - 2026-12-26 — "ALL STRUCTURES MASSIVE & ARCHITECTURAL OVERHAUL"
 ### Changed
 - **Stark Outposts → Monumental 45×45 Geodesic Stark Research Campuses (`queueStarkResearchCampus`):** Replaced small outposts with a 45×45 illuminated landing plaza, perimeter floodlight pylons, a 29×29 curved geodesic glass-and-quartz ribbed dome, dual symmetrical wing hangars, and rooftop comms spire.

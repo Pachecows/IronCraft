@@ -1,0 +1,8 @@
+{
+  "type": "ironcraft:mega_structure",
+  "biomes": "minecraft:the_void",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "kind": "veronica_space_station"
+}

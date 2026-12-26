@@ -52,14 +52,47 @@ public class MegaBaseBuilder {
         }
     }
 
+    private record PendingWorldgen(ServerWorld world, BlockPos origin, String kind) {}
+
     private static final Queue<ActiveJob> JOBS = new ArrayDeque<>();
+    private static final java.util.concurrent.ConcurrentLinkedQueue<PendingWorldgen> PENDING_WORLDGEN = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    private static final java.util.Set<String> BUILT_WORLDGEN_KEYS = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static final int BLOCKS_PER_TICK = 3500;
+
+    public static void enqueueWorldgenStructure(ServerWorld world, BlockPos origin, String kind) {
+        String key = world.getRegistryKey().getValue() + ":" + kind + ":" + (origin.getX() >> 4) + "," + (origin.getZ() >> 4);
+        if (BUILT_WORLDGEN_KEYS.add(key)) {
+            PENDING_WORLDGEN.add(new PendingWorldgen(world, origin, kind));
+        }
+    }
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(MegaBaseBuilder::tick);
     }
 
     private static void tick(MinecraftServer server) {
+        // Drain any structures discovered by native `/locate`-compatible worldgen into progressive build jobs!
+        PendingWorldgen wg;
+        while ((wg = PENDING_WORLDGEN.poll()) != null) {
+            if (!wg.world().isChunkLoaded(wg.origin())) {
+                // Re-queue until chunk is loaded by a player visiting the located structure
+                PENDING_WORLDGEN.add(wg);
+                break;
+            }
+            Random rng = new Random(wg.origin().asLong() ^ 0x57A2C9L);
+            switch (wg.kind()) {
+                case "stark_tower" -> queueMegaStarkTower(wg.world(), wg.origin(), rng);
+                case "malibu_mansion" -> queueMalibuMansion(wg.world(), wg.origin(), rng);
+                case "cyber_citadel" -> queueCyberCitadel(wg.world(), wg.origin(), rng);
+                case "shield_helicarrier" -> queueMegaHelicarrier(wg.world(), wg.origin(), rng);
+                case "boss_mega_castle" -> queueConcentricMegaCastle(wg.world(), wg.origin(), rng.nextInt(4), rng);
+                case "iron_monger_foundry" -> queueIronMongerFoundry(wg.world(), wg.origin(), rng);
+                case "ultron_end_citadel" -> queueUltronMegaCitadel(wg.world(), wg.origin(), rng);
+                case "veronica_space_station" -> queueVeronicaSpaceStation(wg.world(), wg.origin(), rng);
+                default -> queueStarkResearchCampus(wg.world(), wg.origin(), rng.nextInt(3), rng);
+            }
+        }
+
         ActiveJob job = JOBS.peek();
         if (job == null) return;
         int placed = 0;

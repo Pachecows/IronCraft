@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ironcraft:boss_mega_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 92,
+    "separation": 46,
+    "salt": 19401006
+  }
+}

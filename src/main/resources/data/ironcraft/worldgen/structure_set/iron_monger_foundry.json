@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ironcraft:iron_monger_foundry",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 112,
+    "separation": 58,
+    "salt": 19401007
+  }
+}
