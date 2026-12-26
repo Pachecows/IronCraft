@@ -27,6 +27,8 @@
     "ironcraft:stark_forcefield_generator",
     "ironcraft:stark_quantum_pad",
     "ironcraft:stark_elevator",
-    "ironcraft:stark_trophy_pedestal"
+    "ironcraft:stark_trophy_pedestal",
+    "ironcraft:stark_dume_bot",
+    "ironcraft:stark_boost_ring"
   ]
 }

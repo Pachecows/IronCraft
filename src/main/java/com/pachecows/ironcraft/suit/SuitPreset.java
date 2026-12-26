@@ -201,6 +201,20 @@ public enum SuitPreset {
         List.of(ReactorMod.INFINITY_CELL, ReactorMod.COSMIC_CONDUIT, ReactorMod.OMEGA_CAPACITOR, ReactorMod.ARC_OVERDRIVE),
         List.of(SuitWeapon.ANTIMATTER_NOVA, SuitWeapon.BIFROST_BEAM, SuitWeapon.PHOTON_CANNON, SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.PROTON_CANNON),
         List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OMEGA_PROTOCOL, SuitAbility.GODBUSTER_OVERCLOCK, SuitAbility.PHOENIX_PROTOCOL, SuitAbility.AEGIS_DOME, SuitAbility.TELEPORT_BLINK)
+    ),
+    MARK_IV(
+        "mark_iv", "Mark IV (Stark Expo)", "Iron Man 2 (2010)",
+        SuitAlloy.GOLD_TITANIUM, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.MARK_II,
+        List.of(ReactorMod.CAPACITOR_II, ReactorMod.SUPERCONDUCTOR),
+        List.of(SuitWeapon.REPULSOR, SuitWeapon.UNIBEAM, SuitWeapon.MICRO_MISSILES, SuitWeapon.WRIST_LASER),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.THERMAL_OPTICS, SuitAbility.COMBAT_AI)
+    ),
+    IRON_SPIDER(
+        "iron_spider", "Iron Spider (Item-17A)", "Avengers: Infinity War (2018)",
+        SuitAlloy.NANOTECH, SuitPaint.IRON_SPIDER_GOLD, ReactorTier.NANOTECH,
+        List.of(ReactorMod.GRAVITON_STABILIZER, ReactorMod.RAPID_CYCLER, ReactorMod.BIO_SYNC_REGULATOR),
+        List.of(SuitWeapon.ENERGY_BLADE, SuitWeapon.SHOCK_TASER, SuitWeapon.GRAVITY_BEAM, SuitWeapon.REPULSOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.JET_DASH, SuitAbility.TELEPORT_BLINK, SuitAbility.ENERGY_SHIELD, SuitAbility.LIFE_SUPPORT, SuitAbility.COMBAT_AI)
     );
 
     private final String id;

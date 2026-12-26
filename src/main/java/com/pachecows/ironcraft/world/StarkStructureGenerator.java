@@ -279,6 +279,7 @@ public class StarkStructureGenerator {
         world.setBlockState(origin.add(2, 0, 2), ModBlocks.STARK_ELEVATOR.getDefaultState(), 2);
         world.setBlockState(origin.add(2, 6, 2), ModBlocks.STARK_ELEVATOR.getDefaultState(), 2);
         world.setBlockState(origin.add(2, 12, 2), ModBlocks.STARK_ELEVATOR.getDefaultState(), 2);
+        world.setBlockState(origin.add(-2, 1, 2), ModBlocks.STARK_DUME_BOT.getDefaultState(), 2);
         world.setBlockState(origin.add(0, 1, 2), ModBlocks.STARK_HOLO_TABLE.getDefaultState(), 2);
         BlockPos chestPos = origin.add(0, 1, 3);
         world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);

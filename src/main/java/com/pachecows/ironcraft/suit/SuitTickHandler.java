@@ -39,6 +39,7 @@ public class SuitTickHandler {
     private static final Set<UUID> BROKE_MACH = new HashSet<>();
     private static final Set<UUID> FAST_DIVE_FLAG = new HashSet<>();
     private static final Map<UUID, net.minecraft.registry.RegistryKey<net.minecraft.world.World>> LAST_DIMENSION = new HashMap<>();
+    private static final Map<UUID, Long> BOOST_RING_COOLDOWNS = new HashMap<>();
 
     public static void clearPalladiumToxicity(UUID playerId) {
         PALLADIUM_TOXICITY.remove(playerId);
@@ -324,6 +325,36 @@ public class SuitTickHandler {
                         flameCount, 0.18, 0.05, 0.18, 0.03);
                     world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.1, player.getZ(),
                         sparkCount, 0.22, 0.1, 0.22, 0.04);
+                }
+                // Stark Sky-Highway Boost Ring Detection!
+                if (time % 4 == 0 && time >= BOOST_RING_COOLDOWNS.getOrDefault(player.getUuid(), 0L)) {
+                    var bp = player.getBlockPos();
+                    boolean hitRing = false;
+                    outer:
+                    for (int dx = -3; dx <= 3; dx++) {
+                        for (int dy = -2; dy <= 2; dy++) {
+                            for (int dz = -3; dz <= 3; dz++) {
+                                if (world.getBlockState(bp.add(dx, dy, dz)).isOf(com.pachecows.ironcraft.registry.ModBlocks.STARK_BOOST_RING)) {
+                                    hitRing = true;
+                                    break outer;
+                                }
+                            }
+                        }
+                    }
+                    if (hitRing) {
+                        BOOST_RING_COOLDOWNS.put(player.getUuid(), time + 25L);
+                        THRUSTER_HEAT.put(player.getUuid(), 0);
+                        Vec3d look = player.getRotationVec(1.0f).normalize();
+                        player.setVelocity(look.multiply(2.45));
+                        player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                        SuitHelper.setReactorData(player, reactor.addEnergy(5000, true));
+                        SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
+                            player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(2.0)),
+                            0x38BDF8, 10);
+                        world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                            SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.9f, 1.65f);
+                        player.sendMessage(Text.literal("STARK BOOST RING! Mach Surge +5,000 AE!").formatted(Formatting.AQUA), true);
+                    }
                 }
             } else {
                 MACH_RAMP.remove(player.getUuid());

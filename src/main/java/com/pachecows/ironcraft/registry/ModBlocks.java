@@ -170,6 +170,16 @@ public class ModBlocks {
         AbstractBlock.Settings.create().strength(4.0f, 10.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 14)
     );
 
+    public static final Block STARK_DUME_BOT = registerBlock("stark_dume_bot",
+        com.pachecows.ironcraft.block.StarkDumeBotBlock::new,
+        AbstractBlock.Settings.create().strength(3.5f, 8.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 8)
+    );
+
+    public static final Block STARK_BOOST_RING = registerBlock("stark_boost_ring",
+        com.pachecows.ironcraft.block.StarkBoostRingBlock::new,
+        AbstractBlock.Settings.create().strength(3.5f, 8.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 15)
+    );
+
     public static final Block PALLADIUM_ORE = registerBlock("palladium_ore",
         Block::new,
         AbstractBlock.Settings.create().strength(3.0f, 3.0f).requiresTool().sounds(BlockSoundGroup.STONE)

@@ -6,6 +6,23 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.1.0] - 2026-12-26 — "STARK GARAGE & SKY-HIGHWAY" EDITION
+### Added
+- **Interactive Holographic Stark OS Field Manual (`stark_manual`):**
+  - Sculpted 3D holographic glass tablet craftable with 1 Book + 1 Redstone (and right at the top of the Creative tab).
+  - Opens a sleek 6-tab holographic Stark OS GUI (`START HERE`, `CONTROLS`, `MULTIBLOCKS`, `J.A.R.V.I.S.`, `BOSSES`, `GADGETS`) so players have every recipe tip, keybind, flight maneuver, voice command, and boss coordinate right inside Minecraft!
+- **DUM-E — Tony Stark's Beloved Workshop Robot Arm (`stark_dume_bot`):**
+  - Sculpted 3D hydraulic robot arm complete with mechanical claws and his iconic red mini fire-extinguisher!
+  - Right-click when **on fire** and DUM-E instantly sprays white extinguisher foam, puts you out, and grants 15s Fire Resistance!
+  - Otherwise, DUM-E cheerfully hands you a free *Chlorophyll Elixir*, *Stark Circuit*, *Redstone*, or *Golden Apple* with classic Malibu Garage humor (and spawns inside every newly generated **Stark Tower**!).
+- **Stark Sky-Highway Repulsor Boost Rings (`stark_boost_ring`):**
+  - Sculpted 3D glowing cyan-and-gold sky-hoop blocks! Place them in the sky to build Iron Man flight obstacle courses or high-speed air-highways between bases.
+  - Flying within 3.5 blocks triggers an instant **Mach Surge** launch, restores `+5,000 AE` to your personal Arc Reactor, clears supersonic thruster heat, and flashes a 3D sonic ring!
+- **30 Pre-Made Suits Milestone (+2 Fan-Favorite Suits):**
+  - **Mark IV (*Iron Man 2* — Stark Expo Classic)** and **Iron Spider (*Item-17A*, *Infinity War*)** with new `IRON_SPIDER_GOLD` metallic finish!
+
+---
+
 ## [7.0.0] - 2026-12-26 — "INFINITY SAGA" EDITION
 ### Added
 - **Tony Stark's E.D.I.T.H. Tactical Glasses (`edith_glasses` — *Spider-Man: Far From Home*):**

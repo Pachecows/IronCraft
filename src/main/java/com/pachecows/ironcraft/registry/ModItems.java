@@ -168,6 +168,8 @@ public class ModItems {
         s -> new com.pachecows.ironcraft.item.EdithGlassesItem(s.rarity(Rarity.EPIC).maxCount(1)));
     public static final Item QUANTUM_TIME_GPS = register("quantum_time_gps",
         s -> new com.pachecows.ironcraft.item.QuantumTimeGpsItem(s.rarity(Rarity.EPIC).maxCount(1)));
+    public static final Item STARK_MANUAL = register("stark_manual",
+        s -> new com.pachecows.ironcraft.item.StarkManualItem(s.rarity(Rarity.UNCOMMON).maxCount(1)));
 
     // Craftable Weapon Modules (12) & Tech Modules (14)
     public static final Map<SuitWeapon, Item> WEAPON_MODULES = new EnumMap<>(SuitWeapon.class);

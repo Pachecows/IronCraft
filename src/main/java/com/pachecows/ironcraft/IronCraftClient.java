@@ -68,6 +68,8 @@ public class IronCraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         HandledScreens.register(ModScreenHandlers.STARK_ARMOR_STATION, StarkArmorStationScreen::new);
         HandledScreens.register(ModScreenHandlers.STARK_FABRICATION_TABLE, StarkFabricationScreen::new);
+        com.pachecows.ironcraft.item.StarkManualItem.openScreenHook = () ->
+            net.minecraft.client.MinecraftClient.getInstance().setScreen(new com.pachecows.ironcraft.client.StarkManualScreen());
         BlockEntityRendererFactories.register(ModBlockEntities.STARK_ARMOR_STAND, StarkArmorStandRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.VERONICA_LAUNCH_PAD, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.PARTICLE_ACCELERATOR, StarkMachineRenderer::new);

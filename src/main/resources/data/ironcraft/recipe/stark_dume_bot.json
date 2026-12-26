@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" P ", "CIC", " B "],
+  "key": {
+    "P": "minecraft:piston",
+    "C": "ironcraft:stark_circuit",
+    "I": "minecraft:copper_ingot",
+    "B": "minecraft:iron_block"
+  },
+  "result": { "id": "ironcraft:stark_dume_bot", "count": 1 }
+}

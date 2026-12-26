@@ -19,6 +19,7 @@ public class ModItemGroups {
             .icon(() -> new ItemStack(ModItems.ARC_REACTOR_VIBRANIUM))
             .displayName(Text.translatable("itemGroup.ironcraft.main"))
             .entries((context, entries) -> {
+                entries.add(ModItems.STARK_MANUAL);
                 entries.add(ModBlocks.STARK_FABRICATION_TABLE);
                 entries.add(ModBlocks.STARK_ARMOR_STATION);
                 entries.add(ModBlocks.PARTICLE_ACCELERATOR);
@@ -43,6 +44,8 @@ public class ModItemGroups {
                 entries.add(ModBlocks.STARK_QUANTUM_PAD);
                 entries.add(ModBlocks.STARK_ELEVATOR);
                 entries.add(ModBlocks.STARK_TROPHY_PEDESTAL);
+                entries.add(ModBlocks.STARK_DUME_BOT);
+                entries.add(ModBlocks.STARK_BOOST_RING);
                 entries.add(ModBlocks.PALLADIUM_ORE);
                 entries.add(ModBlocks.DEEPSLATE_PALLADIUM_ORE);
                 entries.add(ModBlocks.VIBRANIUM_ORE);

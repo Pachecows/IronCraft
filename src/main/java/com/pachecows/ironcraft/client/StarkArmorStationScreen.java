@@ -534,6 +534,8 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case MARK_L -> "Mark L";
             case IGOR -> "Igor XXXVIII";
             case IRON_GOD -> "Iron God";
+            case MARK_IV -> "Mark IV";
+            case IRON_SPIDER -> "Iron Spider";
         };
     }
 }

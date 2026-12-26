@@ -222,5 +222,8 @@
   "item.ironcraft.stark_supply_flare": "Stark Orbital Supply Flare",
   "item.ironcraft.edith_glasses": "E.D.I.T.H. Tactical Glasses",
   "item.ironcraft.quantum_time_gps": "Quantum Time-GPS Wristband",
-  "block.ironcraft.stark_trophy_pedestal": "Stark Expo Holo-Pedestal"
+  "block.ironcraft.stark_trophy_pedestal": "Stark Expo Holo-Pedestal",
+  "item.ironcraft.stark_manual": "Stark OS Field Manual",
+  "block.ironcraft.stark_dume_bot": "DUM-E Workshop Robot Arm",
+  "block.ironcraft.stark_boost_ring": "Stark Sky-Highway Boost Ring"
 }

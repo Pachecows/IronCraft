@@ -214,6 +214,12 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(ModItems.NANOTECH_CLUSTER, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.ENDER_PEARL, 4), new Ingredient(Items.CLOCK, 1))));
         r.add(new Recipe("block_trophy_pedestal", CAT_SUITS, "Stark Expo Holo-Pedestal", ModBlocks.STARK_TROPHY_PEDESTAL.asItem(), 1,
             List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.GLASS, 2))));
+        r.add(new Recipe("item_stark_manual", CAT_SUITS, "Stark OS Field Manual", ModItems.STARK_MANUAL, 1,
+            List.of(new Ingredient(Items.BOOK, 1), new Ingredient(Items.REDSTONE, 1))));
+        r.add(new Recipe("block_dume_bot", CAT_SUITS, "DUM-E Workshop Robot Arm", ModBlocks.STARK_DUME_BOT.asItem(), 1,
+            List.of(new Ingredient(Items.IRON_BLOCK, 1), new Ingredient(Items.PISTON, 2), new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.COPPER_INGOT, 2))));
+        r.add(new Recipe("block_boost_ring", CAT_SUITS, "Stark Sky-Highway Boost Ring (x2)", ModBlocks.STARK_BOOST_RING.asItem(), 2,
+            List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.GLOWSTONE_DUST, 4))));
         r.add(new Recipe("boss_inf_ultron", CAT_SUITS, "Infinite Ultron Secret Boss Summon", ModItems.INFINITE_ULTRON_SUMMON, 1,
             List.of(new Ingredient(ModItems.ULTRON_PRIME_SUMMON, 1), new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(Items.NETHER_STAR, 2))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,
