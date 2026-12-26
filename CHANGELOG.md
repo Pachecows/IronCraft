@@ -6,6 +6,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.1.0] - 2026-12-26
+### Added
+- **Sector 16 — Iron Monger Heavy Industrial Foundry & Arc Reactor Plant (`MegaBaseBuilder.queueIronMongerFoundry`, ~16,500+ blocks):**
+  - Dedicated *Iron Man (2008)* heavy industrial mega-base exclusively for **Iron Monger (Obadiah Stane)**:
+    - 53×53 concrete security yard with perimeter fencing, 37×29 steel foundry hangar with sawtooth skylight roof, **4 towering 34-block smokestack chimneys**, yellow-and-black **overhead industrial gantry crane**, Blast Furnaces, Copper piping, Defense Turrets, and a recessed **Sector 16 Giant Arc Reactor turbine pit** right in the center floor!
+  - **Ultra-Rare World Generation:** Only spawns beyond **4,000 blocks from Overworld spawn** at **`1 in 12,000` chunks** (strictly respecting the 320-block global spacing). Also testable via `jarvis build monger` / `jarvis build sector16`.
+
+---
+
 ## [8.0.1] - 2026-12-26
 ### Changed
 - **Space & Shift Stark Repulsor Elevator Controls (`StarkElevatorBlock` + `SuitTickHandler`):**

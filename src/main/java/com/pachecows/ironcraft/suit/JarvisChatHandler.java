@@ -83,6 +83,9 @@ public class JarvisChatHandler {
             } else if (cmd.contains("malibu") || cmd.contains("mansion")) {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueMalibuMansion(world, target, rng);
                 label = "Tony Stark's Malibu Cliffside Mansion & 7-Bay Garage";
+            } else if (cmd.contains("monger") || cmd.contains("sector") || cmd.contains("foundry")) {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueIronMongerFoundry(world, target, rng);
+                label = "Sector 16 — Iron Monger Heavy Industrial Foundry";
             } else {
                 count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueConcentricMegaCastle(world, target, -1, rng);
                 label = "Concentric Stark-Medieval Mega-Castle";

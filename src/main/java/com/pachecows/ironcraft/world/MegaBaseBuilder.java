@@ -874,6 +874,150 @@ public class MegaBaseBuilder {
         return ops.size();
     }
 
+    /**
+     * 8. OBADIAH STANE'S SECTOR 16 — IRON MONGER HEAVY INDUSTRIAL FOUNDRY & ARC REACTOR PLANT (~16,500+ blocks!)
+     * Inspired by Iron Man (2008): Heavy steel factory hangar, 4 towering 34m smokestacks, yellow/black overhead crane,
+     * recessed Sector 16 Giant Arc Reactor pit in the floor, security perimeter, and Iron Monger boss!
+     */
+    public static int queueIronMongerFoundry(ServerWorld world, BlockPos origin, Random rng) {
+        List<BlockOp> ops = new ArrayList<>(18000);
+        BlockState basalt = Blocks.POLISHED_BASALT.getDefaultState();
+        BlockState deep = Blocks.DEEPSLATE_BRICKS.getDefaultState();
+        BlockState concrete = Blocks.GRAY_CONCRETE.getDefaultState();
+        BlockState smooth = Blocks.SMOOTH_STONE.getDefaultState();
+        BlockState iron = Blocks.IRON_BLOCK.getDefaultState();
+        BlockState yellow = Blocks.YELLOW_CONCRETE.getDefaultState();
+        BlockState black = Blocks.BLACK_CONCRETE.getDefaultState();
+        BlockState bars = Blocks.IRON_BARS.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState light = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState copper = Blocks.COPPER_BLOCK.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        // A. 53x53 Industrial Concrete Yard + Security Fence Perimeter (radius 26)
+        int yardR = 26;
+        for (int dx = -yardR; dx <= yardR; dx++) {
+            for (int dz = -yardR; dz <= yardR; dz++) {
+                boolean rim = Math.abs(dx) == yardR || Math.abs(dz) == yardR;
+                ops.add(new BlockOp(origin.add(dx, -2, dz), deep));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), deep));
+                boolean road = Math.abs(dx) <= 3 && dz < -12;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), road ? (dx == 0 ? yellow : black) : (rim ? basalt : smooth)));
+                if (rim) {
+                    boolean gate = (dz == -yardR && Math.abs(dx) <= 4);
+                    if (!gate) {
+                        ops.add(new BlockOp(origin.add(dx, 1, dz), deep));
+                        ops.add(new BlockOp(origin.add(dx, 2, dz), bars));
+                        ops.add(new BlockOp(origin.add(dx, 3, dz), bars));
+                        if ((dx + dz) % 6 == 0) ops.add(new BlockOp(origin.add(dx, 4, dz), light));
+                    }
+                }
+            }
+        }
+
+        // B. Main Heavy Industrial Foundry Hangar (37x29, Y = 1..18)
+        int hx = 18, hz = 14;
+        for (int dy = 1; dy <= 18; dy++) {
+            for (int dx = -hx; dx <= hx; dx++) {
+                for (int dz = -hz; dz <= hz; dz++) {
+                    boolean edge = Math.abs(dx) == hx || Math.abs(dz) == hz;
+                    boolean rib = (Math.abs(dx) == hx && dz % 5 == 0) || (Math.abs(dz) == hz && dx % 6 == 0);
+                    if (dy == 18) {
+                        // Sawtooth industrial roof with skylight strips
+                        boolean skylight = Math.abs(dx) <= 12 && (dz % 6 == 0 || dz % 6 == 1);
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), skylight ? glass : (edge ? basalt : concrete)));
+                    } else if (edge) {
+                        boolean blastDoor = (dz == -hz && Math.abs(dx) <= 4 && dy <= 8);
+                        boolean highWin = !rib && dy >= 11 && dy <= 15;
+                        if (blastDoor) {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), dy == 8 ? yellow : air));
+                        } else if (rib) {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), basalt));
+                        } else if (highWin) {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
+                        } else {
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), dy == 2 ? ((dx + dz) % 2 == 0 ? yellow : black) : (dy <= 5 ? deep : concrete)));
+                        }
+                    } else {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                    }
+                }
+            }
+        }
+
+        // C. Yellow-and-Black Overhead Industrial Gantry Crane spanning Y = 14..15!
+        for (int dx = -hx + 1; dx <= hx - 1; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (Math.abs(dz) == 2 || dx % 4 == 0) {
+                    ops.add(new BlockOp(origin.add(dx, 14, dz), (dx + dz) % 2 == 0 ? yellow : black));
+                }
+            }
+        }
+        // Crane hook chains descending over the Sector 16 assembly bay
+        for (int cy = 9; cy <= 13; cy++) {
+            ops.add(new BlockOp(origin.add(-3, cy, 0), bars));
+            ops.add(new BlockOp(origin.add(3, cy, 0), bars));
+        }
+
+        // D. 4 Towering 34-Block Industrial Smokestack Chimneys at the Hangar Corners!
+        int[][] stacks = {{-hx - 2, -hz + 3}, {hx + 2, -hz + 3}, {-hx - 2, hz - 3}, {hx + 2, hz - 3}};
+        for (int[] st : stacks) {
+            for (int dy = 1; dy <= 34; dy++) {
+                int r = dy < 14 ? 2 : 1;
+                for (int ox = -r; ox <= r; ox++) {
+                    for (int oz = -r; oz <= r; oz++) {
+                        boolean rim = Math.abs(ox) == r || Math.abs(oz) == r;
+                        if (dy == 34 && !rim) {
+                            ops.add(new BlockOp(origin.add(st[0] + ox, dy, st[1] + oz), Blocks.CAMPFIRE.getDefaultState()));
+                        } else if (rim) {
+                            ops.add(new BlockOp(origin.add(st[0] + ox, dy, st[1] + oz), dy % 6 == 0 ? copper : (dy <= 12 ? deep : basalt)));
+                        }
+                    }
+                }
+            }
+        }
+
+        // E. Recessed Sector 16 Giant Arc Reactor Turbine Pit in Center Floor (Iron Man 2008 Finale!)
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d > 5.4) continue;
+                boolean ring = d >= 4.2;
+                ops.add(new BlockOp(origin.add(dx, -2, dz), d <= 2.5 ? light : copper));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), ring ? iron : air));
+                ops.add(new BlockOp(origin.add(dx, 0, dz), ring ? ((dx + dz) % 2 == 0 ? yellow : black) : glass));
+            }
+        }
+        ops.add(new BlockOp(origin.add(0, -1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
+
+        // Interior Industrial Machinery, Blast Furnaces, Copper Pipes, Turrets & Supercharger
+        for (int i = -12; i <= 12; i += 4) {
+            ops.add(new BlockOp(origin.add(i, 1, hz - 2), Blocks.BLAST_FURNACE.getDefaultState()));
+            ops.add(new BlockOp(origin.add(i, 2, hz - 2), copper));
+            ops.add(new BlockOp(origin.add(i, 3, hz - 2), iron));
+        }
+        ops.add(new BlockOp(origin.add(-14, 19, -10), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(14, 19, -10), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-12, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(12, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+
+        Runnable finish = () -> {
+            for (int cx : new int[]{-5, 5}) {
+                BlockPos cp = origin.add(cx, 1, hz - 4);
+                world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+                if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            }
+            var monger = ModEntities.IRON_MONGER.create(world, SpawnReason.STRUCTURE);
+            if (monger != null) {
+                monger.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.5, origin.getZ() + 0.5, 0f, 0f);
+                world.spawnEntity(monger);
+            }
+        };
+
+        JOBS.add(new ActiveJob(world, ops, finish));
+        return ops.size();
+    }
+
     private static void addRoundTower(List<BlockOp> ops, BlockPos base, int r, int height,
                                       BlockState deep, BlockState stone, BlockState accent, BlockState light, BlockState glass) {
         double rMax = r + 0.45;

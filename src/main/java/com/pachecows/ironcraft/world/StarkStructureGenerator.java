@@ -86,7 +86,18 @@ public class StarkStructureGenerator {
             int wy = chunk.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, 8, 8);
             if (wy < 62 || wy > 140) return;
 
-            // 2. VERY RARE FAR-FROM-SPAWN BOSS MEGA CASTLES (>2,500 blocks from spawn, 1 in 6,500 chunks!)
+            // 2a. ULTRA-RARE SECTOR 16 IRON MONGER INDUSTRIAL FOUNDRY (>4,000 blocks from spawn, 1 in 12,000 chunks!)
+            boolean veryFar = (Math.abs(wx) >= 4000 || Math.abs(wz) >= 4000);
+            if (veryFar && rng.nextInt(12000) == 0) {
+                if (QUEUE.size() < 64 && !isTooClose(wx, wz)) {
+                    BlockPos pos = new BlockPos(wx, wy, wz);
+                    PLACED_STRUCTURES.add(pos);
+                    QUEUE.add(new PendingBuild(world, pos, 7, seed));
+                }
+                return;
+            }
+
+            // 2b. VERY RARE FAR-FROM-SPAWN BOSS MEGA CASTLES (>2,500 blocks from spawn, 1 in 6,500 chunks!)
             boolean farFromSpawn = (Math.abs(wx) >= 2500 || Math.abs(wz) >= 2500);
             if (farFromSpawn && rng.nextInt(6500) == 0) {
                 if (QUEUE.size() < 64 && !isTooClose(wx, wz)) {
@@ -118,11 +129,13 @@ public class StarkStructureGenerator {
             PendingBuild task = QUEUE.poll();
             if (task == null || !task.world().isChunkLoaded(task.origin())) return;
             Random rng = new Random(task.seed() ^ 0x5A5A5A5AL);
-            if (task.rarity() == 6) {
+            if (task.rarity() == 7) {
+                MegaBaseBuilder.queueIronMongerFoundry(task.world(), task.origin(), rng);
+            } else if (task.rarity() == 6) {
                 MegaBaseBuilder.queueUltronMegaCitadel(task.world(), task.origin(), rng);
             } else if (task.rarity() == 5) {
                 boolean ultraFar = Math.abs(task.origin().getX()) >= 10000 || Math.abs(task.origin().getZ()) >= 10000;
-                int bossPick = ultraFar ? rng.nextInt(6) : rng.nextInt(5);
+                int bossPick = ultraFar ? (1 + rng.nextInt(5)) : (1 + rng.nextInt(4)); // Iron Monger has his own Sector 16 Foundry!
                 MegaBaseBuilder.queueConcentricMegaCastle(task.world(), task.origin(), bossPick, rng);
             } else if (task.rarity() == 4) {
                 int landmark = rng.nextInt(4);
