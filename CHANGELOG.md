@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.1] - 2026-12-26
+### Fixed
+- **Water Rendering Behind Fired Weapons:** Moved `Attack3DRenderer` from `WorldRenderEvents.AFTER_ENTITIES` (which ran before translucent terrain/water and caused glowing weapon beams to occlude water behind them) to `WorldRenderEvents.END_MAIN` with an explicit `RenderLayers.lightning()` flush so water, ice, and stained glass render cleanly behind all weapon fire!
+
+---
+
 ## [7.2.0] - 2026-12-26 — "COLOSSAL MEGA-BASES & CASTLES" EDITION
 ### Added
 - **Progressive Multi-Thousand-Block Mega-Base Engine (`MegaBaseBuilder`):**

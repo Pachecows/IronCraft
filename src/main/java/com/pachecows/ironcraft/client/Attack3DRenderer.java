@@ -270,6 +270,9 @@ public class Attack3DRenderer {
         }
 
         matrices.pop();
+        if (consumers instanceof VertexConsumerProvider.Immediate imm) {
+            imm.draw(RenderLayers.lightning());
+        }
     }
 
     /**

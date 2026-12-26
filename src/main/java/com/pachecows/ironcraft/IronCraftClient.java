@@ -123,7 +123,7 @@ public class IronCraftClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(com.pachecows.ironcraft.network.OrbitalScanPayload.ID, (payload, context) -> {
             context.client().execute(() -> Attack3DRenderer.addOrbitalScan(payload));
         });
-        WorldRenderEvents.AFTER_ENTITIES.register(Attack3DRenderer::render);
+        WorldRenderEvents.END_MAIN.register(Attack3DRenderer::render);
 
         // Keybinds
         fireWeaponKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
