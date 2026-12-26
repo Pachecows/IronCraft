@@ -20,6 +20,7 @@ public class ModNetworking {
         PayloadTypeRegistry.playS2C().register(VeronicaStatePayload.ID, VeronicaStatePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(MultiblockGhostPayload.ID, MultiblockGhostPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(PlayerReactorSyncPayload.ID, PlayerReactorSyncPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(JarvisVoicePayload.ID, JarvisVoicePayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(SuitActionPayload.ID, (payload, context) -> {
             context.server().execute(() -> SuitCombatHandler.handleAction(context.player(), payload.actionId()));

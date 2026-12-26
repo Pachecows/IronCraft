@@ -17,6 +17,7 @@ public record SuitActionPayload(int actionId) implements CustomPayload {
     public static final int ACTION_ULTIMATE = 6;
     public static final int ACTION_SUMMON_SUIT = 7;
     public static final int ACTION_CONTINUOUS_FIRE = 8;
+    public static final int ACTION_CYCLE_FLIGHT_MODE = 9;
 
     public static final CustomPayload.Id<SuitActionPayload> ID =
         new CustomPayload.Id<>(Identifier.of(IronCraft.MOD_ID, "suit_action"));

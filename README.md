@@ -17,7 +17,8 @@ Build your own **per-player Arc Reactor**, customize modular 3D Iron Man armors 
 |---|---|
 | `F` | Fire Active Weapon (hold for continuous beam/stream weapons) |
 | `R` | Open MCU Radial Weapon Wheel |
-| `V` | Toggle Flight Thrusters (sprint in air for Mach Boost) |
+| `V` | Toggle Flight Thrusters |
+| `Z` | Cycle Flight Mode (Normal / Fast / Supersonic) |
 | `G` | Toggle Hard-Light Energy Shield |
 | `C` | Toggle Active Camouflage Cloak |
 | `B` | Toggle Terrain Block Destruction |

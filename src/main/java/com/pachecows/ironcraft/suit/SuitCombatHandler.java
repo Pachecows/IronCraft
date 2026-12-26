@@ -202,6 +202,24 @@ public class SuitCombatHandler {
             }
             case 6 -> fireSuitUltimate(player, suit, reactor);
             case 8 -> fireContinuousWeapon(player, suit, reactor);
+            case 9 -> {
+                SuitData next = suit.cycleFlightMode();
+                SuitHelper.setSuitData(player, next);
+                String modeName = next.getFlightModeName();
+                String voice = switch (Math.floorMod(next.flightMode(), 3)) {
+                    case SuitData.FLIGHT_FAST -> "flight_fast";
+                    case SuitData.FLIGHT_SUPERSONIC -> "flight_supersonic";
+                    default -> "flight_normal";
+                };
+                ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload(voice));
+                if (next.flightMode() == SuitData.FLIGHT_SUPERSONIC) {
+                    ModSounds.playSonic(player.getEntityWorld(), player.getX(), player.getY(), player.getZ());
+                } else {
+                    ModSounds.playFlightToggle(player.getEntityWorld(), player.getX(), player.getY(), player.getZ(), true);
+                }
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Flight Mode -> " + modeName).formatted(
+                    next.flightMode() == SuitData.FLIGHT_SUPERSONIC ? Formatting.RED : Formatting.AQUA), true);
+            }
         }
     }
 
@@ -346,6 +364,7 @@ public class SuitCombatHandler {
         }
         if (!player.getAbilities().creativeMode) SuitHelper.setReactorData(player, reactor.consume(cost));
         ULTIMATE_COOLDOWNS.put(player.getUuid(), now + 400); // 20s cooldown
+        ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload("ultimate"));
 
         int glow = suit.customGlowRgb() >= 0 ? suit.getGlowColor() : reactor.getTier().getGlowColor();
         Vec3d start = player.getEyePos();

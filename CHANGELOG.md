@@ -6,6 +6,22 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [3.6.0] - 2026-12-26
+### Added
+- **3 Flight Modes with Distinct 3D Animations (`Z` Key):**
+  - **Normal (Hover):** Upright classic repulsor-stabilizer hover pose with compact thruster plumes.
+  - **Fast (Jet Cruise):** Swept-back 45° forward-leaning jet pose, flared back wings, and high-speed directional thrust.
+  - **Supersonic (Mach 2+):** Streamlined horizontal bullet-rocket dive pose (right fist forward, left arm tucked tight), maximum wing flare, blazing Mach afterburners, and continuous 3D sonic boom vapor cones.
+- **Avengers (2012) Mark VII J.A.R.V.I.S. Helmet HUD:**
+  - Far-left vertical `TAS / MSL` speed & altitude tape with live Mach tag and boxed altitude readout.
+  - Bottom-left weapon banks with active selection & per-weapon cooldown bars.
+  - Center curved semi-circular pitch gauge, heading compass, and rotating red-and-cyan target lock ring with enemy telemetry.
+  - Right-side radial **SUIT DIAGNOSTICS** cluster featuring a live color-coded wireframe Iron Man suit silhouette, `RT PWR` gauge, knots readout, and `FLIGHT MODE [Z]` panel.
+  - Bottom-right 4 circular system status badges (`FLT`, `SHD`, `CLK`, `DST`).
+- **Spoken J.A.R.V.I.S. AI Voice System (`JarvisVoiceManager`):** 12 real spoken J.A.R.V.I.S. voice lines bundled directly in the mod, speaking automatically on suit startup, flight mode changes, target lock, low reactor power, suit ultimate, auto-rescue, and nanotech housing transforms.
+
+---
+
 ## [3.5.0] - 2026-12-26
 ### Added
 - **3D Sculpted Weapons in Hotbar, Inventory & In-Hand:** Custom multi-element 3D JSON models with isometric GUI and hand display transforms for all 20 Weapon Modules, Whiplash's Arc Plasma Whip, and The Mandarin's Ten Rings.

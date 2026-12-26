@@ -50,6 +50,7 @@ public class IronCraftClient implements ClientModInitializer {
     private static KeyBinding toggleBlockDestructionKey;
     private static KeyBinding suitUltimateKey;
     private static KeyBinding summonSuitKey;
+    private static KeyBinding cycleFlightModeKey;
 
     private static long lastWeaponDeployMs = 0L;
     private static float weaponDeployAnim = 0.0f;
@@ -109,6 +110,9 @@ public class IronCraftClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(com.pachecows.ironcraft.network.PlayerReactorSyncPayload.ID, (payload, context) -> {
             context.client().execute(() -> com.pachecows.ironcraft.reactor.PlayerReactorManager.setClientReactor(payload.hasReactor(), payload.reactorData()));
         });
+        ClientPlayNetworking.registerGlobalReceiver(com.pachecows.ironcraft.network.JarvisVoicePayload.ID, (payload, context) -> {
+            context.client().execute(() -> com.pachecows.ironcraft.client.JarvisVoiceManager.play(payload.clipId()));
+        });
         WorldRenderEvents.AFTER_ENTITIES.register(Attack3DRenderer::render);
 
         // Keybinds
@@ -128,6 +132,8 @@ public class IronCraftClient implements ClientModInitializer {
             "key.ironcraft.suit_ultimate", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, IRONCRAFT_CATEGORY));
         summonSuitKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.ironcraft.summon_suit", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, IRONCRAFT_CATEGORY));
+        cycleFlightModeKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+            "key.ironcraft.cycle_flight_mode", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z, IRONCRAFT_CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
@@ -182,6 +188,9 @@ public class IronCraftClient implements ClientModInitializer {
             }
             while (summonSuitKey.wasPressed()) {
                 ClientPlayNetworking.send(new SuitActionPayload(SuitActionPayload.ACTION_SUMMON_SUIT));
+            }
+            while (cycleFlightModeKey.wasPressed()) {
+                ClientPlayNetworking.send(new SuitActionPayload(SuitActionPayload.ACTION_CYCLE_FLIGHT_MODE));
             }
         });
 

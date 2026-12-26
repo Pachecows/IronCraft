@@ -146,7 +146,10 @@ public class IronSuitMesh {
             // Twin Angled Back Flight Thruster Nacelles & Flaring Air-Brake Wings
             frustum(entry, vc, -3.9f, 3.0f, -1.4f, 4.5f, -3.6f, 3.1f, -1.6f, 4.8f, 0.9f, 6.6f, gunmetal, 255, light);
             frustum(entry, vc, 1.4f, 3.0f, 3.9f, 4.5f, 1.6f, 3.1f, 3.6f, 4.8f, 0.9f, 6.6f, gunmetal, 255, light);
-            float wingSpan = suit.flightEnabled() ? (nano ? 5.6f : 3.5f) : (nano ? 1.8f : 0.8f);
+            int fMode = Math.floorMod(suit.flightMode(), 3);
+            float wingSpan = suit.flightEnabled()
+                ? (fMode == SuitData.FLIGHT_SUPERSONIC ? 7.4f : (fMode == SuitData.FLIGHT_FAST ? 5.2f : (nano ? 4.0f : 2.8f)))
+                : (nano ? 1.8f : 0.8f);
             frustum(entry, vc, -3.9f - wingSpan, 3.8f, -3.4f, 4.4f, -3.5f - wingSpan * 0.65f, 3.9f, -3.2f, 4.5f, 1.2f, 5.8f, pri, 255, light);
             frustum(entry, vc, 3.4f, 3.8f, 3.9f + wingSpan, 4.4f, 3.2f, 3.9f, 3.5f + wingSpan * 0.65f, 4.5f, 1.2f, 5.8f, pri, 255, light);
 
@@ -211,8 +214,11 @@ public class IronSuitMesh {
                 frustum(entry, vc, -5.8f, 3.9f, 5.8f, 4.5f, -4.8f, 3.9f, 4.8f, 4.5f, -4.6f, -3.6f, glow, 210, full);
             }
             if (suit.flightEnabled()) {
-                frustum(entry, vc, -3.2f, 3.4f, -1.9f, 4.4f, -2.75f, 3.65f, -2.35f, 4.15f, 6.5f, 9.2f, glow, 220, full);
-                frustum(entry, vc, 1.9f, 3.4f, 3.2f, 4.4f, 2.35f, 3.65f, 2.75f, 4.15f, 6.5f, 9.2f, glow, 220, full);
+                int fMode = Math.floorMod(suit.flightMode(), 3);
+                float plumeLen = fMode == SuitData.FLIGHT_SUPERSONIC ? 13.8f : (fMode == SuitData.FLIGHT_FAST ? 11.2f : 9.2f);
+                int plumeCol = fMode == SuitData.FLIGHT_SUPERSONIC ? 0xE0F8FF : glow;
+                frustum(entry, vc, -3.2f, 3.4f, -1.9f, 4.4f, -2.75f, 3.65f, -2.35f, 4.15f, 6.5f, plumeLen, plumeCol, 235, full);
+                frustum(entry, vc, 1.9f, 3.4f, 3.2f, 4.4f, 2.35f, 3.65f, 2.75f, 4.15f, 6.5f, plumeLen, plumeCol, 235, full);
             }
             if (suit.hasWeapon(SuitWeapon.MICRO_MISSILES) || suit.hasWeapon(SuitWeapon.TANK_BUSTER)) {
                 int tipCol = suit.hasWeapon(SuitWeapon.TANK_BUSTER) ? 0xFF2200 : 0xFF6B00;

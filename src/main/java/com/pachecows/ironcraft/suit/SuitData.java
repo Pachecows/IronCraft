@@ -24,8 +24,22 @@ public record SuitData(
     int customPrimaryRgb,
     int customSecondaryRgb,
     int customGlowRgb,
-    int suitXp
+    int suitXp,
+    int flightMode
 ) {
+    public SuitData(String suitName, String alloyId, String paintId, String scaleId,
+                    List<String> weaponIds, List<String> abilityIds, int activeWeaponIndex,
+                    boolean flightEnabled, boolean shieldEnabled, boolean stealthEnabled, boolean blockDestruction,
+                    int customPrimaryRgb, int customSecondaryRgb, int customGlowRgb, int suitXp) {
+        this(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex,
+            flightEnabled, shieldEnabled, stealthEnabled, blockDestruction,
+            customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, 0);
+    }
+
+    public static final int FLIGHT_NORMAL = 0;
+    public static final int FLIGHT_FAST = 1;
+    public static final int FLIGHT_SUPERSONIC = 2;
+
     public static final SuitData DEFAULT = new SuitData(
         "Mark Custom",
         SuitAlloy.GOLD_TITANIUM.getId(),
@@ -35,7 +49,7 @@ public record SuitData(
         List.of(SuitAbility.FLIGHT.getId(), SuitAbility.JARVIS_HUD.getId()),
         0,
         false, false, false, false,
-        -1, -1, -1, 0
+        -1, -1, -1, 0, 0
     );
 
     public static final Codec<SuitData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -53,7 +67,8 @@ public record SuitData(
         Codec.INT.optionalFieldOf("custom_primary", -1).forGetter(SuitData::customPrimaryRgb),
         Codec.INT.optionalFieldOf("custom_secondary", -1).forGetter(SuitData::customSecondaryRgb),
         Codec.INT.optionalFieldOf("custom_glow", -1).forGetter(SuitData::customGlowRgb),
-        Codec.INT.optionalFieldOf("suit_xp", 0).forGetter(SuitData::suitXp)
+        Codec.INT.optionalFieldOf("suit_xp", 0).forGetter(SuitData::suitXp),
+        Codec.INT.optionalFieldOf("flight_mode", 0).forGetter(SuitData::flightMode)
     ).apply(instance, SuitData::new));
 
     public static final PacketCodec<ByteBuf, SuitData> PACKET_CODEC = PacketCodec.of(
@@ -73,6 +88,7 @@ public record SuitData(
             PacketCodecs.INTEGER.encode(buf, v.customSecondaryRgb);
             PacketCodecs.INTEGER.encode(buf, v.customGlowRgb);
             PacketCodecs.VAR_INT.encode(buf, v.suitXp);
+            PacketCodecs.VAR_INT.encode(buf, v.flightMode);
         },
         buf -> new SuitData(
             PacketCodecs.STRING.decode(buf),
@@ -89,9 +105,22 @@ public record SuitData(
             PacketCodecs.INTEGER.decode(buf),
             PacketCodecs.INTEGER.decode(buf),
             PacketCodecs.INTEGER.decode(buf),
+            PacketCodecs.VAR_INT.decode(buf),
             PacketCodecs.VAR_INT.decode(buf)
         )
     );
+
+    public String getFlightModeName() {
+        return switch (Math.floorMod(flightMode, 3)) {
+            case FLIGHT_FAST -> "FAST";
+            case FLIGHT_SUPERSONIC -> "SUPERSONIC";
+            default -> "NORMAL";
+        };
+    }
+
+    public SuitData cycleFlightMode() {
+        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, shieldEnabled, stealthEnabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, (flightMode + 1) % 3);
+    }
 
     public static SuitData fromPreset(SuitPreset preset) {
         return new SuitData(
@@ -212,18 +241,18 @@ public record SuitData(
     }
 
     public SuitData withFlight(boolean enabled) {
-        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, enabled, shieldEnabled, stealthEnabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp);
+        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, enabled, shieldEnabled, stealthEnabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, flightMode);
     }
 
     public SuitData withShield(boolean enabled) {
-        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, enabled, stealthEnabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp);
+        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, enabled, stealthEnabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, flightMode);
     }
 
     public SuitData withStealth(boolean enabled) {
-        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, shieldEnabled, enabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp);
+        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, shieldEnabled, enabled, blockDestruction, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, flightMode);
     }
 
     public SuitData withBlockDestruction(boolean enabled) {
-        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, shieldEnabled, stealthEnabled, enabled, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp);
+        return new SuitData(suitName, alloyId, paintId, scaleId, weaponIds, abilityIds, activeWeaponIndex, flightEnabled, shieldEnabled, stealthEnabled, enabled, customPrimaryRgb, customSecondaryRgb, customGlowRgb, suitXp, flightMode);
     }
 }

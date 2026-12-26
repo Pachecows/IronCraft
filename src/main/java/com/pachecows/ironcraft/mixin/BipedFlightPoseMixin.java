@@ -34,30 +34,46 @@ public abstract class BipedFlightPoseMixin<T extends BipedEntityRenderState> {
         boolean airborne = client.player != null && !client.player.isOnGround() && client.player.getAbilities().flying;
         if (!airborne) return;
 
-        boolean boosting = client.player.isSprinting();
+        int mode = Math.floorMod(suit.flightMode(), 3);
+        if (client.player.isSprinting() && mode == SuitData.FLIGHT_NORMAL) {
+            mode = SuitData.FLIGHT_FAST;
+        }
         float time = (System.currentTimeMillis() % 6283L) * 0.004f;
         float hoverSway = (float) Math.sin(time) * 0.04f;
 
-        if (boosting) {
-            // Supersonic streamlined Iron Man jet pose
-            this.rightArm.pitch = 0.55f + hoverSway;
-            this.leftArm.pitch = 0.55f - hoverSway;
-            this.rightArm.roll = 0.22f;
-            this.leftArm.roll = -0.22f;
-            this.rightLeg.pitch = 0.35f;
-            this.leftLeg.pitch = 0.30f;
-            this.rightLeg.roll = 0.03f;
-            this.leftLeg.roll = -0.03f;
+        if (mode == SuitData.FLIGHT_SUPERSONIC) {
+            // SUPERSONIC MACH POSE: Streamlined horizontal dive, right fist forward like a rocket, left arm tucked tight!
+            float vib = (float) Math.sin(time * 9.0f) * 0.025f;
+            this.body.pitch = 0.58f;
+            this.rightArm.pitch = -2.85f + vib;
+            this.rightArm.roll = -0.10f;
+            this.leftArm.pitch = 0.95f - vib;
+            this.leftArm.roll = -0.18f;
+            this.rightLeg.pitch = 0.72f + vib;
+            this.leftLeg.pitch = 0.70f - vib;
+            this.rightLeg.roll = 0.02f;
+            this.leftLeg.roll = -0.02f;
+        } else if (mode == SuitData.FLIGHT_FAST) {
+            // FAST JET CRUISE POSE: Agile forward-leaning jet stance with both arms swept back at 45 degrees!
+            this.body.pitch = 0.32f;
+            this.rightArm.pitch = 0.72f + hoverSway;
+            this.leftArm.pitch = 0.72f - hoverSway;
+            this.rightArm.roll = 0.24f;
+            this.leftArm.roll = -0.24f;
+            this.rightLeg.pitch = 0.45f;
+            this.leftLeg.pitch = 0.40f;
+            this.rightLeg.roll = 0.04f;
+            this.leftLeg.roll = -0.04f;
         } else {
-            // Iconic Iron Man hovering repulsor-stabilizer pose (arms angled slightly out & back)
-            this.rightArm.pitch = 0.28f + hoverSway;
-            this.leftArm.pitch = 0.28f - hoverSway;
-            this.rightArm.roll = 0.36f;
-            this.leftArm.roll = -0.36f;
+            // NORMAL HOVER POSE: Classic upright Iron Man repulsor-stabilizer hover!
+            this.rightArm.pitch = 0.24f + hoverSway;
+            this.leftArm.pitch = 0.24f - hoverSway;
+            this.rightArm.roll = 0.42f;
+            this.leftArm.roll = -0.42f;
             this.rightLeg.pitch = 0.14f + hoverSway * 0.5f;
             this.leftLeg.pitch = 0.08f - hoverSway * 0.5f;
-            this.rightLeg.roll = 0.05f;
-            this.leftLeg.roll = -0.05f;
+            this.rightLeg.roll = 0.06f;
+            this.leftLeg.roll = -0.06f;
         }
     }
 }

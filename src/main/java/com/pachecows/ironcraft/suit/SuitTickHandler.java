@@ -91,6 +91,7 @@ public class SuitTickHandler {
                         player.setVelocity(player.getVelocity().x, 0.2, player.getVelocity().z);
                         player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
                         com.pachecows.ironcraft.registry.ModSounds.playSuitDeploy(sw, player.getX(), player.getY(), player.getZ());
+                        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload("auto_rescue"));
                         player.sendMessage(Text.literal("J.A.R.V.I.S.: AUTO-RESCUE ENGAGED! Custom suit deployed mid-fall!").formatted(Formatting.AQUA), true);
                         return;
                     }
@@ -116,6 +117,7 @@ public class SuitTickHandler {
                 SuitHelper.setReactorData(player, reactor);
             }
             if (!creative && reactor.getMaxEnergy() > 0 && reactor.energy() < reactor.getMaxEnergy() * 0.15f && time % 200 == 0) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload("low_power"));
                 player.sendMessage(Text.literal("J.A.R.V.I.S.: Warning — Arc Reactor power below 15%!").formatted(Formatting.RED), true);
             }
             // Palladium Toxicity (Tier 1 & 2 Palladium cores only — Tier 3+ Vibranium/Nanotech/Quantum are 100% clean!)
@@ -150,31 +152,42 @@ public class SuitTickHandler {
             MANAGED_FLIERS.add(player.getUuid());
 
             if (player.getAbilities().flying) {
-                boolean boosting = player.isSprinting();
-                int drain = boosting ? 6 : 2;
+                int mode = Math.floorMod(suit.flightMode(), 3);
+                boolean sprinting = player.isSprinting();
+                if (sprinting && mode == SuitData.FLIGHT_NORMAL) mode = SuitData.FLIGHT_FAST;
+
+                int drain = mode == SuitData.FLIGHT_SUPERSONIC ? 10 : (mode == SuitData.FLIGHT_FAST ? 5 : 2);
                 if (!creative && time % 2 == 0) {
                     reactor = reactor.consume(drain);
                     SuitHelper.setReactorData(player, reactor);
                 }
-                if (boosting) {
+                boolean hasBoostTech = suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER);
+                if (mode == SuitData.FLIGHT_FAST || mode == SuitData.FLIGHT_SUPERSONIC) {
                     Vec3d look = player.getRotationVec(1.0f).normalize();
                     Vec3d vel = player.getVelocity();
-                    double boostSpeed = (suit.hasAbility(SuitAbility.JET_DASH) || reactor.hasMod(ReactorMod.GRAVITON_STABILIZER)) ? 1.85 : 1.35;
-                    player.setVelocity(vel.lerp(look.multiply(boostSpeed), 0.28));
-                    player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
-                    // Supersonic Mach Vapor Cone Ring every 8 ticks!
-                    if (time % 8 == 0) {
+                    double targetSpeed = mode == SuitData.FLIGHT_SUPERSONIC
+                        ? (hasBoostTech ? 2.45 : 2.10)
+                        : (hasBoostTech ? 1.45 : 1.20);
+                    double lerpFactor = mode == SuitData.FLIGHT_SUPERSONIC ? 0.36 : 0.24;
+                    if (sprinting || mode == SuitData.FLIGHT_SUPERSONIC) {
+                        player.setVelocity(vel.lerp(look.multiply(targetSpeed), lerpFactor));
+                        player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                    }
+                    // Supersonic Mach Vapor Cone Rings!
+                    if (mode == SuitData.FLIGHT_SUPERSONIC && time % 6 == 0) {
                         SuitCombatHandler.broadcastVisual(world, SuitWeapon.SONIC_DISRUPTOR,
-                            player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(1.2)),
+                            player.getEntityPos().add(0, 1.0, 0), player.getEntityPos().add(0, 1.0, 0).add(look.multiply(1.5)),
                             0xE0F2FE, 6);
                     }
                 }
-                // Thruster particles
+                // Mode-scaled Thruster particles
                 if (time % 2 == 0) {
+                    int flameCount = mode == SuitData.FLIGHT_SUPERSONIC ? 7 : (mode == SuitData.FLIGHT_FAST ? 4 : 2);
+                    int sparkCount = mode == SuitData.FLIGHT_SUPERSONIC ? 6 : (mode == SuitData.FLIGHT_FAST ? 3 : 1);
                     world.spawnParticles(ParticleTypes.FLAME, player.getX(), player.getY() - 0.1, player.getZ(),
-                        boosting ? 4 : 2, 0.18, 0.05, 0.18, 0.02);
+                        flameCount, 0.18, 0.05, 0.18, 0.03);
                     world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.1, player.getZ(),
-                        boosting ? 3 : 1, 0.2, 0.1, 0.2, 0.03);
+                        sparkCount, 0.22, 0.1, 0.22, 0.04);
                 }
             }
         } else if (MANAGED_FLIERS.remove(player.getUuid()) && !creative) {

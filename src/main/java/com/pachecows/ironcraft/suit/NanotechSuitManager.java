@@ -47,6 +47,7 @@ public class NanotechSuitManager {
             SuitCombatHandler.broadcastVisual(world, SuitWeapon.EMP_PULSE,
                 player.getEntityPos().add(0, 1.1, 0), player.getEntityPos().add(0, 1.5, 0), glow, 10);
             ModSounds.playSuitDeploy(world, player.getX(), player.getY(), player.getZ());
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new com.pachecows.ironcraft.network.JarvisVoicePayload("nanotech"));
             player.sendMessage(Text.literal("J.A.R.V.I.S.: " + current.suitName() + " retracted into your Arc Reactor housing!").formatted(Formatting.AQUA), true);
             return true;
         }
