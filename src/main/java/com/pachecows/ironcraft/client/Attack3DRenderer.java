@@ -173,7 +173,11 @@ public class Attack3DRenderer {
                 long tNow = System.currentTimeMillis();
                 boolean hasGhost = ghostCenter != null && tNow < ghostEndMs;
                 boolean hasScan = scanOrigin != null && tNow < scanEndMs;
-                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan;
+                MinecraftClient mcCheck = MinecraftClient.getInstance();
+                boolean playerFlyingSuit = mcCheck != null && mcCheck.player != null
+                    && !mcCheck.player.isOnGround() && mcCheck.player.getAbilities().flying
+                    && com.pachecows.ironcraft.suit.SuitHelper.getSuitData(mcCheck.player) != null;
+                empty = EFFECTS.isEmpty() && GANTRIES.isEmpty() && !JarvisHudOverlay.isVeronicaOnline() && !hasGhost && !hasScan && !playerFlyingSuit;
             }
         }
         if (empty) return;
@@ -265,6 +269,14 @@ public class Attack3DRenderer {
             }
         }
 
+        // Render 3D Glowing Golden-White Hand & Boot Thruster Flame Cones when flying in Modular Armor!
+        if (client.player != null && !client.player.isOnGround() && client.player.getAbilities().flying) {
+            var suit = com.pachecows.ironcraft.suit.SuitHelper.getSuitData(client.player);
+            if (suit != null && suit.flightEnabled()) {
+                renderFlightThrusterCones(entry, vc, client.player, suit, now);
+            }
+        }
+
         // Render Colossal Veronica Orbital Capital-Ship Satellite (White/Slate/Gold Battleship!) visibly in the sky when launched!
         if (JarvisHudOverlay.isVeronicaOnline() && client.player != null) {
             Vec3d pPos = client.player.getEntityPos();
@@ -347,6 +359,58 @@ public class Attack3DRenderer {
         double mainFlame = 4.5 + Math.sin(p * 210.0) * 0.9 + (p > 0.16f ? 5.0 : 0.0);
         draw3DCylinder(entry, vc, base.add(0, -mainFlame, 0), base.add(0, 1.0, 0), 0.12f, 0.95f, 249, 115, 22, Math.round(215 * alphaScale));
         draw3DCylinder(entry, vc, base.add(0, -mainFlame * 0.65, 0), base.add(0, 1.0, 0), 0.08f, 0.55f, 254, 240, 138, Math.round(240 * alphaScale));
+    }
+
+    /**
+     * Renders sleek 3D golden-white tapered repulsor flame cones shooting from the suit's boots and palms during flight!
+     */
+    private static void renderFlightThrusterCones(MatrixStack.Entry entry, VertexConsumer vc,
+                                                  net.minecraft.entity.player.PlayerEntity player,
+                                                  com.pachecows.ironcraft.suit.SuitData suit, long now) {
+        int mode = Math.floorMod(suit.flightMode(), 3);
+        if (player.isSprinting() && mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_NORMAL) {
+            mode = com.pachecows.ironcraft.suit.SuitData.FLIGHT_FAST;
+        }
+        Vec3d pos = player.getEntityPos();
+        Vec3d look = player.getRotationVec(1.0f).normalize();
+        Vec3d right = look.crossProduct(new Vec3d(0, 1, 0));
+        if (right.lengthSquared() < 0.01) right = new Vec3d(1, 0, 0);
+        else right = right.normalize();
+
+        double flicker = 0.88 + 0.16 * Math.sin(now * 0.045);
+        boolean horizontal = (mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_FAST || mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_SUPERSONIC);
+
+        if (horizontal) {
+            double bootLen = (mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_SUPERSONIC ? 2.4 : 1.55) * flicker;
+            double handLen = (mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_SUPERSONIC ? 1.4 : 1.05) * flicker;
+            Vec3d back = look.multiply(-1.0);
+            Vec3d bootCenter = pos.add(0, 0.85, 0).add(back.multiply(0.95));
+            // Dual Boot Jet Cones
+            draw3DCylinder(entry, vc, bootCenter.add(right.multiply(0.18)), bootCenter.add(right.multiply(0.18)).add(back.multiply(bootLen)), 0.16f, 0.02f, 253, 224, 71, 215);
+            draw3DCylinder(entry, vc, bootCenter.add(right.multiply(-0.18)), bootCenter.add(right.multiply(-0.18)).add(back.multiply(bootLen)), 0.16f, 0.02f, 253, 224, 71, 215);
+            draw3DCylinder(entry, vc, bootCenter.add(right.multiply(0.18)), bootCenter.add(right.multiply(0.18)).add(back.multiply(bootLen * 0.65)), 0.09f, 0.01f, 255, 255, 255, 240);
+            draw3DCylinder(entry, vc, bootCenter.add(right.multiply(-0.18)), bootCenter.add(right.multiply(-0.18)).add(back.multiply(bootLen * 0.65)), 0.09f, 0.01f, 255, 255, 255, 240);
+            // Swept-Back Hand Stabilizer Cones
+            Vec3d handBase = pos.add(0, 0.92, 0).add(back.multiply(0.22));
+            draw3DCylinder(entry, vc, handBase.add(right.multiply(-0.46)), handBase.add(right.multiply(-0.46)).add(back.multiply(handLen)), 0.12f, 0.02f, 253, 224, 71, 195);
+            if (mode == com.pachecows.ironcraft.suit.SuitData.FLIGHT_FAST) {
+                draw3DCylinder(entry, vc, handBase.add(right.multiply(0.46)), handBase.add(right.multiply(0.46)).add(back.multiply(handLen)), 0.12f, 0.02f, 253, 224, 71, 195);
+            }
+        } else {
+            // Upright Hover Pose: Downward Boot & Outward Palm Repulsor Flame Cones!
+            double bLen = 1.05 * flicker;
+            double hLen = 0.78 * flicker;
+            Vec3d down = new Vec3d(0, -1, 0);
+            draw3DCylinder(entry, vc, pos.add(right.multiply(0.18)).add(0, 0.08, 0), pos.add(right.multiply(0.18)).add(0, 0.08 - bLen, 0), 0.15f, 0.02f, 253, 224, 71, 210);
+            draw3DCylinder(entry, vc, pos.add(right.multiply(-0.18)).add(0, 0.18, 0), pos.add(right.multiply(-0.18)).add(0, 0.18 - bLen * 0.85, 0), 0.15f, 0.02f, 253, 224, 71, 210);
+            // Outward Hand Stabilizer Cones (angled outward & down!)
+            Vec3d rPalm = pos.add(right.multiply(0.58)).add(0, 0.82, 0);
+            Vec3d lPalm = pos.add(right.multiply(-0.58)).add(0, 0.82, 0);
+            Vec3d rDir = right.multiply(0.48).add(down.multiply(0.88)).normalize();
+            Vec3d lDir = right.multiply(-0.48).add(down.multiply(0.88)).normalize();
+            draw3DCylinder(entry, vc, rPalm, rPalm.add(rDir.multiply(hLen)), 0.11f, 0.02f, 253, 224, 71, 195);
+            draw3DCylinder(entry, vc, lPalm, lPalm.add(lDir.multiply(hLen)), 0.11f, 0.02f, 253, 224, 71, 195);
+        }
     }
 
     /**

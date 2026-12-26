@@ -6,6 +6,19 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.6.0] - 2026-12-26 — "CINEMATIC FLIGHT ANIMATIONS" EDITION
+### Changed
+- **Full-Body Horizontal Flight Tilt & Smooth Banking (`PlayerFlightTiltMixin`):**
+  - Smoothly tilts the **entire player body horizontal** (`78°–84°`) in Fast & Supersonic flight with climb/dive pitch tracking and aerodynamic turn-banking roll!
+- **3 Iconic Movie & Comic Flight Poses (`BipedFlightPoseMixin`):**
+  - **Normal Hover:** Upright dynamic hover stance with outward stabilizing palms and heroic bent left knee.
+  - **Fast Cruise:** Classic horizontal Iron Man torpedo pose with head craned forward and **both arms swept straight back** along the hips.
+  - **Supersonic Mach:** Iconic superhero **fist-forward Mach pose** with right fist punching straight ahead and left arm swept back!
+- **3D Glowing Golden-White Hand & Boot Thruster Flame Cones (`Attack3DRenderer`):**
+  - Renders tapered 3D golden-white repulsor plasma cones shooting directly from your suit's boots and palms in all 3 flight modes!
+
+---
+
 ## [7.5.0] - 2026-12-26 — "LOW EARTH ORBIT SPACE DIMENSION" EDITION
 ### Added
 - **Custom Low Earth Orbit / Space Dimension (`ironcraft:low_orbit`):**

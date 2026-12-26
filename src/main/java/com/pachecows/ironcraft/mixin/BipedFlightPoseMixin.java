@@ -15,8 +15,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * Movie-accurate Iron Man & Superhero Flight Poses:
+ * - Normal Hover: Dynamic upright hover stance with outward stabilizing palms & heroic bent knee!
+ * - Fast Cruise: Classic horizontal Iron Man torpedo pose with BOTH arms swept straight back & head looking ahead!
+ * - Supersonic Mach: Superhero fist-forward pose (right fist punching straight ahead, left arm swept back)!
+ * - Air-Brake (Sneak): Upright retro-thrust pose with both palms thrust forward!
+ */
 @Mixin(BipedEntityModel.class)
 public abstract class BipedFlightPoseMixin<T extends BipedEntityRenderState> {
+    @Shadow @Final public ModelPart head;
     @Shadow @Final public ModelPart body;
     @Shadow @Final public ModelPart rightArm;
     @Shadow @Final public ModelPart leftArm;
@@ -38,59 +46,54 @@ public abstract class BipedFlightPoseMixin<T extends BipedEntityRenderState> {
         if (client.player.isSprinting() && mode == SuitData.FLIGHT_NORMAL) {
             mode = SuitData.FLIGHT_FAST;
         }
-        float time = (System.currentTimeMillis() % 6283L) * 0.004f;
-        float hoverSway = (float) Math.sin(time) * 0.04f;
+        float time = (System.currentTimeMillis() % 6283L) * 0.0045f;
+        float sway = (float) Math.sin(time) * 0.045f;
 
-        // Dynamic Air-Brake Retro-Thruster Pose when sneaking mid-flight!
+        // Air-Brake Retro-Thruster Pose when sneaking mid-flight!
         if (client.player.isSneaking() && client.player.getVelocity().horizontalLength() > 0.35) {
-            this.body.pitch = -0.22f;
-            this.rightArm.pitch = -1.45f;
-            this.leftArm.pitch = -1.45f;
-            this.rightArm.roll = 0.25f;
-            this.leftArm.roll = -0.25f;
-            this.rightLeg.pitch = -0.35f;
-            this.leftLeg.pitch = -0.25f;
+            this.head.pitch = 0.12f;
+            this.rightArm.pitch = -1.48f;
+            this.leftArm.pitch = -1.48f;
+            this.rightArm.roll = 0.28f;
+            this.leftArm.roll = -0.28f;
+            this.rightLeg.pitch = -0.38f;
+            this.leftLeg.pitch = -0.22f;
             return;
         }
 
-        // Dynamic Aerodynamic Turn-Banking Roll!
-        float yawDiff = net.minecraft.util.math.MathHelper.clamp((client.player.getYaw() - client.player.lastYaw) * 0.04f, -0.35f, 0.35f);
-
         if (mode == SuitData.FLIGHT_SUPERSONIC) {
-            // SUPERSONIC MACH POSE: Streamlined horizontal dive + dynamic turn banking!
-            float vib = (float) Math.sin(time * 9.0f) * 0.025f;
-            this.body.pitch = 0.58f;
-            this.body.roll = yawDiff * 1.2f;
-            this.rightArm.pitch = -2.85f + vib;
-            this.rightArm.roll = -0.10f + yawDiff;
-            this.leftArm.pitch = 0.95f - vib;
-            this.leftArm.roll = -0.18f + yawDiff;
-            this.rightLeg.pitch = 0.72f + vib;
-            this.leftLeg.pitch = 0.70f - vib;
+            // SUPERSONIC MACH SUPERHERO POSE: Right fist punching straight ahead, left arm swept back!
+            float vib = (float) Math.sin(time * 10.0f) * 0.022f;
+            this.head.pitch = -1.18f;
+            this.rightArm.pitch = -3.02f + vib;
+            this.rightArm.roll = -0.06f;
+            this.leftArm.pitch = 0.26f - vib;
+            this.leftArm.roll = -0.14f;
+            this.rightLeg.pitch = 0.08f + vib;
+            this.leftLeg.pitch = 0.05f - vib;
             this.rightLeg.roll = 0.02f;
             this.leftLeg.roll = -0.02f;
         } else if (mode == SuitData.FLIGHT_FAST) {
-            // FAST JET CRUISE POSE: Agile forward-leaning jet stance with turn banking!
-            this.body.pitch = 0.32f;
-            this.body.roll = yawDiff * 0.85f;
-            this.rightArm.pitch = 0.72f + hoverSway;
-            this.leftArm.pitch = 0.72f - hoverSway;
-            this.rightArm.roll = 0.24f + yawDiff * 0.5f;
-            this.leftArm.roll = -0.24f + yawDiff * 0.5f;
-            this.rightLeg.pitch = 0.45f;
-            this.leftLeg.pitch = 0.40f;
-            this.rightLeg.roll = 0.04f;
-            this.leftLeg.roll = -0.04f;
+            // CLASSIC HORIZONTAL IRON MAN TORPEDO POSE: Head looking forward, BOTH arms swept straight back!
+            this.head.pitch = -1.08f;
+            this.rightArm.pitch = 0.22f + sway * 0.4f;
+            this.leftArm.pitch = 0.22f - sway * 0.4f;
+            this.rightArm.roll = 0.18f;
+            this.leftArm.roll = -0.18f;
+            this.rightLeg.pitch = 0.08f + sway * 0.25f;
+            this.leftLeg.pitch = 0.06f - sway * 0.25f;
+            this.rightLeg.roll = 0.03f;
+            this.leftLeg.roll = -0.03f;
         } else {
-            // NORMAL HOVER POSE: Classic upright Iron Man repulsor-stabilizer hover!
-            this.rightArm.pitch = 0.24f + hoverSway;
-            this.leftArm.pitch = 0.24f - hoverSway;
-            this.rightArm.roll = 0.42f;
-            this.leftArm.roll = -0.42f;
-            this.rightLeg.pitch = 0.14f + hoverSway * 0.5f;
-            this.leftLeg.pitch = 0.08f - hoverSway * 0.5f;
-            this.rightLeg.roll = 0.06f;
-            this.leftLeg.roll = -0.06f;
+            // HEROIC UPRIGHT HOVER POSE: Outward stabilizing palms & iconic bent knee!
+            this.rightArm.pitch = 0.28f + sway;
+            this.leftArm.pitch = 0.28f - sway;
+            this.rightArm.roll = 0.56f;
+            this.leftArm.roll = -0.56f;
+            this.rightLeg.pitch = 0.22f + sway * 0.4f;
+            this.leftLeg.pitch = -0.44f - sway * 0.3f;
+            this.rightLeg.roll = 0.08f;
+            this.leftLeg.roll = -0.08f;
         }
     }
 }
