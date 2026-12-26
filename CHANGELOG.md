@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [4.1.0] - 2026-12-26
+### Added
+- **Stark Instant Workshop Deployer Pod (`stark_workshop_pod`):** Auto-constructs a complete 9×9 Stark Industries Workshop with Armor Station, Fabrication Table, Holo-Table, Supercharger, 4 Armor Stands, and a formed Hall of Armor Gantry Pad.
+- **Endgame Mark LXXXV Nano-Gauntlet (`nano_gauntlet`):** Ultimate Endgame artifact — right-click to trigger **"The Snap"** (spoken *"And I am Iron Man."* voice line + colossal golden-prismatic 3D shockwave dealing 150 cosmic damage to all hostiles in a 64-block radius).
+- **Avengers-Style 3-Wave Boss Raid Events (`stark_threat_beacon` or `jarvis raid`):** Escalating 3-wave Marvel Villain invasion (Wave 1: Whiplash + Iron Monger, Wave 2: Crimson Dynamo + Titanium Man, Wave 3: Ultron Prime + The Mandarin) rewarding Uru, Nanotech, Omega Capacitor, and a Godbuster Capsule.
+- **Selectable Suit AI Personalities (`jarvis switch friday / edith / ultron / jarvis`):** Each AI has its own spoken voice (female voice for F.R.I.D.A.Y. & E.D.I.T.H., deep voice for ULTRON) and passive bonus (*J.A.R.V.I.S.*: -15% energy cost, *F.R.I.D.A.Y.*: +15% weapon power, *E.D.I.T.H.*: +50% Orbital Scan & Strike boost, *ULTRON*: +30% Iron Legion Sentry damage).
+- **Mark V Portable Briefcase (`suit_briefcase`):** Iron Man 2 pocket suit — `Shift + Right-Click` while wearing any custom suit to pack it inside, `Right-Click` anywhere to unfold and equip it.
+- **Upper Stratosphere Zero-G Flight & Veronica Sky-Docking (`Y >= 240`):** Low-gravity high-altitude flight with spoken J.A.R.V.I.S. alert; sneak at `Y >= 250` while Veronica is in orbit to hot-swap your suit with Veronica's drop-pod suit mid-air and overcharge your reactor to 200%.
+
+---
+
 ## [4.0.0] - 2026-12-26
 ### Added
 - **Interactive J.A.R.V.I.S. Chat Voice Assistant:** Type commands in chat (`jarvis status`, `jarvis scan`, `jarvis hand`, `jarvis wingman`, `jarvis formation`, `jarvis house party`, `jarvis recall`, `jarvis normal/fast/supersonic`) — J.A.R.V.I.S. responds with **6 new spoken voice clips** (18 total) and executes the protocol live.

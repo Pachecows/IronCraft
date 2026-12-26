@@ -45,6 +45,10 @@ public class ModItemGroups {
                 entries.add(ModItems.RAW_VIBRANIUM);
                 entries.add(ModItems.CHLOROPHYLL_ELIXIR);
                 entries.add(ModItems.VERONICA_BEACON);
+                entries.add(ModItems.STARK_WORKSHOP_POD);
+                entries.add(ModItems.NANO_GAUNTLET);
+                entries.add(ModItems.STARK_THREAT_BEACON);
+                entries.add(ModItems.SUIT_BRIEFCASE);
                 entries.add(ModItems.IRON_MONGER_SUMMON);
                 entries.add(ModItems.ULTRON_PRIME_SUMMON);
                 entries.add(ModItems.WHIPLASH_SUMMON);

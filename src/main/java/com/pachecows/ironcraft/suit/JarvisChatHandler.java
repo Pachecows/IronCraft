@@ -43,9 +43,13 @@ public class JarvisChatHandler {
         ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
             String raw = message.getContent().getString().trim();
             String lower = raw.toLowerCase(Locale.ROOT);
-            if (!lower.startsWith("jarvis")) return;
+            String prefix = null;
+            for (String p : new String[]{"jarvis", "friday", "edith", "ultron"}) {
+                if (lower.startsWith(p)) { prefix = p; break; }
+            }
+            if (prefix == null) return;
 
-            String cmd = lower.substring("jarvis".length()).trim();
+            String cmd = lower.substring(prefix.length()).trim();
             if (cmd.startsWith(",") || cmd.startsWith(":")) cmd = cmd.substring(1).trim();
             final String command = cmd;
             sender.getEntityWorld().getServer().execute(() -> handleCommand(sender, command));
@@ -56,6 +60,22 @@ public class JarvisChatHandler {
         ServerWorld world = (ServerWorld) player.getEntityWorld();
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
+
+        if (cmd.contains("raid") || cmd.contains("invasion")) {
+            BossRaidManager.startRaid(player);
+            return;
+        }
+
+        if (cmd.contains("switch") || cmd.equals("friday") || cmd.equals("edith") || cmd.equals("ultron") || cmd.equals("jarvis")) {
+            SuitAiManager.AiType next = SuitAiManager.AiType.JARVIS;
+            if (cmd.contains("friday")) next = SuitAiManager.AiType.FRIDAY;
+            else if (cmd.contains("edith")) next = SuitAiManager.AiType.EDITH;
+            else if (cmd.contains("ultron")) next = SuitAiManager.AiType.ULTRON;
+            SuitAiManager.set(player.getUuid(), next);
+            ServerPlayNetworking.send(player, new JarvisVoicePayload(next.voiceClip));
+            player.sendMessage(Text.literal(next.displayName + ": Online! Active Bonus: " + next.bonus).formatted(Formatting.AQUA), false);
+            return;
+        }
 
         if (cmd.contains("status") || cmd.contains("report")) {
             String rInfo = reactor != null
@@ -223,7 +243,8 @@ public class JarvisChatHandler {
     /** Veronica Orbital Deep-Scanner: Sweeps 3D radar dome and highlights rare ores & Stark/Villain structures! */
     public static void triggerOrbitalScan(ServerPlayerEntity player, BlockPos origin) {
         ServerWorld world = (ServerWorld) player.getEntityWorld();
-        int radius = VeronicaSatelliteManager.isLaunched() ? 36 : 20;
+        int baseRad = VeronicaSatelliteManager.isLaunched() ? 36 : 20;
+        int radius = Math.min(52, Math.round(baseRad * SuitAiManager.getOrbitalMultiplier(player.getUuid())));
         List<BlockPos> ores = new ArrayList<>();
         List<BlockPos> structures = new ArrayList<>();
 

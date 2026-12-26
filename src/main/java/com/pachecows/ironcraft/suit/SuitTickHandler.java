@@ -32,6 +32,8 @@ public class SuitTickHandler {
     private static final Map<UUID, Integer> PALLADIUM_TOXICITY = new HashMap<>();
     private static final Map<UUID, Long> PHOENIX_COOLDOWNS = new HashMap<>();
     private static final Map<UUID, Long> BLINK_COOLDOWNS = new HashMap<>();
+    private static final Set<UUID> IN_STRATOSPHERE = new HashSet<>();
+    private static final Map<UUID, Long> SKY_DOCK_COOLDOWNS = new HashMap<>();
 
     public static void clearPalladiumToxicity(UUID playerId) {
         PALLADIUM_TOXICITY.remove(playerId);
@@ -45,6 +47,7 @@ public class SuitTickHandler {
     private static void onServerTick(MinecraftServer server) {
         GantryAnimationManager.tick(server);
         SuitCombatHandler.tickRockets(server);
+        BossRaidManager.tick(server);
         long time = server.getTicks();
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             tickPlayer(player, time);
@@ -137,9 +140,33 @@ public class SuitTickHandler {
 
         boolean hasPower = reactor.energy() > 0 || creative;
 
-        // 2. Gold-Titanium Icing Immunity
+        // 2. Gold-Titanium Icing Immunity + Upper Stratosphere Zero-G & Veronica Sky-Docking (Y >= 240!)
         if (suit.getAlloy() == SuitAlloy.GOLD_TITANIUM) {
             player.setFrozenTicks(0);
+        }
+        if (player.getY() >= 240.0) {
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 35, 0, true, false, false));
+            if (IN_STRATOSPHERE.add(player.getUuid())) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                    new com.pachecows.ironcraft.network.JarvisVoicePayload("stratosphere"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Upper Stratosphere Zero-G reached! Fly to Y>=250 & Sneak to dock with Veronica!").formatted(Formatting.AQUA), true);
+            }
+            if (player.getY() >= 250.0 && player.isSneaking() && VeronicaSatelliteManager.isLaunched()
+                && time >= SKY_DOCK_COOLDOWNS.getOrDefault(player.getUuid(), 0L)) {
+                SKY_DOCK_COOLDOWNS.put(player.getUuid(), time + 200);
+                ItemStack[] orbitalSuit = VeronicaSatelliteManager.getDropPodSuitCopy();
+                EquipmentSlot[] dSlots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+                for (int i = 0; i < 4; i++) {
+                    ItemStack prev = player.getEquippedStack(dSlots[i]).copy();
+                    player.equipStack(dSlots[i], orbitalSuit[i]);
+                    if (!prev.isEmpty() && !player.getInventory().insertStack(prev)) player.dropItem(prev, false);
+                }
+                SuitHelper.setReactorData(player, reactor.addEnergy(reactor.getMaxEnergy(), true));
+                com.pachecows.ironcraft.registry.ModSounds.playSuitDeploy(world, player.getX(), player.getY(), player.getZ());
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: VERONICA SKY-DOCKING COMPLETE! Orbital suit equipped & Reactor 200%!").formatted(Formatting.GOLD), true);
+            }
+        } else {
+            IN_STRATOSPHERE.remove(player.getUuid());
         }
 
         // 3. Flight Thrusters

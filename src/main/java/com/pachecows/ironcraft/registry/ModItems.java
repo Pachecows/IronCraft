@@ -132,6 +132,14 @@ public class ModItems {
         s -> new VillainWeaponItem(true, s.rarity(Rarity.EPIC)));
     public static final Item TITANIUM_X_PLATING = register("titanium_x_plating",
         s -> new Item(s.rarity(Rarity.RARE)));
+    public static final Item STARK_WORKSHOP_POD = register("stark_workshop_pod",
+        s -> new com.pachecows.ironcraft.item.WorkshopDeployerItem(s.rarity(Rarity.EPIC)));
+    public static final Item NANO_GAUNTLET = register("nano_gauntlet",
+        s -> new com.pachecows.ironcraft.item.NanoGauntletItem(s.rarity(Rarity.EPIC)));
+    public static final Item STARK_THREAT_BEACON = register("stark_threat_beacon",
+        s -> new com.pachecows.ironcraft.item.ThreatBeaconItem(s.rarity(Rarity.RARE)));
+    public static final Item SUIT_BRIEFCASE = register("suit_briefcase",
+        s -> new com.pachecows.ironcraft.item.SuitBriefcaseItem(s.rarity(Rarity.RARE)));
 
     // Craftable Weapon Modules (12) & Tech Modules (14)
     public static final Map<SuitWeapon, Item> WEAPON_MODULES = new EnumMap<>(SuitWeapon.class);

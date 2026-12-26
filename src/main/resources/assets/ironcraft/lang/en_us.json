@@ -171,5 +171,9 @@
   "block.ironcraft.stark_supercharger": "Stark Arc Supercharger",
   "item.ironcraft.stark_supercharger": "Stark Arc Supercharger",
   "block.ironcraft.stark_holo_table": "Stark Hologram Command Table",
-  "item.ironcraft.stark_holo_table": "Stark Hologram Command Table"
+  "item.ironcraft.stark_holo_table": "Stark Hologram Command Table",
+  "item.ironcraft.stark_workshop_pod": "Stark Instant Workshop Deployer Pod",
+  "item.ironcraft.nano_gauntlet": "Endgame Mark LXXXV Nano-Gauntlet",
+  "item.ironcraft.stark_threat_beacon": "Stark Threat Invasion Beacon",
+  "item.ironcraft.suit_briefcase": "Mark V Portable Suit Briefcase"
 }

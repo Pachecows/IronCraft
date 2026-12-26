@@ -452,7 +452,8 @@ public class SuitCombatHandler {
         if (now < readyAt) return;
 
         int cost = Math.round(weapon.getEnergyCost() * suit.getAlloy().getEnergyCostMultiplier()
-            * reactor.getWeaponEnergyMultiplier() * suit.getMasteryEnergyMultiplier());
+            * reactor.getWeaponEnergyMultiplier() * suit.getMasteryEnergyMultiplier()
+            * SuitAiManager.getEnergyMultiplier(player.getUuid()));
         if (!player.getAbilities().creativeMode && !reactor.canConsume(cost)) {
             player.sendMessage(Text.literal("Insufficient Arc Energy (" + cost + " AE required)!").formatted(Formatting.RED), true);
             return;
@@ -477,6 +478,8 @@ public class SuitCombatHandler {
 
         float damage = weapon.getBaseDamage() * reactor.getWeaponDamageMultiplier()
             * leveled.getMasteryDamageMultiplier()
+            * SuitAiManager.getDamageMultiplier(player.getUuid())
+            * (weapon == SuitWeapon.ORBITAL_STRIKE ? SuitAiManager.getOrbitalMultiplier(player.getUuid()) : 1.0f)
             * (suit.hasAbility(SuitAbility.GODBUSTER_OVERCLOCK) ? 1.40f : 1.0f);
         int glowColor = suit.customGlowRgb() >= 0 ? suit.getGlowColor() : reactor.getTier().getGlowColor();
         boolean destroyBlocks = suit.blockDestruction();

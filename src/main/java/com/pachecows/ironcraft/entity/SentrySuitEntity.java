@@ -158,7 +158,8 @@ public class SentrySuitEntity extends PathAwareEntity {
                 Vec3d end = target.getEyePos();
                 SuitCombatHandler.broadcastVisual(world, SuitWeapon.REPULSOR, start, end, glow, 8);
                 ModSounds.playRepulsor(world, start.x, start.y, start.z);
-                target.damage(world, world.getDamageSources().mobAttack(this), 10.0f);
+                float sentryDmg = 10.0f * (ownerId != null ? com.pachecows.ironcraft.suit.SuitAiManager.getSentryDamageMultiplier(ownerId) : 1.0f);
+                target.damage(world, world.getDamageSources().mobAttack(this), sentryDmg);
                 attackCooldown = 18;
             }
         } else {
