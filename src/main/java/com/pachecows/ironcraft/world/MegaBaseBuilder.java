@@ -53,7 +53,7 @@ public class MegaBaseBuilder {
     }
 
     private static final Queue<ActiveJob> JOBS = new ArrayDeque<>();
-    private static final int BLOCKS_PER_TICK = 350;
+    private static final int BLOCKS_PER_TICK = 1200;
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(MegaBaseBuilder::tick);
@@ -812,16 +812,16 @@ public class MegaBaseBuilder {
     }
 
     /**
-     * 7. COLOSSAL WALKABLE VERONICA ORBITAL SPACE-CITY SAUCER STATION (~26,000+ blocks, 65x65 diameter!)
-     * Modeled after the iconic floating sci-fi saucer city:
-     * - Wide 65x65 circular White/Gray outer promenade disc with 12 perimeter orange-accented hangar modules
-     * - Stepped concentric tiered white-and-orange sci-fi city decks rising to a central 26m Command Spire
-     * - TWO floating dotted golden-amber orbital beacon halo rings hovering above the city
-     * - Stepped dark-slate & orange underbelly hull with a giant Red central thruster bell & 5 glowing BLUE ion plasma cones!
-     * - Fully walkable with Repulsor Elevators, Giant Arc Reactor, Supercharger, Holo-Table, DUM-E, Armor Station & 6 Vibranium Asteroids!
+     * 7. TITAN-CLASS WALKABLE VERONICA ORBITAL SPACE-CITY SAUCER STATION (165x165 diameter x 124 blocks tall!)
+     * True monumental scale inspired by the 450x200 Reddit Spaceship:
+     * - 165x165 circular White/Gray saucer promenade rim + 24 perimeter white/orange hangar superstructures
+     * - 4 concentric stepped walkable sci-fi city tiers rising to a 76m Central White/Orange Citadel Spire
+     * - TWO colossal floating dotted golden-amber orbital beacon halo rings (radius 34 & radius 66)
+     * - Sculpted 24m dark-slate & orange underbelly hull + 18m Red main thruster bell + 5 massive glowing BLUE ion plumes!
+     * - 7-level Space/Shift Repulsor Elevators, Giant Arc Reactor, Supercharger, Holo-Table, DUM-E & 8 Vibranium Asteroids!
      */
     public static int queueVeronicaSpaceStation(ServerWorld orbit, BlockPos origin, Random rng) {
-        List<BlockOp> ops = new ArrayList<>(28000);
+        List<BlockOp> ops = new ArrayList<>(110000);
         BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
         BlockState lightGray = Blocks.LIGHT_GRAY_CONCRETE.getDefaultState();
@@ -835,146 +835,173 @@ public class MegaBaseBuilder {
         BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
         BlockState bars = Blocks.IRON_BARS.getDefaultState();
-        BlockState air = Blocks.AIR.getDefaultState();
 
-        // A. Wide 65x65 Circular Floating Saucer Disc (Y = -1 .. 0, radius 32)
-        for (int dx = -32; dx <= 32; dx++) {
-            for (int dz = -32; dz <= 32; dz++) {
+        // A. Colossal 165x165 Circular Floating Saucer Disc (radius 82, Y = -2 .. 0, hollow efficient shell!)
+        int outerR = 82;
+        for (int dx = -outerR; dx <= outerR; dx++) {
+            for (int dz = -outerR; dz <= outerR; dz++) {
                 double d = Math.hypot(dx, dz);
-                if (d > 32.4) continue;
-                boolean outerRim = d >= 30.8;
-                boolean innerRing = Math.abs(d - 23.0) < 1.0;
-                boolean cross = (Math.abs(dx) <= 1 || Math.abs(dz) <= 1) && d <= 30.0;
-                ops.add(new BlockOp(origin.add(dx, 0, dz), outerRim ? white : (innerRing ? orange : (cross ? quartz : floor))));
-                ops.add(new BlockOp(origin.add(dx, -1, dz), outerRim ? lightGray : dark));
+                if (d > outerR + 0.4) continue;
+                boolean outerEdge = d >= outerR - 2.2;
+                boolean orangeBand = Math.abs(d - 64.0) < 1.2 || Math.abs(d - 75.0) < 1.0;
+                boolean avenue = (Math.abs(dx) <= 2 || Math.abs(dz) <= 2) && d <= outerR - 3.0;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), outerEdge ? white : (orangeBand ? orange : (avenue ? quartz : floor))));
+                if (outerEdge || d <= 60.0) {
+                    ops.add(new BlockOp(origin.add(dx, -1, dz), outerEdge ? lightGray : dark));
+                    if (outerEdge) ops.add(new BlockOp(origin.add(dx, -2, dz), dark));
+                }
             }
         }
 
-        // B. 12 Perimeter White-and-Orange Hangar Pods studded around the saucer rim (radius 27..30)
-        for (int i = 0; i < 12; i++) {
-            double ang = i * (Math.PI * 2.0 / 12.0);
-            int px = (int) Math.round(Math.cos(ang) * 28.0);
-            int pz = (int) Math.round(Math.sin(ang) * 28.0);
-            for (int ox = -2; ox <= 2; ox++) {
-                for (int oz = -2; oz <= 2; oz++) {
-                    if (Math.abs(ox) + Math.abs(oz) > 3) continue;
-                    boolean edge = Math.abs(ox) == 2 || Math.abs(oz) == 2;
-                    ops.add(new BlockOp(origin.add(px + ox, 1, pz + oz), edge ? white : orange));
-                    ops.add(new BlockOp(origin.add(px + ox, 2, pz + oz), edge ? white : amberGlow));
-                    if (Math.abs(ox) <= 1 && Math.abs(oz) <= 1) {
-                        ops.add(new BlockOp(origin.add(px + ox, 3, pz + oz), (ox == 0 && oz == 0) ? amberGlow : quartz));
+        // B. 24 Perimeter White-and-Orange Hangar Superstructures studded around the outer saucer rim (radius 74..79)
+        for (int i = 0; i < 24; i++) {
+            double ang = i * (Math.PI * 2.0 / 24.0);
+            int px = (int) Math.round(Math.cos(ang) * 75.0);
+            int pz = (int) Math.round(Math.sin(ang) * 75.0);
+            for (int dy = 1; dy <= 7; dy++) {
+                int r = dy <= 4 ? 3 : 2;
+                for (int ox = -r; ox <= r; ox++) {
+                    for (int oz = -r; oz <= r; oz++) {
+                        boolean shell = Math.abs(ox) == r || Math.abs(oz) == r || dy == 7;
+                        if (!shell) continue;
+                        BlockState m = (dy == 7) ? ((ox == 0 && oz == 0) ? amberGlow : orange)
+                            : (dy == 3 ? orange : ((ox + oz) % 2 == 0 ? white : lightGray));
+                        ops.add(new BlockOp(origin.add(px + ox, dy, pz + oz), m));
                     }
                 }
             }
         }
 
-        // C. Stepped Concentric Tiered Sci-Fi City Decks (Tier 1: r=21 y=1..4, Tier 2: r=15 y=5..8, Tier 3: r=9 y=9..12)
-        int[][] tiers = {{21, 1, 4}, {15, 5, 8}, {9, 9, 12}};
+        // C. 4 Monumental Concentric Stepped Sci-Fi City Tiers (r=58, 42, 27, 14 rising to Y = 32!)
+        int[][] tiers = {{58, 1, 8}, {42, 9, 16}, {27, 17, 24}, {14, 25, 32}};
         for (int[] tr : tiers) {
             int r = tr[0], y0 = tr[1], y1 = tr[2];
-            for (int dy = y0; dy <= y1; dy++) {
-                for (int dx = -r; dx <= r; dx++) {
-                    for (int dz = -r; dz <= r; dz++) {
-                        double d = Math.hypot(dx, dz);
-                        if (d > r + 0.3) continue;
-                        boolean shell = d >= r - 1.1;
-                        if (dy == y1) {
-                            ops.add(new BlockOp(origin.add(dx, dy, dz), shell ? white : ((dx % 4 == 0 && dz % 4 == 0) ? amberGlow : lightGray)));
-                        } else if (shell) {
-                            boolean door = (dz < -r + 2 && Math.abs(dx) <= 2);
-                            if (door) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
-                            else if (dy == y0 + 1 && ((dx + dz) % 3 == 0)) ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
-                            else if (dy == y1 - 1 && ((dx + dz) % 4 == 0)) ops.add(new BlockOp(origin.add(dx, dy, dz), orange));
-                            else ops.add(new BlockOp(origin.add(dx, dy, dz), ((dx + dz) & 1) == 0 ? white : lightGray));
-                        } else {
-                            ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    double d = Math.hypot(dx, dz);
+                    if (d > r + 0.3) continue;
+                    boolean shell = d >= r - 1.3;
+                    // Top terrace roof of each tier
+                    ops.add(new BlockOp(origin.add(dx, y1, dz), shell ? white : ((dx % 6 == 0 && dz % 6 == 0) ? amberGlow : lightGray)));
+                    if (shell) {
+                        for (int dy = y0; dy < y1; dy++) {
+                            boolean gate = (dz < -r + 3 && Math.abs(dx) <= 3 && dy <= y0 + 4);
+                            if (gate) continue;
+                            BlockState m;
+                            if (dy >= y0 + 2 && dy <= y1 - 2 && ((dx + dz) % 4 == 0)) m = glass;
+                            else if (dy == y1 - 1 && ((dx + dz) % 5 == 0)) m = orange;
+                            else m = ((dx + dz) & 1) == 0 ? white : lightGray;
+                            ops.add(new BlockOp(origin.add(dx, dy, dz), m));
+                        }
+                    }
+                }
+            }
+            // City skyline towers perched on each tier terrace!
+            int towerCount = Math.max(6, r / 4);
+            for (int i = 0; i < towerCount; i++) {
+                double ang = i * (Math.PI * 2.0 / towerCount) + 0.25;
+                int tx = (int) Math.round(Math.cos(ang) * (r - 5));
+                int tz = (int) Math.round(Math.sin(ang) * (r - 5));
+                int th = 5 + (i % 4) * 2;
+                for (int dy = 1; dy <= th; dy++) {
+                    for (int ox = -2; ox <= 2; ox++) {
+                        for (int oz = -2; oz <= 2; oz++) {
+                            if (Math.abs(ox) < 2 && Math.abs(oz) < 2 && dy < th) continue;
+                            ops.add(new BlockOp(origin.add(tx + ox, y1 + dy, tz + oz),
+                                dy == th ? (ox == 0 && oz == 0 ? amberGlow : orange) : (dy % 3 == 0 ? glass : white)));
                         }
                     }
                 }
             }
         }
 
-        // D. Commanding Central White & Orange Citadel Spire Tower (Y = 13 .. 25, radius 4) + 4 Antenna Spires!
-        for (int dy = 13; dy <= 25; dy++) {
-            int rad = dy <= 20 ? 4 : 3;
+        // D. Towering Central White & Orange Citadel Spire (Y = 33 .. 64, radius 7 -> 5) + 4 Needle Antennas to Y = 76!
+        for (int dy = 33; dy <= 64; dy++) {
+            int rad = dy <= 48 ? 7 : 5;
             for (int dx = -rad; dx <= rad; dx++) {
                 for (int dz = -rad; dz <= rad; dz++) {
-                    if (Math.abs(dx) + Math.abs(dz) > rad * 2 - 1) continue;
-                    boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad || Math.abs(dx) + Math.abs(dz) == rad * 2 - 1;
-                    if (dy == 19 || dy == 25) {
+                    if (Math.abs(dx) + Math.abs(dz) > rad * 2 - 2) continue;
+                    boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad || Math.abs(dx) + Math.abs(dz) == rad * 2 - 2;
+                    if (dy == 46 || dy == 58 || dy == 64) {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? amberGlow : quartz));
                     } else if (edge) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0 || dz == 0) ? orange : (dy % 3 == 0 ? glass : white)));
-                    } else {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), (Math.abs(dx) <= 1 || Math.abs(dz) <= 1) ? orange : (dy % 4 == 0 ? glass : white)));
                     }
                 }
             }
         }
-        for (int[] ant : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}}) {
-            for (int sy = 26; sy <= 31; sy++) ops.add(new BlockOp(origin.add(ant[0], sy, ant[1]), sy == 31 ? amberGlow : bars));
+        for (int[] ant : new int[][]{{-4, -4}, {4, -4}, {-4, 4}, {4, 4}}) {
+            for (int sy = 65; sy <= 76; sy++) ops.add(new BlockOp(origin.add(ant[0], sy, ant[1]), sy == 76 ? amberGlow : bars));
         }
 
-        // E. TWO FLOATING DOTTED GOLDEN-AMBER ORBITAL BEACON RINGS hovering in space!
-        int[][] haloRings = {{14, 21, 24}, {26, 16, 36}}; // {radius, y, dashCount}
+        // E. TWO COLOSSAL FLOATING DOTTED GOLDEN-AMBER ORBITAL BEACON HALO RINGS!
+        int[][] haloRings = {{34, 54, 36}, {66, 40, 56}}; // {radius, y, dashCount}
         for (int[] hr : haloRings) {
             int r = hr[0], hy = hr[1], dashes = hr[2];
             for (int i = 0; i < dashes; i++) {
                 double ang = i * (Math.PI * 2.0 / dashes);
                 int hx = (int) Math.round(Math.cos(ang) * r);
                 int hz = (int) Math.round(Math.sin(ang) * r);
-                ops.add(new BlockOp(origin.add(hx, hy, hz), amberGlow));
-                ops.add(new BlockOp(origin.add(hx, hy + 1, hz), orange));
+                for (int ox = -1; ox <= 1; ox++) {
+                    ops.add(new BlockOp(origin.add(hx + ox, hy, hz), amberGlow));
+                    ops.add(new BlockOp(origin.add(hx + ox, hy + 1, hz), orange));
+                }
             }
         }
 
-        // F. Stepped Dark-Slate & Orange Underbelly Hull (Y = -2 .. -10) + Red Main Bell + 5 Glowing BLUE Ion Plumes!
-        for (int dy = -2; dy >= -10; dy--) {
-            int rad = Math.max(4, 22 + (dy + 2) * 2);
+        // F. Sculpted 24-Block Dark-Slate & Orange Underbelly Hull (Y = -3 .. -24) + Giant Red Bell + 5 Blue Ion Cones!
+        for (int dy = -3; dy >= -24; dy--) {
+            int rad = Math.max(9, 54 + (dy + 3) * 2);
             for (int dx = -rad; dx <= rad; dx++) {
                 for (int dz = -rad; dz <= rad; dz++) {
                     double d = Math.hypot(dx, dz);
                     if (d > rad + 0.3) continue;
-                    boolean rim = d >= rad - 1.4;
-                    if (rim || dy == -10) {
-                        BlockState m = (dy <= -9) ? red : ((dy % 3 == 0 && (dx == 0 || dz == 0)) ? orange : (dy % 2 == 0 ? dark : lightGray));
+                    boolean rim = d >= rad - 1.8;
+                    if (rim || dy == -24) {
+                        BlockState m = (dy <= -21) ? red : ((dy % 4 == 0 && (Math.abs(dx) <= 2 || Math.abs(dz) <= 2)) ? orange : (dy % 2 == 0 ? dark : lightGray));
                         ops.add(new BlockOp(origin.add(dx, dy, dz), m));
                     }
                 }
             }
         }
-        // 5 Roaring Blue-Cyan Plasma Ion Thruster Cones hanging underneath (Center Main + 4 Cardinal Auxiliary!)
-        int[][] ionJets = {{0, 0, -11, 10, 4}, {11, 0, -7, 7, 2}, {-11, 0, -7, 7, 2}, {0, 11, -7, 7, 2}, {0, -11, -7, 7, 2}};
+        // 5 GIGANTIC Roaring Blue-Cyan Plasma Ion Thruster Cones (hanging 24 blocks down to Y = -48!)
+        int[][] ionJets = {{0, 0, -25, 23, 8}, {24, 0, -16, 16, 5}, {-24, 0, -16, 16, 5}, {0, 24, -16, 16, 5}, {0, -24, -16, 16, 5}};
         for (int[] jet : ionJets) {
             int jx = jet[0], jz = jet[1], topY = jet[2], len = jet[3], maxR = jet[4];
             for (int s = 0; s < len; s++) {
                 double frac = 1.0 - (s / (double) len);
-                double rad = Math.max(0.6, maxR * frac);
+                double rad = Math.max(0.8, maxR * frac);
                 int ir = (int) Math.ceil(rad);
                 for (int ox = -ir; ox <= ir; ox++) {
                     for (int oz = -ir; oz <= ir; oz++) {
                         double d = Math.hypot(ox, oz);
                         if (d > rad) continue;
-                        BlockState jm = d <= rad * 0.45 ? blueGlow : (s % 2 == 0 ? cyanGlass : blueGlass);
+                        boolean shell = d >= rad - 1.3 || d <= rad * 0.35;
+                        if (!shell) continue;
+                        BlockState jm = d <= rad * 0.35 ? blueGlow : (s % 2 == 0 ? cyanGlass : blueGlass);
                         ops.add(new BlockOp(origin.add(jx + ox, topY - s, jz + oz), jm));
                     }
                 }
             }
         }
 
-        // G. Walkable Station Equipment & 4-Level Repulsor Elevators!
-        for (int ey : new int[]{0, 4, 8, 12, 19}) ops.add(new BlockOp(origin.add(3, ey, 0), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        // G. 7-Level Walkable Repulsor Elevators + Full Stark Command Suite!
+        for (int ey : new int[]{0, 8, 16, 24, 32, 46, 58}) ops.add(new BlockOp(origin.add(3, ey, 0), ModBlocks.STARK_ELEVATOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
         ops.add(new BlockOp(origin.add(-4, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 13, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-2, 13, 2), ModBlocks.STARK_DUME_BOT.getDefaultState()));
-        ops.add(new BlockOp(origin.add(2, 13, 2), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 3, -34), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 33, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-3, 33, 3), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(3, 33, 3), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 33, -4), ModBlocks.STARK_FABRICATION_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 4, -84), ModBlocks.STARK_BOOST_RING.getDefaultState()));
 
-        // H. 6 Drifting Space Asteroids orbiting safely outside the saucer (radius 44) packed with Vibranium & Palladium!
-        int[][] astCoords = {{44, 8, -26}, {-44, 12, -24}, {42, -6, 30}, {-42, -4, 28}, {0, 20, 46}, {0, -8, -46}};
-        for (int[] ac : astCoords) {
-            int rad = 4 + rng.nextInt(2);
+        // H. 8 Drifting Space Asteroids orbiting outside the 165m saucer (radius 104) packed with Vibranium & Palladium!
+        for (int i = 0; i < 8; i++) {
+            double ang = i * (Math.PI * 2.0 / 8.0);
+            int ax = (int) Math.round(Math.cos(ang) * 104.0);
+            int az = (int) Math.round(Math.sin(ang) * 104.0);
+            int ay = (i % 2 == 0 ? 14 : -10);
+            int rad = 5 + (i % 2);
             for (int dx = -rad; dx <= rad; dx++) {
                 for (int dy = -rad; dy <= rad; dy++) {
                     for (int dz = -rad; dz <= rad; dz++) {
@@ -983,7 +1010,7 @@ public class MegaBaseBuilder {
                             BlockState m = roll == 0 ? ModBlocks.VIBRANIUM_ORE.getDefaultState()
                                 : (roll == 1 ? ModBlocks.DEEPSLATE_PALLADIUM_ORE.getDefaultState()
                                 : (roll == 2 ? Blocks.AMETHYST_BLOCK.getDefaultState() : Blocks.DEEPSLATE.getDefaultState()));
-                            ops.add(new BlockOp(origin.add(ac[0] + dx, ac[1] + dy, ac[2] + dz), m));
+                            ops.add(new BlockOp(origin.add(ax + dx, ay + dy, az + dz), m));
                         }
                     }
                 }

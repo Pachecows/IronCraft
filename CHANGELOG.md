@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.5.0] - 2026-12-26 — "TITAN-CLASS 165x165 VERONICA SPACE STATION"
+### Changed
+- **Scaled Veronica Orbital Space Station to True Titan-Class Proportions (`165×165` diameter × `124` blocks tall, ~95,000+ blocks!):**
+  - **165×165 circular saucer promenade** studded with **24 perimeter white-and-orange hangar superstructures**.
+  - **4 concentric stepped sci-fi city tiers** with skyline towers rising to a **76-block Central Citadel Spire** + 4 needle antennas.
+  - **2 massive floating dotted golden-amber orbital beacon halo rings** (`radius 34` & `radius 66`).
+  - **24-block sculpted dark-slate & orange underbelly hull**, 18-block Red central thruster bell, and **5 gigantic 24-block-long glowing Blue-Cyan ion plasma thruster cones** underneath!
+  - **7-level Space/Shift Repulsor Elevators**, full Stark Command Suite, **8 orbiting Vibranium/Palladium Asteroids** at radius 104, and boosted `MegaBaseBuilder` streaming to **1,200 blocks/tick** for smooth zero-lag assembly!
+
+---
+
 ## [8.4.0] - 2026-12-26 — "FLOATING SAUCER VERONICA SPACE STATION" EDITION
 ### Changed
 - **Redesigned Walkable Veronica Orbital Space Station (`MegaBaseBuilder.queueVeronicaSpaceStation`, ~26,000+ blocks, 65×65 diameter!):**

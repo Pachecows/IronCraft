@@ -99,7 +99,7 @@ public class SuitTickHandler {
                 ORBIT_TRANSITION_COOLDOWNS.put(player.getUuid(), time + 100L);
                 double tx = player.getX(), tz = player.getZ();
                 int bx = (int) Math.floor(tx), bz = (int) Math.floor(tz);
-                net.minecraft.util.math.BlockPos padOrigin = new net.minecraft.util.math.BlockPos((bx / 64) * 64, 120, (bz / 64) * 64);
+                net.minecraft.util.math.BlockPos padOrigin = new net.minecraft.util.math.BlockPos((bx / 128) * 128, 160, (bz / 128) * 128);
                 if (BUILT_ORBIT_PADS.add(padOrigin) && orbitWorld.getBlockState(padOrigin).isAir()) {
                     com.pachecows.ironcraft.world.MegaBaseBuilder.queueVeronicaSpaceStation(orbitWorld, padOrigin, new java.util.Random(orbitWorld.getSeed() ^ padOrigin.asLong()));
                 }
