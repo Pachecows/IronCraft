@@ -6,6 +6,12 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.6] - 2026-12-26
+### Fixed
+- **Stark OS Field Manual Crash Fix:** Removed duplicate `renderBackground()` call in `StarkManualScreen` that caused Minecraft 1.21.11's `"Can only blur once per frame"` crash when opening the Stark OS Field Manual tablet.
+
+---
+
 ## [7.2.5] - 2026-12-26
 ### Fixed
 - **Transparent Stark Reinforced Glass:** Converted `STARK_REINFORCED_GLASS` to `TransparentBlock` with full glass block properties (internal face culling, no suffocation/vision blocking), registered it on `BlockRenderLayer.TRANSLUCENT` via `BlockRenderLayerMap`, and replaced its opaque texture with a crisp 32×32 semi-transparent ARGB cyan-tinted Stark glass texture with titanium frame and diagonal glare highlights!

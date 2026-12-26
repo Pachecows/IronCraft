@@ -40,14 +40,13 @@ public class StarkManualScreen extends Screen {
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        this.renderBackground(ctx, mouseX, mouseY, delta);
-
         int w = Math.min(370, this.width - 24);
         int h = Math.min(230, this.height - 24);
         int l = (this.width - w) / 2;
         int t = (this.height - h) / 2;
 
-        // Holographic translucent glass panel
+        // Holographic translucent glass panel (drawn before super.render so buttons appear on top; no duplicate renderBackground blur!)
+        ctx.fill(0, 0, this.width, this.height, 0x77020812);
         ctx.fill(l - 2, t - 2, l + w + 2, t + h + 2, 0x4438BDF8);
         ctx.fill(l, t, l + w, t + h, 0xD8040F1D);
         // Glowing cyan border
@@ -58,10 +57,15 @@ public class StarkManualScreen extends Screen {
         ctx.fill(l + w - 1, t, l + w, t + h, border);
         // Header bar
         ctx.fill(l + 1, t + 1, l + w - 1, t + 20, 0xAA082038);
-        ctx.drawTextWithShadow(this.textRenderer, "STARK INDUSTRIES // IRONCRAFT v7.1 FIELD MANUAL", l + 10, t + 6, 0xFF38BDF8);
+        ctx.drawTextWithShadow(this.textRenderer, "STARK INDUSTRIES // IRONCRAFT v7.2 FIELD MANUAL", l + 10, t + 6, 0xFF38BDF8);
         ctx.drawTextWithShadow(this.textRenderer, "BY PACHECOWS", l + w - 78, t + 6, 0xFFE6B83A);
 
-        super.render(ctx, mouseX, mouseY, delta);
+        // Render buttons without calling super.renderBackground() a second time
+        for (var drawable : this.children()) {
+            if (drawable instanceof net.minecraft.client.gui.Drawable d) {
+                d.render(ctx, mouseX, mouseY, delta);
+            }
+        }
 
         // Content area
         int cx = l + 14;
