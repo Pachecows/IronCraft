@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" R ", "GFC", " G "],
+  "key": {
+    "R": "minecraft:redstone",
+    "G": "ironcraft:gold_titanium_ingot",
+    "F": "minecraft:firework_rocket",
+    "C": "ironcraft:stark_circuit"
+  },
+  "result": { "id": "ironcraft:stark_supply_flare", "count": 1 }
+}

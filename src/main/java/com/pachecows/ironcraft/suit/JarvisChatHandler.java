@@ -61,6 +61,41 @@ public class JarvisChatHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
 
+        if (cmd.contains("clean slate") || cmd.contains("self destruct")) {
+            ServerPlayNetworking.send(player, new JarvisVoicePayload("clean_slate"));
+            var enemies = world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 48, 32, 48),
+                e -> e != player && e.isAlive() && (e instanceof net.minecraft.entity.mob.HostileEntity || e instanceof net.minecraft.entity.mob.MobEntity));
+            int hits = 0;
+            for (LivingEntity e : enemies) {
+                if (e instanceof SentrySuitEntity) continue;
+                SuitCombatHandler.broadcastVisual(world, SuitWeapon.ORBITAL_STRIKE,
+                    e.getEntityPos().add(0, 14, 0), e.getEntityPos().add(0, 0.8, 0), 0xF59E0B, 14);
+                world.spawnParticles(ParticleTypes.EXPLOSION, e.getX(), e.getY() + 0.8, e.getZ(), 4, 0.6, 0.5, 0.6, 0.05);
+                e.damage(world, world.getDamageSources().playerAttack(player), 42.0f);
+                hits++;
+            }
+            world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.PLAYERS, 1.0f, 0.85f);
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: CLEAN SLATE PROTOCOL! " + hits + " hostile(s) obliterated in fireworks!").formatted(Formatting.GOLD), true);
+            return;
+        }
+
+        if (cmd.contains("party") && !cmd.contains("house")) {
+            int[] colors = {0x38BDF8, 0xF59E0B, 0xEF4444, 0xA855F7, 0x22C55E};
+            for (int i = 0; i < 8; i++) {
+                double ang = i * (Math.PI * 2.0 / 8.0);
+                Vec3d start = player.getEntityPos().add(Math.cos(ang) * 4.0, 0.5, Math.sin(ang) * 4.0);
+                Vec3d end = player.getEntityPos().add(Math.cos(ang) * 9.0, 14.0, Math.sin(ang) * 9.0);
+                SuitCombatHandler.broadcastVisual(world, SuitWeapon.UNIBEAM, start, end, colors[i % colors.length], 24);
+                world.spawnParticles(ParticleTypes.FIREWORK, end.x, end.y, end.z, 18, 1.2, 1.2, 1.2, 0.12);
+            }
+            world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, SoundCategory.PLAYERS, 1.0f, 1.1f);
+            ServerPlayNetworking.send(player, new JarvisVoicePayload("house_party"));
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: Stark Expo laser lightshow activated, sir!").formatted(Formatting.AQUA), true);
+            return;
+        }
+
         if (cmd.contains("locate") || cmd.contains("citadel") || cmd.contains("ultron base")) {
             ServerPlayNetworking.send(player, new JarvisVoicePayload("orbital_scan"));
             player.sendMessage(Text.literal("J.A.R.V.I.S.: ULTRON PRIME MEGA CITADELS (THE END) -> North (0, 72, -500000) | South (0, 72, 500000) | East (500000, 72, 0) | West (-500000, 72, 0)").formatted(Formatting.RED), false);

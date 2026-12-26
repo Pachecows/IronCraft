@@ -206,6 +206,8 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(ModItems.NANOTECH_CLUSTER, 3), new Ingredient(ModItems.VIBRANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
         r.add(new Recipe("item_arc_battery", CAT_REACTORS, "Emergency Arc Battery Cell (x2)", ModItems.ARC_BATTERY_CELL, 2,
             List.of(new Ingredient(ModItems.PALLADIUM_INGOT, 2), new Ingredient(Items.REDSTONE_BLOCK, 1), new Ingredient(ModItems.STARK_CIRCUIT, 2))));
+        r.add(new Recipe("item_supply_flare", CAT_SUITS, "Stark Orbital Supply Flare", ModItems.STARK_SUPPLY_FLARE, 1,
+            List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.FIREWORK_ROCKET, 2), new Ingredient(Items.REDSTONE, 4))));
         r.add(new Recipe("boss_inf_ultron", CAT_SUITS, "Infinite Ultron Secret Boss Summon", ModItems.INFINITE_ULTRON_SUMMON, 1,
             List.of(new Ingredient(ModItems.ULTRON_PRIME_SUMMON, 1), new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(Items.NETHER_STAR, 2))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,

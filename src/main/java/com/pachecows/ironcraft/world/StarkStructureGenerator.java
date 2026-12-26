@@ -555,6 +555,9 @@ public class StarkStructureGenerator {
             chest.setStack(5, new ItemStack(ModItems.VERONICA_BEACON));
             chest.setStack(6, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.ORBITAL_STRIKE)));
             chest.setStack(7, new ItemStack(ModItems.TECH_MODULES.get(SuitAbility.QUANTUM_PHASE)));
+            chest.setStack(8, new ItemStack(ModItems.ARC_BATTERY_CELL, 2));
+            chest.setStack(9, new ItemStack(ModItems.STARK_SUPPLY_FLARE, 1));
+            if (rng.nextInt(4) == 0) chest.setStack(10, new ItemStack(ModItems.STARK_NANO_SWORD));
             chest.setStack(8, SuitHelper.createCapsule(SuitPreset.MARK_LXXXV));
         }
     }

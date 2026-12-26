@@ -162,6 +162,8 @@ public class ModItems {
         s -> new com.pachecows.ironcraft.item.StarkNanoSwordItem(s.rarity(Rarity.EPIC).maxCount(1)));
     public static final Item ARC_BATTERY_CELL = register("arc_battery_cell",
         s -> new com.pachecows.ironcraft.item.ArcBatteryCellItem(s.rarity(Rarity.UNCOMMON).maxCount(16)));
+    public static final Item STARK_SUPPLY_FLARE = register("stark_supply_flare",
+        s -> new com.pachecows.ironcraft.item.StarkSupplyFlareItem(s.rarity(Rarity.RARE).maxCount(8)));
 
     // Craftable Weapon Modules (12) & Tech Modules (14)
     public static final Map<SuitWeapon, Item> WEAPON_MODULES = new EnumMap<>(SuitWeapon.class);

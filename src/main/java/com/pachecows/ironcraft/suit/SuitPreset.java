@@ -159,6 +159,27 @@ public enum SuitPreset {
         List.of(ReactorMod.PLASMA_FOCUSER, ReactorMod.OVERCLOCK_CORE, ReactorMod.CAPACITOR_III),
         List.of(SuitWeapon.UNIBEAM, SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.REPULSOR, SuitWeapon.TANK_BUSTER),
         List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.REINFORCED_PLATING, SuitAbility.BLAST_IMMUNITY)
+    ),
+    WAR_MACHINE_MK1(
+        "war_machine_mk1", "War Machine Mk.I (Classic)", "Iron Man 2 (2010)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.WAR_MACHINE, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.TITANIUM_ARMOR_CORE, ReactorMod.BLAST_DAMPENER, ReactorMod.RAPID_CYCLER),
+        List.of(SuitWeapon.SHOULDER_MINIGUN, SuitWeapon.TANK_BUSTER, SuitWeapon.MICRO_MISSILES, SuitWeapon.CLUSTER_BOMB, SuitWeapon.REPULSOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.REINFORCED_PLATING, SuitAbility.BLAST_IMMUNITY, SuitAbility.COMBAT_AI)
+    ),
+    MODEL_42_BLACK_GOLD(
+        "model_42_black_gold", "Model 42 (Black & Gold)", "Marvel NOW! Comics",
+        SuitAlloy.NANOTECH, SuitPaint.BLACK_GOLD_NOW, ReactorTier.NANOTECH,
+        List.of(ReactorMod.SUPERCONDUCTOR, ReactorMod.PLASMA_FOCUSER, ReactorMod.QUANTUM_SIPHON),
+        List.of(SuitWeapon.REPULSOR_SHOTGUN, SuitWeapon.PLASMA_CANNON, SuitWeapon.THERMAL_LANCE, SuitWeapon.EMP_MISSILE, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.QUANTUM_PHASE, SuitAbility.ENERGY_SHIELD, SuitAbility.STEALTH_CLOAK, SuitAbility.SELF_REPAIR_II)
+    ),
+    IRON_MAN_2020(
+        "iron_man_2020", "Iron Man 2020 (Arno Stark)", "Marvel Comics (2020)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.SILVER_CENTURION, ReactorTier.QUANTUM,
+        List.of(ReactorMod.ARC_OVERDRIVE, ReactorMod.RAPID_CYCLER, ReactorMod.GAMMA_BATTERY),
+        List.of(SuitWeapon.VIBRANIUM_WAVE, SuitWeapon.SONIC_CANNON, SuitWeapon.PHOTON_CANNON, SuitWeapon.UNIBEAM, SuitWeapon.WRIST_LASER),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OVERCHARGE_LOOP, SuitAbility.SHOCK_AURA, SuitAbility.AUTO_TURRET, SuitAbility.ENERGY_SHIELD)
     );
 
     private final String id;
@@ -193,7 +214,7 @@ public enum SuitPreset {
     public SuitScale getScale() {
         return switch (this) {
             case HULKBUSTER, THORBUSTER -> SuitScale.HULKBUSTER;
-            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON, HEARTBREAKER -> SuitScale.HEAVY;
+            case MARK_I, WAR_MACHINE, WAR_MACHINE_MK1, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON, HEARTBREAKER, IRON_MAN_2020 -> SuitScale.HEAVY;
             default -> SuitScale.STANDARD;
         };
     }

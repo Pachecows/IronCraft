@@ -6,6 +6,26 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [6.2.0] - 2026-12-26 — "STARK INDUSTRIES 3D MASTERPIECE"
+### Added
+- **Full 3D Sculpted Models & HD Material Atlases for 72 More Items (112 Total Full-3D Items in Hand + Hotbar!):**
+  - **All 5 Arc Reactors (`arc_reactor_*`):** Sculpted 3D octagonal chest cores with 45° angled induction coils, gold copper bridges, and glowing multi-layered plasma crystal rings.
+  - **All 26 Reactor Upgrade Mods (`mod_*`):** Sculpted 3D holographic Stark microchips with gold edge-connector pins, metallic heat-spreaders, and color-coded glowing capacitors.
+  - **All 39 Suit Tech Modules (`tech_module_*`):** Sculpted 3D miniature Stark hardware pods with angled titanium clamps, dorsal antennas, and glowing holographic emitters.
+  - **3D Emergency Arc Battery Cell & Stark Orbital Supply Flare** with `gui_light: side` directional shading.
+- **Stark Orbital Supply Drop Flare (`stark_supply_flare`):**
+  - Right-click to call down a 3D orbital supply beam from the sky that deploys a **Stark Supply Crate** packed with Gold-Titanium, Vibranium, Arc Batteries, Stark Circuits, Reactor Mods, and a chance for Nanotech/Uru!
+- **3 New Iconic Movie & Comic Suits (25 Total Pre-Made Suits!):**
+  - **War Machine Mk.I (*Iron Man 2*):** Heavy ballistic gunmetal classic with Minigun, Tank Buster, Micro-Missiles, and Jericho Cluster Bomb.
+  - **Model 42 (*Black & Gold* — *Marvel NOW!*):** New sleek `BLACK_GOLD_NOW` obsidian & liquid-gold armor with Repulsor Shotgun, Plasma Cannon, Thermal Lance, and Quantum Phase.
+  - **Iron Man 2020 (*Arno Stark* — Marvel Comics):** Heavy silver-crimson overdrive suit with Vibranium Wave, Sonic Cannon, Photon Cannon, and Overcharge Loop.
+- **New J.A.R.V.I.S. Chat Voice Commands + 3 New Spoken Voice Clips (25 Total!):**
+  - `jarvis clean slate` / `jarvis self destruct`: Triggers *Iron Man 3*'s **Clean Slate Protocol**, obliterating nearby hostiles in golden orbital fireworks!
+  - `jarvis party`: Launches a neon **Stark Expo Laser & Firework Lightshow** around you!
+- **Enriched Legendary Stark Vault Loot:** Vault chests in Stark Towers, Orbital Vaults, and Boss Mega Citadels now also contain *Emergency Arc Battery Cells*, *Stark Orbital Supply Flares*, and a rare chance for the *3D Nanotech Energy Greatsword*.
+
+---
+
 ## [6.1.0] - 2026-12-26
 ### Changed
 - **Complete Sculpted 3D Redesign of All 40 Weapons (In-Hand + Hotbar/Inventory):**

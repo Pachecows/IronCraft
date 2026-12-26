@@ -528,6 +528,9 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case MARK_XLVI -> "Mark XLVI";
             case STARBOOST -> "Starboost";
             case HEARTBREAKER -> "Heartbrkr";
+            case WAR_MACHINE_MK1 -> "WarMach I";
+            case MODEL_42_BLACK_GOLD -> "Model 42";
+            case IRON_MAN_2020 -> "IM 2020";
         };
     }
 }

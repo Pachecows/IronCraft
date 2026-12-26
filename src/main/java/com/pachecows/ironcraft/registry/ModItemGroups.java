@@ -58,6 +58,7 @@ public class ModItemGroups {
                 entries.add(ModItems.SHIELD_CONTRACT);
                 entries.add(ModItems.STARK_NANO_SWORD);
                 entries.add(ModItems.ARC_BATTERY_CELL);
+                entries.add(ModItems.STARK_SUPPLY_FLARE);
                 entries.add(ModItems.IRON_MONGER_SUMMON);
                 entries.add(ModItems.ULTRON_PRIME_SUMMON);
                 entries.add(ModItems.WHIPLASH_SUMMON);
