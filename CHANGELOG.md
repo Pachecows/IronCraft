@@ -6,6 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.1.0] - 2026-12-26 — "241x241 RING-CITY VERONICA SPACESHIP"
+### Changed
+- **Rebuilt Walkable Veronica Orbital Space Station to Exact Ring-City Reference Architecture (`241×241` diameter × `133` blocks tall!):**
+  - **241×241 Outer Habitation Ring (`r = 100..120`)** separated from the inner city by an **Open Space Moat (`r = 74..100`)**.
+  - **24 Illuminated Radial Spoke Bridges** spanning the open void between the inner saucer and **24 sculpted sloped white-and-orange outer hangar superstructures**.
+  - **149×149 Inner Saucer City Core (`r = 0..74`)** packed with 4 concentric stepped tiers of sloped white/gray/orange sci-fi skyscrapers and dark recessed street canyons.
+  - **Broad Brutalist White & Orange Central Citadel Spire (`Y = 1..56`)** with glowing vertical energy channels and 4 corner antenna spires reaching `Y + 68`.
+  - **2 Crisp Tangentially-Oriented Floating Golden-Amber Orbital Beacon Rings** (`r = 40` at `Y+44` and `r = 114` at `Y+26`).
+  - **32-Block Ribbed Dark-Slate & Orange Underbelly** with 12 structural buttress ribs, **giant Red central thruster bell**, and **5 colossal glowing blue-cyan ion plasma cones** (up to 32 blocks long!).
+  - Increased `MegaBaseBuilder.BLOCKS_PER_TICK` to `3500` for rapid, smooth progressive assembly.
+
 ## [9.0.2] - 2026-12-26 — "FIXED-WORLD SHADED VERONICA SATELLITE"
 ### Fixed
 - **Veronica Orbital Satellite Fixed in World Space:** Anchored Veronica permanently at her launched world coordinates `(orbitX, orbitY, orbitZ)` in the Overworld instead of following the player or drifting across the sky.
