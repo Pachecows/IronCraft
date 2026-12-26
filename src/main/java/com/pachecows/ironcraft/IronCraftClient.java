@@ -74,6 +74,7 @@ public class IronCraftClient implements ClientModInitializer {
         BlockEntityRendererFactories.register(ModBlockEntities.STARK_HOLO_TABLE, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.GIANT_ARC_REACTOR, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.STARK_DEFENSE_TURRET, StarkMachineRenderer::new);
+        BlockEntityRendererFactories.register(ModBlockEntities.STARK_FORCEFIELD, StarkMachineRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.SENTRY_SUIT, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.IRON_MONGER, IronSuitEntityRenderer::new);
@@ -82,6 +83,7 @@ public class IronCraftClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CRIMSON_DYNAMO, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.TITANIUM_MAN, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.MANDARIN, IronSuitEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.INFINITE_ULTRON, IronSuitEntityRenderer::new);
 
         // Register 3D Modular Iron Man Armor Renderer
         ArmorRenderer.register(new IronSuitArmorRenderer(),

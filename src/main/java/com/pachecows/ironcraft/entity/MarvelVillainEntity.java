@@ -31,7 +31,8 @@ public class MarvelVillainEntity extends HostileEntity {
         WHIPLASH("WHIPLASH — Ivan Vanko", BossBar.Color.BLUE, 220.0, 12.0, 13.0, 0.31, 0x38BDF8, SuitWeapon.ARC_WHIP_LASH),
         CRIMSON_DYNAMO("CRIMSON DYNAMO — Soviet Mech", BossBar.Color.RED, 290.0, 16.0, 15.0, 0.27, 0xFACC15, SuitWeapon.EMP_PULSE),
         TITANIUM_MAN("TITANIUM MAN — Bullski", BossBar.Color.GREEN, 330.0, 18.0, 16.0, 0.26, 0x4ADE80, SuitWeapon.PLASMA_CANNON),
-        MANDARIN("THE MANDARIN — Ten Rings", BossBar.Color.PURPLE, 380.0, 15.0, 18.0, 0.34, 0xC084FC, SuitWeapon.TEN_RINGS_BEAM);
+        MANDARIN("THE MANDARIN — Ten Rings", BossBar.Color.PURPLE, 380.0, 15.0, 18.0, 0.34, 0xC084FC, SuitWeapon.TEN_RINGS_BEAM),
+        INFINITE_ULTRON("INFINITE ULTRON — Six Stones", BossBar.Color.YELLOW, 600.0, 26.0, 24.0, 0.36, 0xFACC15, SuitWeapon.BIFROST_BEAM);
 
         public final String title;
         public final BossBar.Color barColor;
@@ -111,6 +112,12 @@ public class MarvelVillainEntity extends HostileEntity {
                         target.setOnFireFor(4);
                         target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 2));
                     }
+                    case INFINITE_ULTRON -> {
+                        ModSounds.playOrbitalStrike(sw, end.x, end.y, end.z);
+                        SuitCombatHandler.broadcastVisual(sw, SuitWeapon.ORBITAL_STRIKE, end.add(0, 48, 0), end, 0xFACC15, 22);
+                        target.damage(sw, sw.getDamageSources().magic(), 22.0f);
+                        target.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 80, 1));
+                    }
                 }
                 attackCd = 44;
             }
@@ -151,6 +158,12 @@ public class MarvelVillainEntity extends HostileEntity {
                     this.dropStack(sw, new ItemStack(ModItems.MANDARIN_TEN_RINGS));
                     this.dropStack(sw, new ItemStack(ModItems.MOD_MAKLUAN_AMPLIFIER));
                     this.dropStack(sw, new ItemStack(ModItems.WEAPON_MODULES.get(SuitWeapon.TEN_RINGS_BEAM)));
+                }
+                case INFINITE_ULTRON -> {
+                    this.dropStack(sw, new ItemStack(ModItems.MOD_INFINITY_CELL));
+                    this.dropStack(sw, new ItemStack(ModItems.URU_INGOT, 6));
+                    this.dropStack(sw, new ItemStack(ModItems.NANOTECH_CLUSTER, 6));
+                    this.dropStack(sw, com.pachecows.ironcraft.suit.SuitHelper.createCapsule(com.pachecows.ironcraft.suit.SuitPreset.INFINITE_ULTRON));
                 }
             }
         }

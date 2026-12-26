@@ -61,6 +61,33 @@ public class JarvisChatHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
 
+        if (cmd.contains("profile")) {
+            if (suit == null) {
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Equip a suit first to switch Tactical Profiles.").formatted(Formatting.YELLOW), true);
+                return;
+            }
+            if (cmd.contains("2") || cmd.contains("stealth")) {
+                SuitHelper.setSuitData(player, new SuitData(suit.suitName(), suit.alloyId(), suit.paintId(), suit.scaleId(),
+                    suit.weaponIds(), suit.abilityIds(), suit.activeWeaponIndex(), true, false, true, suit.blockDestruction(),
+                    suit.customPrimaryRgb(), suit.customSecondaryRgb(), suit.customGlowRgb(), suit.suitXp(), SuitData.FLIGHT_NORMAL));
+                ServerPlayNetworking.send(player, new JarvisVoicePayload("stealth_on"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: PROFILE 2 [STEALTH RECON] ENGAGED!").formatted(Formatting.LIGHT_PURPLE), true);
+            } else if (cmd.contains("3") || cmd.contains("speed")) {
+                SuitHelper.setSuitData(player, new SuitData(suit.suitName(), suit.alloyId(), suit.paintId(), suit.scaleId(),
+                    suit.weaponIds(), suit.abilityIds(), suit.activeWeaponIndex(), true, false, false, suit.blockDestruction(),
+                    suit.customPrimaryRgb(), suit.customSecondaryRgb(), suit.customGlowRgb(), suit.suitXp(), SuitData.FLIGHT_SUPERSONIC));
+                ServerPlayNetworking.send(player, new JarvisVoicePayload("flight_supersonic"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: PROFILE 3 [SUPERSONIC SPEED] ENGAGED!").formatted(Formatting.AQUA), true);
+            } else {
+                SuitHelper.setSuitData(player, new SuitData(suit.suitName(), suit.alloyId(), suit.paintId(), suit.scaleId(),
+                    suit.weaponIds(), suit.abilityIds(), 0, true, true, false, suit.blockDestruction(),
+                    suit.customPrimaryRgb(), suit.customSecondaryRgb(), suit.customGlowRgb(), suit.suitXp(), SuitData.FLIGHT_FAST));
+                ServerPlayNetworking.send(player, new JarvisVoicePayload("shield_on"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: PROFILE 1 [ASSAULT COMBAT] ENGAGED!").formatted(Formatting.GOLD), true);
+            }
+            return;
+        }
+
         if (cmd.contains("war machine") || cmd.contains("rescue")) {
             SuitPreset allyPreset = cmd.contains("rescue") ? SuitPreset.RESCUE : SuitPreset.WAR_MACHINE;
             var ally = ModEntities.SENTRY_SUIT.create(world, SpawnReason.MOB_SUMMONED);

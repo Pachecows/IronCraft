@@ -150,6 +150,16 @@ public class ModBlocks {
         AbstractBlock.Settings.create().strength(4.5f, 10.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 12)
     );
 
+    public static final Block STARK_FORCEFIELD_GENERATOR = registerBlock("stark_forcefield_generator",
+        com.pachecows.ironcraft.block.StarkForcefieldBlock::new,
+        AbstractBlock.Settings.create().strength(5.0f, 12.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 15)
+    );
+
+    public static final Block STARK_QUANTUM_PAD = registerBlock("stark_quantum_pad",
+        com.pachecows.ironcraft.block.StarkQuantumPadBlock::new,
+        AbstractBlock.Settings.create().strength(4.5f, 10.0f).requiresTool().sounds(BlockSoundGroup.METAL).luminance(s -> 14)
+    );
+
     public static final Block PALLADIUM_ORE = registerBlock("palladium_ore",
         Block::new,
         AbstractBlock.Settings.create().strength(3.0f, 3.0f).requiresTool().sounds(BlockSoundGroup.STONE)

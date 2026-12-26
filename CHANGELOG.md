@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [5.1.0] - 2026-12-26
+### Added
+- **Stark Base Forcefield Dome Generator (`stark_forcefield_generator`):** Projects a 3D glowing cyan energy dome that repels and zaps hostile mobs within 16 blocks.
+- **Dynamic Animated Suit Finishes (`FX:` button in Stark Armor Station `DESIGN` tab):** Cycle live animated 3D armor glow shaders — *Arc Pulse*, *Vibranium Pulse*, *Molten Core*, and *Holographic Chroma*.
+- **Stark Quantum Teleportation Pads (`stark_quantum_pad`):** Place 2+ pads anywhere in your world; right-click any pad to beam instantaneously between locations in a 3D cyan quantum column.
+- **Secret Endgame Boss: Infinite Ultron (*What If...?*):** 600-HP Six-Stone cosmic boss (`infinite_ultron_summon`) with golden-violet 3D armor and orbital cosmic beams, dropping the *Synthetic Infinity Power Cell* and unlocking the **Infinite Ultron** pre-made suit (19 total presets!).
+- **Tactical Suit Profiles (`jarvis profile 1 / 2 / 3`):** Instant one-command preset switching between *Profile 1 (Assault Combat)*, *Profile 2 (Stealth Recon)*, and *Profile 3 (Supersonic Speed)*.
+
+---
+
 ## [5.0.0] - 2026-12-26
 ### Added
 - **Colossal Veronica Orbital Capital-Ship Satellite:** Upgraded Veronica in the sky to a massive 42-block white/slate/gold multi-deck orbital battleship carrier with armored hangar wings, elevated rear command bridge with cyan viewports, twin glowing ion thrusters, and underslung drop-pod bay.

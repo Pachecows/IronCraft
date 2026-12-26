@@ -23,6 +23,8 @@
     "ironcraft:stark_supercharger",
     "ironcraft:stark_holo_table",
     "ironcraft:giant_arc_reactor",
-    "ironcraft:stark_defense_turret"
+    "ironcraft:stark_defense_turret",
+    "ironcraft:stark_forcefield_generator",
+    "ironcraft:stark_quantum_pad"
   ]
 }

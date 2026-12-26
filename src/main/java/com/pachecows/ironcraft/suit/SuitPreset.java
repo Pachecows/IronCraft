@@ -131,6 +131,13 @@ public enum SuitPreset {
         List.of(ReactorMod.AEGIS_SHIELD_MATRIX, ReactorMod.BIO_SYNC_REGULATOR, ReactorMod.SUPERCONDUCTOR),
         List.of(SuitWeapon.REPULSOR, SuitWeapon.SONIC_DISRUPTOR, SuitWeapon.EMP_PULSE, SuitWeapon.GRAVITY_BEAM),
         List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.AEGIS_DOME, SuitAbility.REACTIVE_SHIELD, SuitAbility.NANO_MEDBAY, SuitAbility.LIFE_SUPPORT, SuitAbility.SONAR_PULSE)
+    ),
+    INFINITE_ULTRON(
+        "infinite_ultron", "Infinite Ultron (Six Stones)", "What If...? (2021)",
+        SuitAlloy.MYSTERIUM, SuitPaint.GODKILLER_URU, ReactorTier.QUANTUM,
+        List.of(ReactorMod.INFINITY_CELL, ReactorMod.COSMIC_CONDUIT, ReactorMod.RAPID_CYCLER, ReactorMod.NANO_BARRIER_CORE),
+        List.of(SuitWeapon.ANTIMATTER_NOVA, SuitWeapon.BIFROST_BEAM, SuitWeapon.PROTON_CANNON, SuitWeapon.ORBITAL_STRIKE, SuitWeapon.TEN_RINGS_BEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OMEGA_PROTOCOL, SuitAbility.GODBUSTER_OVERCLOCK, SuitAbility.PHOENIX_PROTOCOL, SuitAbility.AEGIS_DOME, SuitAbility.BLAST_IMMUNITY, SuitAbility.AUTO_TURRET, SuitAbility.TELEPORT_BLINK)
     );
 
     private final String id;
@@ -165,7 +172,7 @@ public enum SuitPreset {
     public SuitScale getScale() {
         return switch (this) {
             case HULKBUSTER, THORBUSTER -> SuitScale.HULKBUSTER;
-            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER -> SuitScale.HEAVY;
+            case MARK_I, WAR_MACHINE, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON -> SuitScale.HEAVY;
             default -> SuitScale.STANDARD;
         };
     }

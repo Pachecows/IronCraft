@@ -26,6 +26,7 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         public boolean isHoloTable;
         public boolean isGiantReactor;
         public boolean isTurret;
+        public boolean isForcefield;
     }
 
     public StarkMachineRenderer(BlockEntityRendererFactory.Context ctx) {}
@@ -65,6 +66,14 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
             state.isHoloTable = false;
             state.isGiantReactor = false;
             state.isTurret = true;
+            state.isForcefield = false;
+            state.formed = true;
+        } else if (bs.getBlock() instanceof com.pachecows.ironcraft.block.StarkForcefieldBlock) {
+            state.isVeronicaPad = false;
+            state.isHoloTable = false;
+            state.isGiantReactor = false;
+            state.isTurret = false;
+            state.isForcefield = true;
             state.formed = true;
         }
     }
@@ -80,7 +89,15 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         matrices.push();
         matrices.translate(0.5, 1.0, 0.5);
 
-        if (state.isGiantReactor) {
+        if (state.isForcefield) {
+            // --- STARK BASE FORCEFIELD DOME EMITTER ---
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin));
+            queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 0f, 12.0f, 4.0f, 0x38BDF8, full);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 12.0f, 14.0f, 18.0f, 0x22D3EE, full);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 24.0f, 25.5f, 12.0f, 0xE0F2FE, full);
+            });
+        } else if (state.isGiantReactor) {
             // --- GIANT STARK INDUSTRIES MAIN PLANT ARC REACTOR (IRON MAN 1) ---
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin * 0.7f));
             queue.submitCustom(matrices, IronSuitMesh.solidLayer(), (entry, vc) -> {

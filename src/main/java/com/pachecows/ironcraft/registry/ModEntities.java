@@ -44,6 +44,10 @@ public class ModEntities {
         EntityType.Builder.<MarvelVillainEntity>create((t, w) -> new MarvelVillainEntity(t, w, MarvelVillainEntity.VillainKind.MANDARIN), SpawnGroup.MONSTER)
             .dimensions(0.75f, 2.0f).makeFireImmune());
 
+    public static final EntityType<MarvelVillainEntity> INFINITE_ULTRON = register("infinite_ultron",
+        EntityType.Builder.<MarvelVillainEntity>create((t, w) -> new MarvelVillainEntity(t, w, MarvelVillainEntity.VillainKind.INFINITE_ULTRON), SpawnGroup.MONSTER)
+            .dimensions(1.1f, 2.6f).makeFireImmune());
+
     private static <T extends net.minecraft.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         RegistryKey<EntityType<?>> k = key(name);
         return Registry.register(Registries.ENTITY_TYPE, k, builder.build(k));
@@ -57,5 +61,6 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(CRIMSON_DYNAMO, MarvelVillainEntity.createAttributes(MarvelVillainEntity.VillainKind.CRIMSON_DYNAMO));
         FabricDefaultAttributeRegistry.register(TITANIUM_MAN, MarvelVillainEntity.createAttributes(MarvelVillainEntity.VillainKind.TITANIUM_MAN));
         FabricDefaultAttributeRegistry.register(MANDARIN, MarvelVillainEntity.createAttributes(MarvelVillainEntity.VillainKind.MANDARIN));
+        FabricDefaultAttributeRegistry.register(INFINITE_ULTRON, MarvelVillainEntity.createAttributes(MarvelVillainEntity.VillainKind.INFINITE_ULTRON));
     }
 }

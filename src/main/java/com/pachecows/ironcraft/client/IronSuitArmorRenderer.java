@@ -27,8 +27,8 @@ public class IronSuitArmorRenderer implements ArmorRenderer {
 
         int pri = suit.getPrimaryColor();
         int sec = suit.getSecondaryColor();
-        int glow = suit.customGlowRgb() >= 0 ? suit.getGlowColor()
-            : (reactor != null ? reactor.getTier().getGlowColor() : suit.getGlowColor());
+        int glow = SuitFinishManager.applyGlow(suit.customGlowRgb() >= 0 ? suit.getGlowColor()
+            : (reactor != null ? reactor.getTier().getGlowColor() : suit.getGlowColor()));
         int reactorTier = reactor != null ? reactor.getTier().getTier() : 1;
 
         switch (slot) {

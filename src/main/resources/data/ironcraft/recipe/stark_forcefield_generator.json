@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["VSV","CBC","VSV"],"key":{"V":"ironcraft:vibranium_ingot","S":"minecraft:shield","C":"ironcraft:stark_circuit","B":"minecraft:beacon"},"result":{"id":"ironcraft:stark_forcefield_generator","count":1}}

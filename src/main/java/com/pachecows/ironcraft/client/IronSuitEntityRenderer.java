@@ -55,6 +55,11 @@ public class IronSuitEntityRenderer<T extends PathAwareEntity> extends EntityRen
         List.of(SuitWeapon.TEN_RINGS_BEAM.getId()), List.of(),
         0, true, false, false, false, 0x065F46, 0xEAB308, 0xC084FC, 0);
 
+    private static final SuitData INFINITE_ULTRON_LOOK = new SuitData(
+        "Infinite Ultron", SuitAlloy.MYSTERIUM.getId(), SuitPaint.GODKILLER_URU.getId(), SuitScale.HEAVY.getId(),
+        List.of(SuitWeapon.BIFROST_BEAM.getId()), List.of(SuitAbility.FLIGHT.getId()),
+        0, true, false, false, false, 0xE2E8F0, 0xFACC15, 0xE879F9, 0);
+
     public static class SuitEntityState extends EntityRenderState {
         public SuitData suitData = SuitData.DEFAULT;
         public float bodyYaw = 0f;
@@ -94,6 +99,7 @@ public class IronSuitEntityRenderer<T extends PathAwareEntity> extends EntityRen
                 case CRIMSON_DYNAMO -> { state.suitData = DYNAMO_LOOK; state.scale = 1.38f; state.reactorTier = 3; }
                 case TITANIUM_MAN -> { state.suitData = TITANIUM_LOOK; state.scale = 1.48f; state.reactorTier = 3; }
                 case MANDARIN -> { state.suitData = MANDARIN_LOOK; state.scale = 1.04f; state.reactorTier = 5; }
+                case INFINITE_ULTRON -> { state.suitData = INFINITE_ULTRON_LOOK; state.scale = 1.38f; state.reactorTier = 5; }
             }
         }
     }

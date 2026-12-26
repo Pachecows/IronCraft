@@ -209,5 +209,11 @@
   "block.ironcraft.stark_defense_turret": "Stark Automated Laser Defense Turret",
   "item.ironcraft.stark_defense_turret": "Stark Automated Laser Defense Turret",
   "item.ironcraft.suit_blueprint_disk": "Stark CAD Blueprint Disk",
-  "item.ironcraft.shield_contract": "S.H.I.E.L.D. Bounty Mission Contract"
+  "item.ironcraft.shield_contract": "S.H.I.E.L.D. Bounty Mission Contract",
+  "block.ironcraft.stark_forcefield_generator": "Stark Base Forcefield Dome Generator",
+  "item.ironcraft.stark_forcefield_generator": "Stark Base Forcefield Dome Generator",
+  "block.ironcraft.stark_quantum_pad": "Stark Quantum Teleportation Pad",
+  "item.ironcraft.stark_quantum_pad": "Stark Quantum Teleportation Pad",
+  "item.ironcraft.infinite_ultron_summon": "Infinite Ultron Secret Boss Summon",
+  "entity.ironcraft.infinite_ultron": "Infinite Ultron (Six Stones)"
 }

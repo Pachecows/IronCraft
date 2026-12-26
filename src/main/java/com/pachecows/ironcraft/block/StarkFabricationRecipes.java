@@ -196,6 +196,12 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.IRON_INGOT, 2), new Ingredient(Items.BLUE_DYE, 1))));
         r.add(new Recipe("item_shield_contract", CAT_SUITS, "S.H.I.E.L.D. Bounty Contract", ModItems.SHIELD_CONTRACT, 1,
             List.of(new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.PAPER, 2), new Ingredient(Items.GOLD_INGOT, 2))));
+        r.add(new Recipe("block_forcefield", CAT_SUITS, "Stark Base Forcefield Generator", ModBlocks.STARK_FORCEFIELD_GENERATOR.asItem(), 1,
+            List.of(new Ingredient(ModItems.VIBRANIUM_INGOT, 4), new Ingredient(Items.BEACON, 1), new Ingredient(Items.SHIELD, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
+        r.add(new Recipe("block_quantum_pad", CAT_SUITS, "Stark Quantum Teleport Pad", ModBlocks.STARK_QUANTUM_PAD.asItem(), 2,
+            List.of(new Ingredient(ModItems.NANOTECH_CLUSTER, 2), new Ingredient(Items.ENDER_EYE, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4))));
+        r.add(new Recipe("boss_inf_ultron", CAT_SUITS, "Infinite Ultron Secret Boss Summon", ModItems.INFINITE_ULTRON_SUMMON, 1,
+            List.of(new Ingredient(ModItems.ULTRON_PRIME_SUMMON, 1), new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(Items.NETHER_STAR, 2))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,
             List.of(new Ingredient(Items.IRON_INGOT, 6), new Ingredient(ModItems.STARK_CIRCUIT, 1), new Ingredient(Items.YELLOW_DYE, 1))));
         r.add(new Recipe("mb_thruster_vent", CAT_SUITS, "Orbital Exhaust Vent (x4)", ModBlocks.ORBITAL_THRUSTER_VENT.asItem(), 4,

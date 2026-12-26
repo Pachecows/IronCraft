@@ -39,6 +39,8 @@ public class ModItemGroups {
                 entries.add(ModBlocks.STARK_HOLO_TABLE);
                 entries.add(ModBlocks.GIANT_ARC_REACTOR);
                 entries.add(ModBlocks.STARK_DEFENSE_TURRET);
+                entries.add(ModBlocks.STARK_FORCEFIELD_GENERATOR);
+                entries.add(ModBlocks.STARK_QUANTUM_PAD);
                 entries.add(ModBlocks.PALLADIUM_ORE);
                 entries.add(ModBlocks.DEEPSLATE_PALLADIUM_ORE);
                 entries.add(ModBlocks.VIBRANIUM_ORE);
@@ -59,6 +61,7 @@ public class ModItemGroups {
                 entries.add(ModItems.CRIMSON_DYNAMO_SUMMON);
                 entries.add(ModItems.TITANIUM_MAN_SUMMON);
                 entries.add(ModItems.MANDARIN_SUMMON);
+                entries.add(ModItems.INFINITE_ULTRON_SUMMON);
                 entries.add(ModItems.WHIPLASH_ARC_WHIP);
                 entries.add(ModItems.MANDARIN_TEN_RINGS);
                 entries.add(ModItems.TITANIUM_X_PLATING);

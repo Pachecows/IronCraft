@@ -46,6 +46,12 @@ public class ModBlockEntities {
         FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.STARK_DEFENSE_TURRET, pos, state), ModBlocks.STARK_DEFENSE_TURRET).build()
     );
 
+    public static final BlockEntityType<StarkMachineBlockEntity> STARK_FORCEFIELD = Registry.register(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.of(IronCraft.MOD_ID, "stark_forcefield_generator"),
+        FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.STARK_FORCEFIELD, pos, state), ModBlocks.STARK_FORCEFIELD_GENERATOR).build()
+    );
+
     public static void register() {
         // Static initializer registers block entities
     }

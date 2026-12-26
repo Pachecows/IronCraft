@@ -136,6 +136,8 @@ public class ModItems {
         s -> new BossSummonItem("Titanium Man", () -> ModEntities.TITANIUM_MAN, s.rarity(Rarity.EPIC)));
     public static final Item MANDARIN_SUMMON = register("mandarin_summon",
         s -> new BossSummonItem("The Mandarin (Ten Rings)", () -> ModEntities.MANDARIN, s.rarity(Rarity.EPIC)));
+    public static final Item INFINITE_ULTRON_SUMMON = register("infinite_ultron_summon",
+        s -> new BossSummonItem("Infinite Ultron (Six Stones)", () -> ModEntities.INFINITE_ULTRON, s.rarity(Rarity.EPIC)));
 
     // Custom Villain Drops & Usable Villain Weapons
     public static final Item WHIPLASH_ARC_WHIP = register("whiplash_arc_whip",
