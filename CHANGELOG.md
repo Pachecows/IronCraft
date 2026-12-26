@@ -6,6 +6,14 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [9.2.0] - 2026-12-26 — "ALL STRUCTURES MASSIVE & ARCHITECTURAL OVERHAUL"
+### Changed
+- **Stark Outposts → Monumental 45×45 Geodesic Stark Research Campuses (`queueStarkResearchCampus`):** Replaced small outposts with a 45×45 illuminated landing plaza, perimeter floodlight pylons, a 29×29 curved geodesic glass-and-quartz ribbed dome, dual symmetrical wing hangars, and rooftop comms spire.
+- **MCU Stark / Avengers Tower → 115-Block Monumental Skyscraper (`queueMegaStarkTower`):** Scaled up to a 41×41 Manhattan plaza with illuminated reflecting pools, sweeping diagonal white exoskeleton trusses, 7 Space/Shift Repulsor Elevator floors, a massive 21×17 cantilevered Iron Man landing deck with angled support struts, asymmetric penthouse, and twin 19-block spires reaching `Y + 115`.
+- **Tony Stark's Malibu Cliffside Estate (`queueMalibuMansion`):** Expanded to a 65×55 multi-wing estate featuring a sweeping 2-story curved glass rotunda, a cantilevered **West Infinity Pool Wing**, grand ocean takeoff balcony, and a massive 2-story underground **10-Bay Hall of Armor** garage.
+- **S.H.I.E.L.D. Sky-Helicarrier → 115×73 Avenger-Class Carrier (`queueMegaHelicarrier`):** Scaled up to 115 blocks long × 73 wingspan with dual angled flight runways, 2 parked Quinjet silhouettes on deck, hollow 8-block-deep hangar bay, 4 colossal 19-block VTOL turbine rotors, and an 18-block Command Bridge Island with 30m radar mast.
+- **Infinite Ultron Final Boss End Citadel (`queueUltronMegaCitadel`):** Scaled up to a colossal **91×91 × 78-block** fortress with 8 titanic 74-block Black/Red/Orange/Yellow wrench monoliths, massive obsidian-gold chains, 4 colossal 42-block hanging inverted-cone spires, and a 55-block-wide concentric arena.
+
 ## [9.1.0] - 2026-12-26 — "241x241 RING-CITY VERONICA SPACESHIP"
 ### Changed
 - **Rebuilt Walkable Veronica Orbital Space Station to Exact Ring-City Reference Architecture (`241×241` diameter × `133` blocks tall!):**

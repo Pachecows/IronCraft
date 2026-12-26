@@ -144,7 +144,7 @@ public class StarkStructureGenerator {
                 else if (landmark == 2) MegaBaseBuilder.queueMalibuMansion(task.world(), task.origin(), rng);
                 else MegaBaseBuilder.queueMegaHelicarrier(task.world(), task.origin().withY(152), rng);
             } else {
-                buildStructure(task.world(), task.origin(), task.rarity(), rng);
+                MegaBaseBuilder.queueStarkResearchCampus(task.world(), task.origin(), task.rarity(), rng);
             }
         });
     }

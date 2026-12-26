@@ -370,34 +370,51 @@ public class MegaBaseBuilder {
     }
 
     /**
-     * 3. COLOSSAL 60-BLOCK MCU STARK TOWER MEGA-SKYSCRAPER (~13,500+ blocks, 5 Elevator Floors!)
+     * 3. MONUMENTAL 115-BLOCK MCU AVENGERS / STARK TOWER SKYSCRAPER (41x41 Plaza, 7 Elevator Floors, 115m Tall!)
      */
     public static int queueMegaStarkTower(ServerWorld world, BlockPos origin, Random rng) {
-        List<BlockOp> ops = new ArrayList<>(15000);
+        List<BlockOp> ops = new ArrayList<>(48000);
         BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
         BlockState dark = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
         BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
         BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
+        BlockState slate = Blocks.POLISHED_DEEPSLATE.getDefaultState();
+        BlockState water = Blocks.WATER.getDefaultState();
+        BlockState sea = Blocks.SEA_LANTERN.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // Lower Broad Base & Mid Tower (Y = 0..32, chamfered radius 12 -> 10)
-        for (int dy = -1; dy <= 32; dy++) {
-            int rad = dy < 16 ? 12 : 10;
-            int maxOct = rad * 2 - 4;
+        // A. Grand 41x41 Manhattan Quartz & Slate Plaza with Twin Illuminated Reflecting Pools!
+        for (int dx = -20; dx <= 20; dx++) {
+            for (int dz = -20; dz <= 20; dz++) {
+                boolean rim = Math.abs(dx) == 20 || Math.abs(dz) == 20;
+                boolean pool = (Math.abs(dx) >= 13 && Math.abs(dx) <= 17 && Math.abs(dz) <= 10);
+                ops.add(new BlockOp(origin.add(dx, -2, dz), slate));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), pool ? sea : dark));
+                ops.add(new BlockOp(origin.add(dx, 0, dz), pool ? water : (rim ? slate : ((Math.abs(dx) <= 2 || Math.abs(dz) <= 2) ? quartz : floor))));
+            }
+        }
+
+        // B. Towering Sculpted Glass & Exoskeleton Main Skyscraper (Y = 1 .. 56, radius 16 -> 13)
+        for (int dy = 1; dy <= 56; dy++) {
+            int rad = dy < 20 ? 16 : (dy < 40 ? 14 : 12);
+            int maxOct = rad * 2 - 5;
+            boolean deckFloor = (dy == 14 || dy == 28 || dy == 42 || dy == 54);
             for (int dx = -rad; dx <= rad; dx++) {
                 for (int dz = -rad; dz <= rad; dz++) {
                     int man = Math.abs(dx) + Math.abs(dz);
                     if (man > maxOct) continue;
                     boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad || man == maxOct;
-                    if (dy <= 0 || dy == 10 || dy == 20 || dy == 32) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), dy == -1 ? dark : (edge ? dark : ((dx == 0 || dz == 0) ? light : floor))));
+                    if (deckFloor) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? quartz : ((dx == 0 || dz == 0) ? light : floor)));
                     } else if (edge) {
-                        boolean lobbyDoor = (dz == -rad && Math.abs(dx) <= 3 && dy <= 5);
+                        boolean lobbyDoor = (dz == -rad && Math.abs(dx) <= 4 && dy <= 7);
+                        // Sweeping diagonal white architectural exoskeleton trusses!
+                        boolean diagTruss = ((dx + dy) % 9 == 0 || (dz - dy) % 9 == 0);
                         if (lobbyDoor) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                         else if (dx == 0 || dz == 0) ops.add(new BlockOp(origin.add(dx, dy, dz), light));
-                        else if (Math.abs(dx) == rad && Math.abs(dz) == rad - 4) ops.add(new BlockOp(origin.add(dx, dy, dz), quartz));
+                        else if (diagTruss) ops.add(new BlockOp(origin.add(dx, dy, dz), quartz));
                         else ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
                     } else {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), air));
@@ -405,41 +422,55 @@ public class MegaBaseBuilder {
                 }
             }
         }
-        // Iconic Cantilevered Iron Man Landing Deck jutting out -Z at Y = 32!
-        for (int dx = -7; dx <= 7; dx++) {
-            for (int dz = -19; dz <= -10; dz++) {
-                boolean rim = Math.abs(dx) == 7 || dz == -19;
-                ops.add(new BlockOp(origin.add(dx, 32, dz), rim ? light : (dx == 0 ? quartz : floor)));
-                ops.add(new BlockOp(origin.add(dx, 31, dz), dark));
+
+        // C. Iconic Monumental Cantilevered Iron Man Landing Pad jutting out -Z at Y = 54 (21x17)!
+        for (int dx = -10; dx <= 10; dx++) {
+            for (int dz = -28; dz <= -11; dz++) {
+                double d = Math.hypot(dx, dz + 19);
+                boolean rim = Math.abs(dx) == 10 || dz == -28;
+                boolean arcCircle = Math.abs(d - 5.2) < 0.85;
+                ops.add(new BlockOp(origin.add(dx, 54, dz), rim ? quartz : (arcCircle ? light : (dx == 0 ? quartz : floor))));
+                ops.add(new BlockOp(origin.add(dx, 53, dz), dark));
+                if (Math.abs(dx) <= 7 && dz >= -25) ops.add(new BlockOp(origin.add(dx, 52, dz), slate));
             }
         }
-        // Asymmetric Upper Penthouse Spire (Y = 33..56, offset +Z like Avengers Tower!)
-        for (int dy = 33; dy <= 56; dy++) {
-            int rad = dy < 44 ? 8 : (dy < 52 ? 6 : 4);
+        // Angled structural support struts beneath the cantilevered deck
+        for (int step = 0; step <= 12; step++) {
+            ops.add(new BlockOp(origin.add(-6, 40 + step, -12 - step), quartz));
+            ops.add(new BlockOp(origin.add(6, 40 + step, -12 - step), quartz));
+        }
+
+        // D. Asymmetric Tapered Upper Penthouse Spire (Y = 55 .. 96, offset +Z like MCU Avengers Tower!)
+        for (int dy = 55; dy <= 96; dy++) {
+            int rad = dy < 68 ? 10 : (dy < 82 ? 8 : (dy < 91 ? 6 : 4));
+            boolean floorLvl = (dy == 68 || dy == 82 || dy == 96);
             for (int dx = -rad; dx <= rad; dx++) {
-                for (int dz = -rad + 3; dz <= rad + 3; dz++) {
-                    boolean edge = Math.abs(dx) == rad || dz == -rad + 3 || dz == rad + 3;
-                    if (dy == 44 || dy == 56) ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? dark : floor));
-                    else if (edge) ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0) ? light : (dy % 5 == 0 ? wall : glass)));
+                for (int dz = -rad + 4; dz <= rad + 4; dz++) {
+                    boolean edge = Math.abs(dx) == rad || dz == -rad + 4 || dz == rad + 4;
+                    if (floorLvl) ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? quartz : floor));
+                    else if (edge) ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0) ? light : (dy % 6 == 0 ? wall : glass)));
                     else ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                 }
             }
         }
-        // Rooftop Spire Antenna (Y = 57..66)
-        for (int sy = 57; sy <= 66; sy++) ops.add(new BlockOp(origin.add(0, sy, 3), sy == 66 ? light : Blocks.IRON_BARS.getDefaultState()));
+        // Twin Rooftop Needle Spires reaching Y = 115!
+        for (int sy = 97; sy <= 115; sy++) {
+            ops.add(new BlockOp(origin.add(-2, sy, 4), sy >= 113 ? light : (sy <= 104 ? quartz : Blocks.IRON_BARS.getDefaultState())));
+            ops.add(new BlockOp(origin.add(2, sy, 4), sy >= 113 ? light : (sy <= 104 ? quartz : Blocks.IRON_BARS.getDefaultState())));
+        }
 
-        // 5-Floor Working Stark Repulsor Elevators + DUM-E + Holo-Table + Giant Arc Reactor + Turrets + Boost Ring!
-        for (int ey : new int[]{0, 10, 20, 32, 44}) ops.add(new BlockOp(origin.add(4, ey, 4), ModBlocks.STARK_ELEVATOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-4, 1, 4), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        // 7-Floor Working Space/Shift Repulsor Elevators + Full Stark Command Suite!
+        for (int ey : new int[]{0, 14, 28, 42, 54, 68, 82}) ops.add(new BlockOp(origin.add(5, ey, 5), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-5, 1, 5), ModBlocks.STARK_DUME_BOT.getDefaultState()));
         ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 33, -14), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-6, 33, -18), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(6, 33, -18), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 36, -21), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 55, -19), ModBlocks.GIANT_ARC_REACTOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-8, 55, -26), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(8, 55, -26), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 58, -30), ModBlocks.STARK_BOOST_RING.getDefaultState()));
 
         Runnable finish = () -> {
-            for (int cx : new int[]{-3, 3}) {
-                BlockPos cp = origin.add(cx, 1, 7);
+            for (int cx : new int[]{-4, 4}) {
+                BlockPos cp = origin.add(cx, 1, 9);
                 world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
                 if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
             }
@@ -467,53 +498,53 @@ public class MegaBaseBuilder {
         BlockState glow = Blocks.SHROOMLIGHT.getDefaultState();
         BlockState gold = Blocks.GOLD_BLOCK.getDefaultState();
 
-        // A. Central Geometric Octagonal Arena Platform at Y = 0 (radius 18) + Concentric Black/Red/Orange/Yellow Rings!
-        for (int dx = -18; dx <= 18; dx++) {
-            for (int dz = -18; dz <= 18; dz++) {
+        // A. Central Geometric Octagonal Arena Platform at Y = 0 (radius 27, 55 blocks wide!) + Concentric Black/Red/Orange/Yellow Rings!
+        for (int dx = -27; dx <= 27; dx++) {
+            for (int dz = -27; dz <= 27; dz++) {
                 double d = Math.hypot(dx, dz);
-                if (d > 18.4) continue;
+                if (d > 27.4) continue;
                 BlockState top;
-                if (d < 3.5) top = glow;
-                else if (d < 5.0) top = yellow;
-                else if (d < 8.5) top = black;
-                else if (d < 10.0) top = orange;
-                else if (d < 14.5) top = darkRed;
-                else if (d < 16.2) top = red;
+                if (d < 4.5) top = glow;
+                else if (d < 7.0) top = yellow;
+                else if (d < 12.5) top = black;
+                else if (d < 15.0) top = orange;
+                else if (d < 21.0) top = darkRed;
+                else if (d < 23.5) top = red;
                 else top = obs;
                 ops.add(new BlockOp(origin.add(dx, 0, dz), top));
                 ops.add(new BlockOp(origin.add(dx, -1, dz), obs));
-                if (d <= 12.0) ops.add(new BlockOp(origin.add(dx, -2, dz), black));
+                if (d <= 18.0) ops.add(new BlockOp(origin.add(dx, -2, dz), black));
+                if (d <= 10.0) ops.add(new BlockOp(origin.add(dx, -3, dz), darkRed));
             }
         }
 
-        // B. 8 COLOSSAL ANGULAR "WRENCH" MONOLITH PILLARS in a grand circle (radius 24..30, height 46!)
+        // B. 8 TITANIC ANGULAR "WRENCH" MONOLITH PILLARS in a grand circle (radius 34..43, height 72!)
         for (int i = 0; i < 8; i++) {
             double ang = i * (Math.PI * 2.0 / 8.0);
             double cos = Math.cos(ang), sin = Math.sin(ang);
             double perpX = -sin, perpZ = cos;
 
-            for (int dy = -4; dy <= 44; dy++) {
-                // Iconic angular outward-bent wrench profile: base(22) -> flare out(28) -> vertical(28) -> angle back in(23)
+            for (int dy = -6; dy <= 68; dy++) {
                 double rCenter;
-                if (dy < 8) rCenter = 22.0;
-                else if (dy < 16) rCenter = 22.0 + ((dy - 8) / 8.0) * 6.5;
-                else if (dy < 34) rCenter = 28.5;
-                else rCenter = 28.5 - ((dy - 34) / 10.0) * 5.5;
+                if (dy < 12) rCenter = 34.0;
+                else if (dy < 26) rCenter = 34.0 + ((dy - 12) / 14.0) * 9.5;
+                else if (dy < 52) rCenter = 43.5;
+                else rCenter = 43.5 - ((dy - 52) / 16.0) * 8.5;
 
-                // Thick 5x3 framed monolith cross-section (black obsidian frame + red/orange/yellow glowing core!)
-                for (int w = -2; w <= 2; w++) {
-                    for (int t = -1; t <= 1; t++) {
+                // Massive 7x5 framed monolith cross-section (black obsidian frame + blazing red/orange/yellow core!)
+                for (int w = -3; w <= 3; w++) {
+                    for (int t = -2; t <= 2; t++) {
                         int bx = (int) Math.round(cos * (rCenter + t) + perpX * w);
                         int bz = (int) Math.round(sin * (rCenter + t) + perpZ * w);
-                        boolean frame = (Math.abs(w) == 2 || Math.abs(t) == 1 || dy == 44 || dy == -4);
+                        boolean frame = (Math.abs(w) == 3 || Math.abs(t) == 2 || dy == 68 || dy == -6);
+                        if (!frame && Math.abs(w) < 2 && Math.abs(t) < 1) continue; // Hollow core for speed
                         BlockState mat;
                         if (frame) {
-                            mat = (dy % 10 == 0 && Math.abs(w) == 2) ? gold : ((dy % 2 == 0) ? black : obs);
+                            mat = (dy % 12 == 0 && Math.abs(w) == 3) ? gold : ((dy % 2 == 0) ? black : obs);
                         } else {
-                            // Inner blazing Red -> Orange -> Yellow gradient!
-                            if (dy >= 34) mat = yellow;
-                            else if (dy >= 20) mat = (w == 0 ? glow : orange);
-                            else mat = (w == 0 ? orange : red);
+                            if (dy >= 50) mat = yellow;
+                            else if (dy >= 28) mat = (Math.abs(w) <= 1 ? glow : orange);
+                            else mat = (Math.abs(w) <= 1 ? orange : red);
                         }
                         ops.add(new BlockOp(origin.add(bx, dy, bz), mat));
                     }
@@ -521,35 +552,37 @@ public class MegaBaseBuilder {
             }
 
             // Massive Diagonal Obsidian-and-Gold Chains suspending the 4 central hanging cones from the monolith tops!
-            double startR = 23.0, endR = 9.0;
-            for (int step = 0; step <= 18; step++) {
-                double f = step / 18.0;
+            double startR = 35.0, endR = 13.0;
+            for (int step = 0; step <= 26; step++) {
+                double f = step / 26.0;
                 double cr = startR + (endR - startR) * f;
-                double sag = Math.sin(f * Math.PI) * 3.8;
+                double sag = Math.sin(f * Math.PI) * 5.5;
                 int cx = (int) Math.round(cos * cr);
                 int cz = (int) Math.round(sin * cr);
-                int cy = (int) Math.round(41.0 - f * 4.0 - sag);
+                int cy = (int) Math.round(64.0 - f * 6.0 - sag);
                 ops.add(new BlockOp(origin.add(cx, cy, cz), step % 3 == 0 ? gold : obs));
                 ops.add(new BlockOp(origin.add(cx, cy - 1, cz), black));
+                ops.add(new BlockOp(origin.add(cx, cy + 1, cz), step % 4 == 0 ? orange : obs));
             }
         }
 
-        // C. 4 COLOSSAL HANGING INVERTED-CONE / STALACTITE TOWERS suspended above the arena (Y = 16..42!)
-        int[][] cones = {{-7, -7}, {7, -7}, {-7, 7}, {7, 7}};
+        // C. 4 COLOSSAL HANGING INVERTED-CONE / STALACTITE TOWERS suspended above the arena (Y = 22..64!)
+        int[][] cones = {{-11, -11}, {11, -11}, {-11, 11}, {11, 11}};
         for (int[] c : cones) {
-            for (int dy = 16; dy <= 42; dy++) {
-                double f = (dy - 16) / 26.0; // 0 at sharp bottom point, 1 at wide ringed top!
-                double rad = 0.6 + f * 4.6;
+            for (int dy = 22; dy <= 64; dy++) {
+                double f = (dy - 22) / 42.0;
+                double rad = 0.8 + f * 6.8;
                 int ir = (int) Math.ceil(rad);
                 for (int ox = -ir; ox <= ir; ox++) {
                     for (int oz = -ir; oz <= ir; oz++) {
                         double d = Math.hypot(ox, oz);
                         if (d > rad) continue;
-                        boolean rim = d >= rad - 1.1;
+                        boolean rim = d >= rad - 1.3;
+                        if (!rim && dy < 60 && dy > 26) continue;
                         BlockState m;
-                        if (dy >= 39) m = (dy == 40 ? yellow : (rim ? gold : black));
-                        else if (dy % 5 == 0 && rim) m = orange;
-                        else if (dy <= 22) m = (rim ? red : glow);
+                        if (dy >= 59) m = (dy == 61 ? yellow : (rim ? gold : black));
+                        else if (dy % 6 == 0 && rim) m = orange;
+                        else if (dy <= 30) m = (rim ? red : glow);
                         else m = rim ? ((ox + oz) % 2 == 0 ? black : darkRed) : obs;
                         ops.add(new BlockOp(origin.add(c[0] + ox, dy, c[1] + oz), m));
                     }
@@ -599,76 +632,76 @@ public class MegaBaseBuilder {
         BlockState light = Blocks.SEA_LANTERN.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // A. 69-Block Long Tapered Naval Flight Deck (dz = -34..+34) + Hollow Lower Hangar Bay + 6-Layer Armored Keel!
-        for (int dz = -34; dz <= 34; dz++) {
+        // A. 115-Block Long Avenger-Class Dual-Runway Naval Flight Deck (dz = -57..+57) + Hollow 2-Deck Hangar Bay!
+        for (int dz = -57; dz <= 57; dz++) {
             int halfW;
-            if (dz < -24) halfW = Math.max(4, 12 - (-24 - dz));         // Pointed forward bow
-            else if (dz > 26) halfW = Math.max(6, 12 - (dz - 26));      // Tapered stern
-            else halfW = 12;                                            // Broad 25-block-wide mid-deck!
+            if (dz < -40) halfW = Math.max(5, 18 - (-40 - dz));
+            else if (dz > 44) halfW = Math.max(8, 18 - (dz - 44));
+            else halfW = 18; // Broad 37-block-wide flight deck!
 
             for (int dx = -halfW; dx <= halfW; dx++) {
-                boolean rim = (Math.abs(dx) == halfW || Math.abs(dz) == 34);
-                boolean centerline = (dx == 0 && Math.abs(dz) <= 28);
-                boolean sideStripe = (Math.abs(dx) == halfW - 1 && Math.abs(dz) <= 26);
+                boolean rim = (Math.abs(dx) == halfW || Math.abs(dz) == 57);
+                boolean mainCenter = (dx == 2 && Math.abs(dz) <= 48);
+                boolean angledRunway = (Math.abs((dx + 7) - (dz * 0.14)) < 0.7 && dz >= -38 && dz <= 32);
+                boolean sideStripe = (Math.abs(dx) == halfW - 1 && Math.abs(dz) <= 45);
 
-                // Main Flight Deck (Y = 0)
-                BlockState deckMat = rim ? hullLight : (centerline ? (dz % 4 == 0 ? white : yellow) : (sideStripe ? yellow : asphalt));
+                BlockState deckMat = rim ? hullLight
+                    : (mainCenter || angledRunway ? (dz % 4 == 0 ? white : yellow) : (sideStripe ? yellow : asphalt));
                 ops.add(new BlockOp(origin.add(dx, 0, dz), deckMat));
-                if (rim && dz % 4 == 0) ops.add(new BlockOp(origin.add(dx, 1, dz), bars));
+                if (rim && dz % 5 == 0) ops.add(new BlockOp(origin.add(dx, 1, dz), bars));
 
-                // Lower Hangar Bay Interior (Y = -5..-1) + Armored Hull Sides
-                for (int dy = -5; dy <= -1; dy++) {
-                    int layerW = Math.max(2, halfW - (dy == -5 ? 2 : (dy == -4 ? 1 : 0)));
+                // Hollow 8-Block Deep Lower Hangar Bay (Y = -8..-1) + Armored Hull Sides
+                for (int dy = -8; dy <= -1; dy++) {
+                    int layerW = Math.max(3, halfW - (dy <= -7 ? 3 : (dy <= -5 ? 2 : 0)));
                     if (Math.abs(dx) > layerW) continue;
-                    boolean sideWall = (Math.abs(dx) == layerW || Math.abs(dz) >= 32);
-                    if (dy == -5) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0 && dz % 6 == 0) ? light : keel));
+                    boolean sideWall = (Math.abs(dx) == layerW || Math.abs(dz) >= 54);
+                    if (dy == -8) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), (dx == 0 && dz % 8 == 0) ? light : keel));
                     } else if (sideWall) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), dy == -2 ? hullLight : hull));
-                    } else if (Math.abs(dz) <= 22) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), air)); // Walkable Lower Hangar Bay!
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), dy == -3 ? hullLight : hull));
+                    } else if (Math.abs(dz) <= 38) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                     } else {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), keel));
                     }
                 }
-                // Deep Underbelly V-Keel (Y = -7..-6)
-                int keelW = Math.max(1, halfW - 5);
-                if (Math.abs(dx) <= keelW && Math.abs(dz) <= 26) {
-                    ops.add(new BlockOp(origin.add(dx, -6, dz), keel));
-                    if (Math.abs(dx) <= Math.max(1, keelW - 3)) {
-                        ops.add(new BlockOp(origin.add(dx, -7, dz), (dx == 0 && dz % 8 == 0) ? light : keel));
+                // Deep Underbelly Armored V-Keel (Y = -10..-9)
+                int keelW = Math.max(2, halfW - 7);
+                if (Math.abs(dx) <= keelW && Math.abs(dz) <= 44) {
+                    ops.add(new BlockOp(origin.add(dx, -9, dz), keel));
+                    if (Math.abs(dx) <= Math.max(1, keelW - 4)) {
+                        ops.add(new BlockOp(origin.add(dx, -10, dz), (dx == 0 && dz % 10 == 0) ? light : keel));
                     }
                 }
             }
         }
 
-        // B. 4 MASSIVE Outrigger VTOL Turbine Nacelles (radius 6 each, spanning 45 blocks wide!)
-        int[][] turbines = {{-17, -14}, {17, -14}, {-17, 14}, {17, 14}};
+        // B. 4 COLOSSAL 19-Block-Wide Outrigger VTOL Turbine Nacelles (spanning 73 blocks wide!)
+        int[][] turbines = {{-27, -22}, {27, -22}, {-27, 22}, {27, 22}};
         for (int[] t : turbines) {
-            // Heavy armored strut arm connecting turbine to main hull
             int dir = t[0] > 0 ? 1 : -1;
-            for (int sx = 10; sx <= 14; sx++) {
-                for (int oz = -2; oz <= 2; oz++) {
-                    for (int sy = -3; sy <= -1; sy++) {
+            for (int sx = 16; sx <= 22; sx++) {
+                for (int oz = -3; oz <= 3; oz++) {
+                    for (int sy = -4; sy <= -1; sy++) {
                         ops.add(new BlockOp(origin.add(dir * sx, sy, t[1] + oz), sy == -1 ? hullLight : keel));
                     }
                 }
             }
-            // Circular Turbine Shroud + Spinning Rotor Blades + Blue Thrust Glow
-            for (int ox = -6; ox <= 6; ox++) {
-                for (int oz = -6; oz <= 6; oz++) {
+            for (int ox = -9; ox <= 9; ox++) {
+                for (int oz = -9; oz <= 9; oz++) {
                     double d = Math.hypot(ox, oz);
-                    if (d > 6.4) continue;
-                    boolean ring = d >= 4.6;
-                    boolean hub = d <= 1.6;
+                    if (d > 9.4) continue;
+                    boolean ring = d >= 7.0;
+                    boolean hub = d <= 2.2;
                     boolean blade = (ox == 0 || oz == 0 || Math.abs(ox) == Math.abs(oz)) && !ring && !hub;
                     if (ring) {
-                        ops.add(new BlockOp(origin.add(t[0] + ox, 0, t[1] + oz), hullLight));
-                        ops.add(new BlockOp(origin.add(t[0] + ox, -1, t[1] + oz), hull));
+                        ops.add(new BlockOp(origin.add(t[0] + ox, 1, t[1] + oz), hullLight));
+                        ops.add(new BlockOp(origin.add(t[0] + ox, 0, t[1] + oz), hull));
+                        ops.add(new BlockOp(origin.add(t[0] + ox, -1, t[1] + oz), keel));
                         ops.add(new BlockOp(origin.add(t[0] + ox, -2, t[1] + oz), keel));
                     } else if (hub) {
-                        ops.add(new BlockOp(origin.add(t[0] + ox, -1, t[1] + oz), iron));
-                        ops.add(new BlockOp(origin.add(t[0] + ox, -2, t[1] + oz), light));
+                        ops.add(new BlockOp(origin.add(t[0] + ox, 0, t[1] + oz), iron));
+                        ops.add(new BlockOp(origin.add(t[0] + ox, -1, t[1] + oz), light));
                     } else if (blade) {
                         ops.add(new BlockOp(origin.add(t[0] + ox, -1, t[1] + oz), bars));
                     } else {
@@ -679,16 +712,16 @@ public class MegaBaseBuilder {
             }
         }
 
-        // C. Starboard Multi-Story Armored Command Bridge Island Tower (X = +7..+12, Z = -6..+10, Y = 1..12)
-        for (int dy = 1; dy <= 12; dy++) {
-            for (int dx = 7; dx <= 12; dx++) {
-                for (int dz = -6; dz <= 10; dz++) {
-                    boolean edge = (dx == 7 || dx == 12 || dz == -6 || dz == 10);
-                    if (dy == 6 || dy == 12) {
+        // C. Towering Starboard Armored Command Bridge Island (X = +10..+17, Z = -12..+16, Y = 1..18) + Radar Mast to Y = 30!
+        for (int dy = 1; dy <= 18; dy++) {
+            for (int dx = 10; dx <= 17; dx++) {
+                for (int dz = -12; dz <= 16; dz++) {
+                    boolean edge = (dx == 10 || dx == 17 || dz == -12 || dz == 16);
+                    if (dy == 6 || dy == 12 || dy == 18) {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), edge ? hullLight : keel));
                     } else if (edge) {
-                        boolean bridgeWin = (dy >= 8 && dy <= 10);
-                        boolean door = (dx == 7 && Math.abs(dz - 2) <= 1 && dy <= 3);
+                        boolean bridgeWin = (dy >= 14 && dy <= 16) || (dy >= 8 && dy <= 10);
+                        boolean door = (dx == 10 && Math.abs(dz - 2) <= 2 && dy <= 4);
                         if (door) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                         else if (bridgeWin) ops.add(new BlockOp(origin.add(dx, dy, dz), glass));
                         else ops.add(new BlockOp(origin.add(dx, dy, dz), dy % 4 == 0 ? hullLight : hull));
@@ -698,26 +731,33 @@ public class MegaBaseBuilder {
                 }
             }
         }
-        // Radar Mast & Comms Array on Bridge Roof
-        for (int sy = 13; sy <= 20; sy++) {
-            ops.add(new BlockOp(origin.add(9, sy, 2), sy == 20 ? light : bars));
-            if (sy == 17) {
-                for (int rx = 7; rx <= 11; rx++) ops.add(new BlockOp(origin.add(rx, sy, 2), bars));
+        for (int sy = 19; sy <= 30; sy++) {
+            ops.add(new BlockOp(origin.add(13, sy, 2), sy == 30 ? light : bars));
+            if (sy == 24 || sy == 27) {
+                for (int rx = 10; rx <= 16; rx++) ops.add(new BlockOp(origin.add(rx, sy, 2), bars));
             }
         }
 
-        // D. Deck Defense Turrets, Elevators (Flight Deck <-> Hangar Bay <-> Bridge), Holo-Table & DUM-E!
-        ops.add(new BlockOp(origin.add(-9, 1, -24), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(9, 1, -24), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-9, 1, 24), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(9, 1, 24), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
-        ops.add(new BlockOp(origin.add(9, -5, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(9, 0, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(9, 6, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, -4, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-3, -4, 0), ModBlocks.STARK_DUME_BOT.getDefaultState()));
-        ops.add(new BlockOp(origin.add(3, -4, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 3, -32), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+        // D. 2 Parked S.H.I.E.L.D. Quinjet Silhouettes on the Flight Deck!
+        for (int qz : new int[]{-28, 22}) {
+            for (int qx = -12; qx <= -6; qx++) ops.add(new BlockOp(origin.add(qx, 1, qz), keel));
+            for (int qdz = -4; qdz <= 3; qdz++) ops.add(new BlockOp(origin.add(-9, 1, qz + qdz), qdz <= -2 ? glass : hull));
+            ops.add(new BlockOp(origin.add(-9, 2, qz), hullLight));
+        }
+
+        // E. Deck Defense Turrets, Multi-Deck Elevators (Hangar <-> Deck <-> Bridge), Holo-Table & DUM-E!
+        ops.add(new BlockOp(origin.add(-14, 1, -42), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(14, 1, -42), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-14, 1, 42), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(14, 1, 42), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState()));
+        ops.add(new BlockOp(origin.add(13, -8, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(13, 0, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(13, 6, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(13, 12, 2), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, -7, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-4, -7, 0), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(4, -7, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(2, 4, -54), ModBlocks.STARK_BOOST_RING.getDefaultState()));
 
         Runnable finish = () -> {
             for (int cx : new int[]{-4, 4}) {
@@ -732,10 +772,13 @@ public class MegaBaseBuilder {
     }
 
     /**
-     * 6. TONY STARK'S MALIBU CLIFFSIDE MANSION & UNDERGROUND 7-BAY HALL OF ARMOR (~11,500+ blocks!)
+     * 6. TONY STARK'S MASSIVE 65x55 MULTI-WING MALIBU CLIFFSIDE ESTATE & 10-BAY HALL OF ARMOR!
+     * - 2-Story Underground Cliffside Workshop Garage (r=23) with ocean-facing panoramic glass & 10 Armor Stands
+     * - Sweeping 2-Story Curved White & Panoramic-Glass Rotunda + Warm Dark-Oak Ceilings
+     * - West Illuminated Infinity Pool Terrace + East Cantilevered Iron Man Takeoff Deck
      */
     public static int queueMalibuMansion(ServerWorld world, BlockPos origin, Random rng) {
-        List<BlockOp> ops = new ArrayList<>(13000);
+        List<BlockOp> ops = new ArrayList<>(38000);
         BlockState white = Blocks.WHITE_CONCRETE.getDefaultState();
         BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
         BlockState wood = Blocks.DARK_OAK_PLANKS.getDefaultState();
@@ -743,68 +786,202 @@ public class MegaBaseBuilder {
         BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
         BlockState dark = Blocks.POLISHED_DEEPSLATE.getDefaultState();
         BlockState light = Blocks.SEA_LANTERN.getDefaultState();
+        BlockState water = Blocks.WATER.getDefaultState();
         BlockState air = Blocks.AIR.getDefaultState();
 
-        // A. Underground Glass-Walled Malibu Workshop Garage (Y = -8 .. -1, radius 16)
-        for (int dy = -8; dy <= -1; dy++) {
-            for (int dx = -16; dx <= 16; dx++) {
-                for (int dz = -14; dz <= 14; dz++) {
-                    if (Math.hypot(dx * 0.9, dz) > 15.5) continue;
-                    boolean rim = Math.hypot(dx * 0.9, dz) >= 14.3;
-                    if (dy == -8) ops.add(new BlockOp(origin.add(dx, dy, dz), (dx % 4 == 0 && dz % 4 == 0) ? light : floor));
-                    else if (rim) ops.add(new BlockOp(origin.add(dx, dy, dz), (dz < -8 && dy >= -6 && dy <= -2) ? glass : dark));
+        // A. Massive 2-Story Underground Cliffside Garage & Hall of Armor (Y = -11 .. -1, radius 23!)
+        for (int dy = -11; dy <= -1; dy++) {
+            for (int dx = -24; dx <= 24; dx++) {
+                for (int dz = -20; dz <= 20; dz++) {
+                    double d = Math.hypot(dx * 0.88, dz);
+                    if (d > 22.0) continue;
+                    boolean rim = d >= 20.6;
+                    if (dy == -11) ops.add(new BlockOp(origin.add(dx, dy, dz), (dx % 5 == 0 && dz % 5 == 0) ? light : floor));
+                    else if (rim) ops.add(new BlockOp(origin.add(dx, dy, dz), (dz < -10 && dy >= -9 && dy <= -2) ? glass : dark));
                     else ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                 }
             }
         }
-        // B. Iconic Curved White & Glass Malibu Mansion Upper Floors (Y = 0 .. 12)
-        for (int dy = 0; dy <= 12; dy++) {
-            int rad = dy <= 6 ? 15 : 11;
+        // B. Sweeping Curved White & Panoramic-Glass Malibu Rotunda (Y = 0 .. 16, r = 21 -> 15)
+        for (int dy = 0; dy <= 16; dy++) {
+            int rad = dy <= 8 ? 21 : 15;
             for (int dx = -rad; dx <= rad; dx++) {
                 for (int dz = -rad; dz <= rad; dz++) {
-                    double d = Math.hypot(dx * 0.85, dz);
+                    double d = Math.hypot(dx * 0.84, dz);
                     if (d > rad + 0.3) continue;
-                    boolean rim = d >= rad - 0.9;
-                    if (dy == 0 || dy == 6 || dy == 12) {
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), rim ? white : (dy == 12 ? quartz : wood)));
+                    boolean rim = d >= rad - 1.0;
+                    if (dy == 0 || dy == 8 || dy == 16) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), rim ? white : (dy == 16 ? quartz : wood)));
                     } else if (rim) {
-                        boolean panoramic = (dy >= 2 && dy <= 5) || (dy >= 8 && dy <= 11);
-                        ops.add(new BlockOp(origin.add(dx, dy, dz), (panoramic && Math.abs(dx) % 5 != 0) ? glass : white));
+                        boolean panoramic = (dy >= 2 && dy <= 7) || (dy >= 10 && dy <= 15);
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), (panoramic && Math.abs(dx) % 6 != 0) ? glass : white));
                     } else {
                         ops.add(new BlockOp(origin.add(dx, dy, dz), air));
                     }
                 }
             }
         }
-        // Cantilevered Ocean-View Takeoff Balcony (-Z at Y = 0)
-        for (int dx = -8; dx <= 8; dx++) {
-            for (int dz = -22; dz <= -14; dz++) {
-                boolean edge = Math.abs(dx) == 8 || dz == -22;
-                ops.add(new BlockOp(origin.add(dx, 0, dz), edge ? light : quartz));
+        // C. West Cantilevered Infinity Pool Wing (-X = -32..-18, Z = -10..10, Y = -1..0)!
+        for (int dx = -32; dx <= -18; dx++) {
+            for (int dz = -10; dz <= 10; dz++) {
+                boolean rim = (dx == -32 || Math.abs(dz) == 10);
+                boolean pool = (dx >= -30 && dx <= -21 && Math.abs(dz) <= 7);
+                ops.add(new BlockOp(origin.add(dx, -2, dz), dark));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), pool ? ((dx + dz) % 4 == 0 ? light : quartz) : white));
+                ops.add(new BlockOp(origin.add(dx, 0, dz), pool ? water : (rim ? white : quartz)));
             }
         }
-        // Underground Garage Equipment: 7-Bay Hall of Armor, DUM-E, Holo-Table, Fabrication Table, Elevators!
-        for (int ey : new int[]{-8, 0, 6, 12}) ops.add(new BlockOp(origin.add(5, ey, 5), ModBlocks.STARK_ELEVATOR.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, -7, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-4, -7, 2), ModBlocks.STARK_DUME_BOT.getDefaultState()));
-        ops.add(new BlockOp(origin.add(4, -7, -2), ModBlocks.STARK_FABRICATION_TABLE.getDefaultState()));
-        ops.add(new BlockOp(origin.add(-4, -7, -2), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, -7, -5), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
-        ops.add(new BlockOp(origin.add(0, 2, -23), ModBlocks.STARK_BOOST_RING.getDefaultState()));
+        // D. Grand Ocean-View Cantilevered Takeoff Terrace (-Z = -30..-18, X = -12..12)
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -30; dz <= -18; dz++) {
+                boolean edge = Math.abs(dx) == 12 || dz == -30;
+                ops.add(new BlockOp(origin.add(dx, 0, dz), edge ? light : quartz));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), dark));
+            }
+        }
+
+        // Underground Garage Equipment: 10-Bay Hall of Armor, DUM-E, Holo-Table, Fabrication Table, Elevators!
+        for (int ey : new int[]{-11, 0, 8, 16}) ops.add(new BlockOp(origin.add(7, ey, 6), ModBlocks.STARK_ELEVATOR.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, -10, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-5, -10, 3), ModBlocks.STARK_DUME_BOT.getDefaultState()));
+        ops.add(new BlockOp(origin.add(5, -10, -3), ModBlocks.STARK_FABRICATION_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-5, -10, -3), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, -10, -6), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+        ops.add(new BlockOp(origin.add(0, 2, -31), ModBlocks.STARK_BOOST_RING.getDefaultState()));
 
         Runnable finish = () -> {
-            SuitPreset[] hallSuits = {SuitPreset.MARK_I, SuitPreset.MARK_III, SuitPreset.MARK_IV, SuitPreset.MARK_V, SuitPreset.MARK_VII, SuitPreset.MARK_XLII, SuitPreset.STARBOOST};
-            for (int i = 0; i < 7; i++) {
-                BlockPos sp = origin.add(-9 + i * 3, -7, 9);
+            SuitPreset[] hallSuits = {
+                SuitPreset.MARK_I, SuitPreset.MARK_III, SuitPreset.MARK_IV, SuitPreset.MARK_V, SuitPreset.MARK_VII,
+                SuitPreset.MARK_XLII, SuitPreset.STARBOOST, SuitPreset.HEARTBREAKER, SuitPreset.SILVER_CENTURION, SuitPreset.MARK_LXXXV
+            };
+            for (int i = 0; i < 10; i++) {
+                BlockPos sp = origin.add(-14 + i * 3, -10, 12);
                 world.setBlockState(sp, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
                 if (world.getBlockEntity(sp) instanceof StarkArmorStandBlockEntity stand) {
                     ItemStack[] pieces = SuitHelper.createPresetSuit(hallSuits[i]);
-                    stand.setPiece(0, pieces[0]); // Prototype helmet display for balanced survival
+                    stand.setPiece(0, pieces[0]);
                 }
             }
-            BlockPos cp = origin.add(0, -7, 6);
-            world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
-            if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            for (int cx : new int[]{-4, 4}) {
+                BlockPos cp = origin.add(cx, -10, 8);
+                world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+                if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            }
+        };
+
+        JOBS.add(new ActiveJob(world, ops, finish));
+        return ops.size();
+    }
+
+    /**
+     * 9. MONUMENTAL 45x45 STARK RESEARCH CAMPUS & GEODESIC HANGAR DOME (Replaces small outposts!)
+     * - 45x45 Illuminated Landing Plaza with cyan runway arrows & perimeter floodlight pylons
+     * - 29x29 Geodesic Glass & White-Quartz Ribbed Dome (18m tall) + Dual Side Wing Labs + Rooftop Comms Array
+     */
+    public static int queueStarkResearchCampus(ServerWorld world, BlockPos origin, int rarity, Random rng) {
+        List<BlockOp> ops = new ArrayList<>(22000);
+        BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState dark = ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        BlockState quartz = Blocks.SMOOTH_QUARTZ.getDefaultState();
+        BlockState slate = Blocks.POLISHED_DEEPSLATE.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        // A. 45x45 Illuminated Landing Plaza & Floodlight Perimeter
+        int pR = 22;
+        for (int dx = -pR; dx <= pR; dx++) {
+            for (int dz = -pR; dz <= pR; dz++) {
+                boolean rim = Math.abs(dx) == pR || Math.abs(dz) == pR;
+                boolean runway = (Math.abs(dx) <= 2 || Math.abs(dz) <= 2);
+                ops.add(new BlockOp(origin.add(dx, -2, dz), slate));
+                ops.add(new BlockOp(origin.add(dx, -1, dz), dark));
+                ops.add(new BlockOp(origin.add(dx, 0, dz), rim ? slate : (runway ? ((dx + dz) % 4 == 0 ? light : quartz) : floor)));
+                if (rim && (dx + dz) % 11 == 0) {
+                    for (int py = 1; py <= 6; py++) ops.add(new BlockOp(origin.add(dx, py, dz), py == 6 ? light : dark));
+                }
+            }
+        }
+
+        // B. 29x29 Geodesic Glass & White-Quartz Ribbed Main Dome (r = 14, height = 18)
+        int dR = 14;
+        for (int dy = 1; dy <= 16; dy++) {
+            double layerR = dy <= 5 ? dR : Math.sqrt(Math.max(1.0, dR * dR - (dy - 5) * (dy - 5) * 1.45));
+            int ir = (int) Math.ceil(layerR);
+            for (int dx = -ir; dx <= ir; dx++) {
+                for (int dz = -ir; dz <= ir; dz++) {
+                    double d = Math.hypot(dx, dz);
+                    if (d > layerR + 0.35) continue;
+                    boolean shell = d >= layerR - 1.15 || dy == 16;
+                    if (!shell) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        continue;
+                    }
+                    boolean door = (dz < -dR + 3 && Math.abs(dx) <= 3 && dy <= 5);
+                    if (door) {
+                        ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        continue;
+                    }
+                    boolean rib = (Math.abs(dx) <= 1 || Math.abs(dz) <= 1 || Math.abs(Math.abs(dx) - Math.abs(dz)) <= 1);
+                    ops.add(new BlockOp(origin.add(dx, dy, dz), dy == 16 ? light : (rib ? quartz : (dy == 1 ? wall : glass))));
+                }
+            }
+        }
+        // Rooftop Stark Comms Spire (Y = 17..26)
+        for (int sy = 17; sy <= 26; sy++) ops.add(new BlockOp(origin.add(0, sy, 0), sy == 26 ? light : Blocks.IRON_BARS.getDefaultState()));
+
+        // C. Dual Symmetrical Side Wing Research Hangars (X = -20..-12 and +12..+20, Z = -6..6, Y = 1..7)
+        for (int side : new int[]{-1, 1}) {
+            for (int dy = 1; dy <= 7; dy++) {
+                for (int ox = 12; ox <= 20; ox++) {
+                    int dx = side * ox;
+                    for (int dz = -6; dz <= 6; dz++) {
+                        boolean edge = (ox == 20 || Math.abs(dz) == 6 || dy == 7);
+                        if (!edge) ops.add(new BlockOp(origin.add(dx, dy, dz), air));
+                        else ops.add(new BlockOp(origin.add(dx, dy, dz), dy == 7 ? (Math.abs(dz) <= 1 ? light : quartz) : (dy >= 2 && dy <= 5 && Math.abs(dz) <= 4 ? glass : wall)));
+                    }
+                }
+            }
+        }
+
+        // Interior Stark Lab Equipment
+        ops.add(new BlockOp(origin.add(0, 1, 0), ModBlocks.STARK_HOLO_TABLE.getDefaultState()));
+        ops.add(new BlockOp(origin.add(8, 1, 0), ModBlocks.STARK_ARMOR_STATION.getDefaultState()));
+        ops.add(new BlockOp(origin.add(-8, 1, 0), ModBlocks.STARK_FABRICATION_TABLE.getDefaultState()));
+        if (rarity >= 1) ops.add(new BlockOp(origin.add(0, 1, 9), ModBlocks.STARK_SUPERCHARGER.getDefaultState()));
+
+        Runnable finish = () -> {
+            for (int cx : new int[]{-3, 3}) {
+                BlockPos cp = origin.add(cx, 1, 10);
+                world.setBlockState(cp, Blocks.CHEST.getDefaultState(), 2);
+                if (world.getBlockEntity(cp) instanceof ChestBlockEntity ch) fillMegaLoot(ch, rng);
+            }
+            if (rarity >= 1) {
+                BlockPos sp = origin.add(-16, 1, 0);
+                world.setBlockState(sp, ModBlocks.STARK_ARMOR_STAND.getDefaultState(), 2);
+                if (world.getBlockEntity(sp) instanceof StarkArmorStandBlockEntity stand) {
+                    SuitPreset[] pool = rarity == 2
+                        ? new SuitPreset[]{SuitPreset.MARK_IV, SuitPreset.MARK_V, SuitPreset.MARK_VII}
+                        : new SuitPreset[]{SuitPreset.MARK_I, SuitPreset.MARK_III};
+                    ItemStack[] pieces = SuitHelper.createPresetSuit(pool[rng.nextInt(pool.length)]);
+                    int slotA = rng.nextInt(4);
+                    stand.setPiece(slotA, pieces[slotA]);
+                }
+            }
+            if (rarity == 2) {
+                var bossType = switch (rng.nextInt(4)) {
+                    case 0 -> ModEntities.ULTRON_PRIME;
+                    case 1 -> ModEntities.IRON_MONGER;
+                    case 2 -> ModEntities.CRIMSON_DYNAMO;
+                    default -> ModEntities.TITANIUM_MAN;
+                };
+                var boss = bossType.create(world, SpawnReason.STRUCTURE);
+                if (boss != null) {
+                    boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.5, origin.getZ() + 0.5, 0f, 0f);
+                    world.spawnEntity(boss);
+                }
+            }
         };
 
         JOBS.add(new ActiveJob(world, ops, finish));
