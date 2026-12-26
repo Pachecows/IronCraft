@@ -531,6 +531,9 @@ public class StarkArmorStationScreen extends HandledScreen<StarkArmorStationScre
             case WAR_MACHINE_MK1 -> "WarMach I";
             case MODEL_42_BLACK_GOLD -> "Model 42";
             case IRON_MAN_2020 -> "IM 2020";
+            case MARK_L -> "Mark L";
+            case IGOR -> "Igor XXXVIII";
+            case IRON_GOD -> "Iron God";
         };
     }
 }

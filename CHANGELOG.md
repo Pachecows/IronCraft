@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.0.0] - 2026-12-26 — "INFINITY SAGA" EDITION
+### Added
+- **Tony Stark's E.D.I.T.H. Tactical Glasses (`edith_glasses` — *Spider-Man: Far From Home*):**
+  - Sculpted 3D translucent-cyan aviator glasses!
+  - `Right-Click`: Calls down a **5-target E.D.I.T.H. Orbital Combat Drone Laser Strike** on the nearest hostiles within 40 blocks with a new spoken voice line.
+  - `Shift + Right-Click`: Activates **Satellite X-Ray Recon**, highlighting all living threats within 64 blocks!
+- **Avengers: Endgame Quantum Time-GPS Wristband (`quantum_time_gps`):**
+  - Sculpted 3D white/crimson Quantum Wristband! `Shift + Right-Click` locks a **Quantum Temporal Anchor**, and `Right-Click` opens a swirling 3D **Quantum Tunnel** to warp straight back to your anchor with a spoken voice confirmation!
+- **Stark Expo Holographic Trophy Pedestal (`stark_trophy_pedestal`):**
+  - Sculpted 3D titanium-cyan museum pedestal block; right-click to cycle glowing 3D Stark Expo holographic beams & schematics!
+- **Repulsor Ocean Water-Skimming:**
+  - Sprinting across water while wearing Modular Iron Man Boots with *Flight* or *Hydro Thrusters* now lets you skim cleanly across the ocean surface with spray and blue thruster wakes!
+- **3 New Iconic Suits (28 Total Pre-Made Suits!) + 2 New Finishes:**
+  - **Mark L (*Avengers: Infinity War*):** Nanotech suit with *Nano-Hammer*, *Nano-Shield Bash*, *Plasma Cannon*, *Energy Blade*, and *Homing Swarm*.
+  - **Mark XXXVIII (*Igor* — *Iron Man 3*):** Hulkbuster-scale heavy lifting steel-blue armor (`IGOR_BLUE` paint!) with *Nano-Hammer*, *Sonic Cannon*, *Kinetic Boots*, and *Power Punch*.
+  - **Cosmic Iron God (*Iron Man 2022 Comics*):** Power-Cosmic gold-violet armor (`COSMIC_IRON_GOD` paint!) with *Antimatter Nova*, *Bifrost Beam*, *Photon Cannon*, *Omega Protocol*, and *Phoenix Protocol*.
+- **Full 3D Sculpted Models for 18 More Gadgets & Boss Cores (130+ Full-3D Items Total!):**
+  - Upgraded *Mark V Briefcase*, *Suit Deployment Capsule*, *Veronica Beacon*, *Stark Workshop Pod*, *CAD Blueprint Holodisk*, *S.H.I.E.L.D. Tactical Datapad*, *Threat Raid Beacon*, *Chlorophyll Detox Vial*, and all **7 Villain Boss Summon Cores** to sculpted 3D models with `gui_light: side`!
+- **2 New Spoken Voice Clips (27 Total!):** `edith_strike.wav` and `quantum_jump.wav`.
+
+---
+
 ## [6.2.0] - 2026-12-26 — "STARK INDUSTRIES 3D MASTERPIECE"
 ### Added
 - **Full 3D Sculpted Models & HD Material Atlases for 72 More Items (112 Total Full-3D Items in Hand + Hotbar!):**

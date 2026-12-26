@@ -180,6 +180,27 @@ public enum SuitPreset {
         List.of(ReactorMod.ARC_OVERDRIVE, ReactorMod.RAPID_CYCLER, ReactorMod.GAMMA_BATTERY),
         List.of(SuitWeapon.VIBRANIUM_WAVE, SuitWeapon.SONIC_CANNON, SuitWeapon.PHOTON_CANNON, SuitWeapon.UNIBEAM, SuitWeapon.WRIST_LASER),
         List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OVERCHARGE_LOOP, SuitAbility.SHOCK_AURA, SuitAbility.AUTO_TURRET, SuitAbility.ENERGY_SHIELD)
+    ),
+    MARK_L(
+        "mark_l", "Mark L (Infinity War)", "Avengers: Infinity War (2018)",
+        SuitAlloy.NANOTECH, SuitPaint.CLASSIC_RED_GOLD, ReactorTier.NANOTECH,
+        List.of(ReactorMod.CAPACITOR_III, ReactorMod.SUPERCONDUCTOR, ReactorMod.NANO_BARRIER_CORE),
+        List.of(SuitWeapon.NANO_HAMMER, SuitWeapon.NANO_SHIELD_BASH, SuitWeapon.PLASMA_CANNON, SuitWeapon.ENERGY_BLADE, SuitWeapon.HOMING_SWARM, SuitWeapon.REPULSOR),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.ENERGY_SHIELD, SuitAbility.SELF_REPAIR_II, SuitAbility.JET_DASH, SuitAbility.NANO_MEDBAY)
+    ),
+    IGOR(
+        "igor", "Mark XXXVIII (Igor)", "Iron Man 3 (2013)",
+        SuitAlloy.VIBRANIUM_STEEL, SuitPaint.IGOR_BLUE, ReactorTier.VIBRANIUM,
+        List.of(ReactorMod.TITANIUM_ARMOR_CORE, ReactorMod.BLAST_DAMPENER, ReactorMod.CAPACITOR_II),
+        List.of(SuitWeapon.NANO_HAMMER, SuitWeapon.SONIC_CANNON, SuitWeapon.REPULSOR, SuitWeapon.UNIBEAM),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.HULKBUSTER_SERVOS, SuitAbility.REINFORCED_PLATING, SuitAbility.KINETIC_BOOTS, SuitAbility.POWER_PUNCH)
+    ),
+    IRON_GOD(
+        "iron_god", "Cosmic Iron God", "Iron Man Comics (2022)",
+        SuitAlloy.MYSTERIUM, SuitPaint.COSMIC_IRON_GOD, ReactorTier.QUANTUM,
+        List.of(ReactorMod.INFINITY_CELL, ReactorMod.COSMIC_CONDUIT, ReactorMod.OMEGA_CAPACITOR, ReactorMod.ARC_OVERDRIVE),
+        List.of(SuitWeapon.ANTIMATTER_NOVA, SuitWeapon.BIFROST_BEAM, SuitWeapon.PHOTON_CANNON, SuitWeapon.GAMMA_UNIBEAM, SuitWeapon.PROTON_CANNON),
+        List.of(SuitAbility.FLIGHT, SuitAbility.JARVIS_HUD, SuitAbility.OMEGA_PROTOCOL, SuitAbility.GODBUSTER_OVERCLOCK, SuitAbility.PHOENIX_PROTOCOL, SuitAbility.AEGIS_DOME, SuitAbility.TELEPORT_BLINK)
     );
 
     private final String id;
@@ -213,8 +234,8 @@ public enum SuitPreset {
     public SuitPaint getPaint() { return paint; }
     public SuitScale getScale() {
         return switch (this) {
-            case HULKBUSTER, THORBUSTER -> SuitScale.HULKBUSTER;
-            case MARK_I, WAR_MACHINE, WAR_MACHINE_MK1, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON, HEARTBREAKER, IRON_MAN_2020 -> SuitScale.HEAVY;
+            case HULKBUSTER, THORBUSTER, IGOR -> SuitScale.HULKBUSTER;
+            case MARK_I, WAR_MACHINE, WAR_MACHINE_MK1, IRON_PATRIOT, GODKILLER_URU, GODBUSTER, INFINITE_ULTRON, HEARTBREAKER, IRON_MAN_2020, IRON_GOD -> SuitScale.HEAVY;
             default -> SuitScale.STANDARD;
         };
     }

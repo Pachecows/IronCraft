@@ -165,6 +165,11 @@ public class ModBlocks {
         AbstractBlock.Settings.create().strength(4.0f, 10.0f).requiresTool().sounds(BlockSoundGroup.METAL).luminance(s -> 12)
     );
 
+    public static final Block STARK_TROPHY_PEDESTAL = registerBlock("stark_trophy_pedestal",
+        com.pachecows.ironcraft.block.StarkTrophyPedestalBlock::new,
+        AbstractBlock.Settings.create().strength(4.0f, 10.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 14)
+    );
+
     public static final Block PALLADIUM_ORE = registerBlock("palladium_ore",
         Block::new,
         AbstractBlock.Settings.create().strength(3.0f, 3.0f).requiresTool().sounds(BlockSoundGroup.STONE)

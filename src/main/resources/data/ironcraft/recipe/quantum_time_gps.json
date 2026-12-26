@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ECE", "NKN", "ECE"],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "C": "ironcraft:stark_circuit",
+    "N": "ironcraft:nanotech_cluster",
+    "K": "minecraft:clock"
+  },
+  "result": { "id": "ironcraft:quantum_time_gps", "count": 1 }
+}

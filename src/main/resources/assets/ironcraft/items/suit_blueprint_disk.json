@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ironcraft:item/suit_blueprint_disk"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/suit_blueprint_disk"
+  }
+}

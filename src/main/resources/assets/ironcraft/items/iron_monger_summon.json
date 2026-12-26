@@ -1,1 +1,6 @@
-{ "model": { "type": "minecraft:model", "model": "ironcraft:item/iron_monger_summon" } }
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/iron_monger_summon"
+  }
+}

@@ -42,6 +42,7 @@ public class ModItemGroups {
                 entries.add(ModBlocks.STARK_FORCEFIELD_GENERATOR);
                 entries.add(ModBlocks.STARK_QUANTUM_PAD);
                 entries.add(ModBlocks.STARK_ELEVATOR);
+                entries.add(ModBlocks.STARK_TROPHY_PEDESTAL);
                 entries.add(ModBlocks.PALLADIUM_ORE);
                 entries.add(ModBlocks.DEEPSLATE_PALLADIUM_ORE);
                 entries.add(ModBlocks.VIBRANIUM_ORE);
@@ -59,6 +60,8 @@ public class ModItemGroups {
                 entries.add(ModItems.STARK_NANO_SWORD);
                 entries.add(ModItems.ARC_BATTERY_CELL);
                 entries.add(ModItems.STARK_SUPPLY_FLARE);
+                entries.add(ModItems.EDITH_GLASSES);
+                entries.add(ModItems.QUANTUM_TIME_GPS);
                 entries.add(ModItems.IRON_MONGER_SUMMON);
                 entries.add(ModItems.ULTRON_PRIME_SUMMON);
                 entries.add(ModItems.WHIPLASH_SUMMON);

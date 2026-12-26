@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["CGC", "VEV", " C "],
+  "key": {
+    "C": "ironcraft:stark_circuit",
+    "G": "minecraft:glass_pane",
+    "V": "ironcraft:vibranium_ingot",
+    "E": "minecraft:ender_eye"
+  },
+  "result": { "id": "ironcraft:edith_glasses", "count": 1 }
+}

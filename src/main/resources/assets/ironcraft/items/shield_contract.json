@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ironcraft:item/shield_contract"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/shield_contract"
+  }
+}

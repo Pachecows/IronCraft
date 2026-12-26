@@ -15,7 +15,9 @@ public enum SuitPaint {
     THORBUSTER_ASGARD("thorbuster_asgard", "Thorbuster Asgardian", 0x1E293B, 0xFACC15, 0x60A5FA),
     STARBOOST_WHITE("starboost_white", "Starboost Orbital White", 0xF1F5F9, 0x1E293B, 0xF59E0B),
     HEARTBREAKER_RED("heartbreaker_red", "Heartbreaker Crimson", 0x991B1B, 0xFCD34D, 0x38BDF8),
-    BLACK_GOLD_NOW("black_gold_now", "Model 42 Black & Gold", 0x111827, 0xF59E0B, 0xEF4444);
+    BLACK_GOLD_NOW("black_gold_now", "Model 42 Black & Gold", 0x111827, 0xF59E0B, 0xEF4444),
+    IGOR_BLUE("igor_blue", "Mark XXXVIII Igor Steel-Blue", 0x1E3A5F, 0xCBD5E1, 0x67E8F9),
+    COSMIC_IRON_GOD("cosmic_iron_god", "Cosmic Iron God Gold", 0xF59E0B, 0x7C3AED, 0xFDE047);
 
     private final String id;
     private final String displayName;

@@ -1,1 +1,6 @@
-{ "model": { "type": "minecraft:model", "model": "ironcraft:item/chlorophyll_elixir" } }
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/chlorophyll_elixir"
+  }
+}

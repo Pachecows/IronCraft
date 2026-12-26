@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"ironcraft:item/infinite_ultron_summon"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/infinite_ultron_summon"
+  }
+}

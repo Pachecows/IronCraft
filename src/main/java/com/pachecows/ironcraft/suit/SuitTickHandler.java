@@ -203,7 +203,23 @@ public class SuitTickHandler {
             IN_STRATOSPHERE.remove(player.getUuid());
         }
 
-        // 3. Flight Thrusters
+        // 3. Flight Thrusters + Repulsor Ocean Water-Skimming!
+        if (hasPower && SuitHelper.isWearingBoots(player) && !player.getAbilities().flying
+            && (suit.hasAbility(SuitAbility.FLIGHT) || suit.hasAbility(SuitAbility.HYDRO_THRUSTERS))) {
+            var below = player.getBlockPos().down();
+            if (player.isSprinting() && !player.isSubmergedInWater()
+                && world.getFluidState(below).isOf(net.minecraft.fluid.Fluids.WATER)) {
+                Vec3d v = player.getVelocity();
+                if (v.y < 0.02) {
+                    player.setVelocity(v.x * 1.06, 0.04, v.z * 1.06);
+                    player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket(player));
+                    if (time % 2 == 0) {
+                        world.spawnParticles(ParticleTypes.SPLASH, player.getX(), player.getY() + 0.05, player.getZ(), 6, 0.3, 0.05, 0.3, 0.08);
+                        world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 0.1, player.getZ(), 2, 0.2, 0.05, 0.2, 0.03);
+                    }
+                }
+            }
+        }
         boolean canFly = hasPower && suit.hasAbility(SuitAbility.FLIGHT) && suit.flightEnabled() && SuitHelper.isWearingBoots(player);
         if (canFly) {
             if (!player.getAbilities().allowFlying) {

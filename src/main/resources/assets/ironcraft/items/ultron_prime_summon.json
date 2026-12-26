@@ -1,1 +1,6 @@
-{ "model": { "type": "minecraft:model", "model": "ironcraft:item/ultron_prime_summon" } }
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/ultron_prime_summon"
+  }
+}

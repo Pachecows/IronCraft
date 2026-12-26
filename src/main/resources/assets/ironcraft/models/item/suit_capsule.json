@@ -1,6 +1,25 @@
 {
-  "parent": "minecraft:item/generated",
+  "gui_light": "side",
   "textures": {
-    "layer0": "ironcraft:item/suit_capsule"
-  }
+    "0": "ironcraft:item/suit_capsule",
+    "particle": "ironcraft:item/suit_capsule"
+  },
+  "elements": [
+    { "from": [4.80, 1.00, 4.80], "to": [11.20, 3.80, 11.20], "faces": { "north": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "south": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "east": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "west": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "up": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "down": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" } } },
+    { "from": [4.80, 12.20, 4.80], "to": [11.20, 15.00, 11.20], "faces": { "north": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "south": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "east": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "west": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "up": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" }, "down": { "uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0" } } },
+    { "from": [4.50, 3.40, 4.50], "to": [11.50, 4.40, 11.50], "faces": { "north": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "south": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "east": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "west": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "up": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "down": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" } } },
+    { "from": [4.50, 11.60, 4.50], "to": [11.50, 12.60, 11.50], "faces": { "north": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "south": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "east": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "west": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "up": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" }, "down": { "uv": [8.5, 0.5, 15.5, 7.5], "texture": "#0" } } },
+    { "from": [5.60, 4.40, 5.60], "to": [10.40, 11.60, 10.40], "faces": { "north": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "south": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "east": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "west": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "up": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" }, "down": { "uv": [8.5, 8.5, 15.5, 15.5], "texture": "#0" } } },
+    { "from": [4.80, 4.40, 7.40], "to": [5.60, 11.60, 8.60], "faces": { "north": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "south": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "east": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "west": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "up": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "down": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" } } },
+    { "from": [10.40, 4.40, 7.40], "to": [11.20, 11.60, 8.60], "faces": { "north": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "south": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "east": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "west": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "up": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" }, "down": { "uv": [0.5, 8.5, 7.5, 15.5], "texture": "#0" } } }
+  ],
+"display": {
+  "gui":                   { "rotation": [26, 220, 0], "translation": [0, 0, 0],     "scale": [0.90, 0.90, 0.90] },
+  "ground":                { "rotation": [0, 0, 0],    "translation": [0, 3.0, 0],   "scale": [0.55, 0.55, 0.55] },
+  "fixed":                 { "rotation": [0, 0, 0],    "translation": [0, 0, 0],     "scale": [0.85, 0.85, 0.85] },
+  "thirdperson_righthand": { "rotation": [12, 0, 0],   "translation": [0, 2.0, 1.0], "scale": [0.68, 0.68, 0.68] },
+  "thirdperson_lefthand":  { "rotation": [12, 0, 0],   "translation": [0, 2.0, 1.0], "scale": [0.68, 0.68, 0.68] },
+  "firstperson_righthand": { "rotation": [0, -18, 0],  "translation": [1.0, 2.2, 0], "scale": [0.68, 0.68, 0.68] },
+  "firstperson_lefthand":  { "rotation": [0, 18, 0],   "translation": [1.0, 2.2, 0], "scale": [0.68, 0.68, 0.68] }
+}
 }

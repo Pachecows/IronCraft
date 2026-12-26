@@ -219,5 +219,8 @@
   "block.ironcraft.stark_elevator": "Stark Repulsor Elevator Pad",
   "item.ironcraft.stark_nano_sword": "Nanotech Energy Greatsword",
   "item.ironcraft.arc_battery_cell": "Emergency Arc Battery Cell",
-  "item.ironcraft.stark_supply_flare": "Stark Orbital Supply Flare"
+  "item.ironcraft.stark_supply_flare": "Stark Orbital Supply Flare",
+  "item.ironcraft.edith_glasses": "E.D.I.T.H. Tactical Glasses",
+  "item.ironcraft.quantum_time_gps": "Quantum Time-GPS Wristband",
+  "block.ironcraft.stark_trophy_pedestal": "Stark Expo Holo-Pedestal"
 }

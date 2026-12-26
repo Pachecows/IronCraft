@@ -1,1 +1,6 @@
-{ "model": { "type": "minecraft:model", "model": "ironcraft:item/veronica_beacon" } }
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ironcraft:item/veronica_beacon"
+  }
+}
