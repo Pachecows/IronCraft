@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [6.1.0] - 2026-12-26
+### Changed
+- **Complete Sculpted 3D Redesign of All 40 Weapons (In-Hand + Hotbar/Inventory):**
+  - Replaced all 36 modular Suit Weapon models and all 4 standalone handheld weapons (`stark_nano_sword`, `nano_gauntlet`, `whiplash_arc_whip`, `mandarin_ten_rings`) with **13 bespoke multi-part 3D archetypes** (10–18 sculpted elements each with angled geometry, glowing energy cores, cooling vents, scopes, and barrels).
+  - **Custom 64×64 4-Material HD Texture Atlases** per weapon separating brushed primary armor plating, gold-titanium trim, dark gunmetal mechanics, and luminous plasma energy cores.
+  - **3D Directional Hotbar & Inventory Shading (`gui_light: side`):** Tuned first-person, third-person (right & left hand), ground, item-frame, and isometric hotbar transforms so every weapon pops out cleanly in 3D.
+  - **3D Endgame Nano-Gauntlet:** Upgraded from flat 2D to a fully sculpted 3D crimson-gold gauntlet complete with articulated fingers, thumb, and all **6 individual colored Infinity Stones** in raised gold settings.
+
+---
+
 ## [6.0.0] - 2026-12-26 — "STARK LEGACY" EDITION
 ### Added
 - **3 New Iconic MCU Pre-Made Suits (22 Total Pre-Made Suits!) + 2 New Metallic Finishes:**
