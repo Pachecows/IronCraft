@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [8.0.1] - 2026-12-26
+### Changed
+- **Space & Shift Stark Repulsor Elevator Controls (`StarkElevatorBlock` + `SuitTickHandler`):**
+  - Stand on any Stark Repulsor Elevator Pad and press **SPACE (Jump)** to zip **UP** to the next floor, or tap **SHIFT (Sneak)** to zip **DOWN** to the floor below (up to 48 blocks, with edge-triggered cooldown so you move cleanly 1 floor per press)!
+- **Strict 320-Block Structure Spacing & Much Higher Rarity (`StarkStructureGenerator`):**
+  - Enforced a minimum **320-block (20-chunk) separation** between all Overworld structures so builds never spawn too close together.
+  - Increased spawn rarity across the board (~6× rarer Overworld structures, `1 in 3,200` chunks for Landmarks/Vaults, `1 in 6,500` chunks for Far-From-Spawn Boss Mega-Castles, and expanded spawn-chunk exclusion to `±12` chunks).
+
+---
+
 ## [8.0.0] - 2026-12-26 — "AVENGERS: COSMIC FRONTIER" EDITION
 ### Added
 - **Living Low Earth Orbit Space Frontier (`MegaBaseBuilder.queueVeronicaSpaceStation`):**

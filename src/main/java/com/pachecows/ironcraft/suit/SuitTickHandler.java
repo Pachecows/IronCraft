@@ -42,6 +42,8 @@ public class SuitTickHandler {
     private static final Map<UUID, Long> BOOST_RING_COOLDOWNS = new HashMap<>();
     private static final Map<UUID, Long> ORBIT_TRANSITION_COOLDOWNS = new HashMap<>();
     private static final Set<net.minecraft.util.math.BlockPos> BUILT_ORBIT_PADS = new HashSet<>();
+    private static final Map<UUID, Long> ELEVATOR_COOLDOWNS = new HashMap<>();
+    private static final Set<UUID> WAS_SNEAKING_ON_ELEV = new HashSet<>();
 
     public static final net.minecraft.registry.RegistryKey<net.minecraft.world.World> LOW_ORBIT_WORLD =
         net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.WORLD,
@@ -197,6 +199,33 @@ public class SuitTickHandler {
 
         // Low Earth Orbit Dimension Transition & Vacuum Lethality (applies to ALL players, suit or no suit!)
         handleSpaceAndOrbit(player, suit, reactor, creative, time);
+
+        // Stark Repulsor Elevator Pad: Press SPACE (Jump) to go UP, SHIFT (Sneak) to go DOWN!
+        if (player.getEntityWorld() instanceof ServerWorld elevWorld) {
+            net.minecraft.util.math.BlockPos below = player.getBlockPos().down();
+            net.minecraft.util.math.BlockPos at = player.getBlockPos();
+            net.minecraft.util.math.BlockPos padPos = elevWorld.getBlockState(below).isOf(com.pachecows.ironcraft.registry.ModBlocks.STARK_ELEVATOR) ? below
+                : (elevWorld.getBlockState(at).isOf(com.pachecows.ironcraft.registry.ModBlocks.STARK_ELEVATOR) ? at : null);
+            if (padPos != null) {
+                boolean cdReady = time >= ELEVATOR_COOLDOWNS.getOrDefault(player.getUuid(), 0L);
+                if (player.isSneaking()) {
+                    if (WAS_SNEAKING_ON_ELEV.add(player.getUuid()) && cdReady) {
+                        if (com.pachecows.ironcraft.block.StarkElevatorBlock.tryElevator(elevWorld, padPos, player, false)) {
+                            ELEVATOR_COOLDOWNS.put(player.getUuid(), time + 12L);
+                        }
+                    }
+                } else {
+                    WAS_SNEAKING_ON_ELEV.remove(player.getUuid());
+                    if (cdReady && !player.getAbilities().flying && player.getVelocity().y > 0.20) {
+                        if (com.pachecows.ironcraft.block.StarkElevatorBlock.tryElevator(elevWorld, padPos, player, true)) {
+                            ELEVATOR_COOLDOWNS.put(player.getUuid(), time + 12L);
+                        }
+                    }
+                }
+            } else if (!player.isSneaking()) {
+                WAS_SNEAKING_ON_ELEV.remove(player.getUuid());
+            }
+        }
 
         if (suit == null || reactor == null) {
             // Even without armor, a player's personal implanted Arc Reactor recharges passively!

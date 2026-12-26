@@ -39,6 +39,17 @@ public class StarkStructureGenerator {
     private record PendingBuild(ServerWorld world, BlockPos origin, int rarity, long seed) {}
     private static final Queue<PendingBuild> QUEUE = new ConcurrentLinkedQueue<>();
     private static final Set<BlockPos> BUILT_ULTRON_CITADELS = ConcurrentHashMap.newKeySet();
+    private static final Set<BlockPos> PLACED_STRUCTURES = ConcurrentHashMap.newKeySet();
+    private static final double MIN_SPACING_SQ = 320.0 * 320.0; // At least 320 blocks (20 chunks) between any two builds!
+
+    private static boolean isTooClose(int wx, int wz) {
+        for (BlockPos existing : PLACED_STRUCTURES) {
+            double dx = existing.getX() - wx;
+            double dz = existing.getZ() - wz;
+            if (dx * dx + dz * dz < MIN_SPACING_SQ) return true;
+        }
+        return false;
+    }
 
     private static final int ULTRON_DIST = 500_000;
     private static final int ULTRON_CHUNK = ULTRON_DIST >> 4; // 31250
@@ -65,7 +76,7 @@ public class StarkStructureGenerator {
             }
 
             if (world.getRegistryKey() != World.OVERWORLD) return;
-            if (Math.abs(cp.x) <= 5 && Math.abs(cp.z) <= 5) return;
+            if (Math.abs(cp.x) <= 12 && Math.abs(cp.z) <= 12) return;
 
             long seed = world.getSeed() ^ (cp.x * 341873128712L) ^ (cp.z * 132897987541L);
             Random rng = new Random(seed);
@@ -75,25 +86,30 @@ public class StarkStructureGenerator {
             int wy = chunk.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, 8, 8);
             if (wy < 62 || wy > 140) return;
 
-            // 2. RARE FAR-FROM-SPAWN BOSS MEGA BASES (>2,500 blocks from spawn, 1 in 2,400 chunks!)
+            // 2. VERY RARE FAR-FROM-SPAWN BOSS MEGA CASTLES (>2,500 blocks from spawn, 1 in 6,500 chunks!)
             boolean farFromSpawn = (Math.abs(wx) >= 2500 || Math.abs(wz) >= 2500);
-            if (farFromSpawn && rng.nextInt(2400) == 0) {
-                if (QUEUE.size() < 64) {
-                    QUEUE.add(new PendingBuild(world, new BlockPos(wx, wy, wz), 5, seed));
+            if (farFromSpawn && rng.nextInt(6500) == 0) {
+                if (QUEUE.size() < 64 && !isTooClose(wx, wz)) {
+                    BlockPos pos = new BlockPos(wx, wy, wz);
+                    PLACED_STRUCTURES.add(pos);
+                    QUEUE.add(new PendingBuild(world, pos, 5, seed));
                 }
                 return;
             }
 
-            int roll = rng.nextInt(540);
+            // Much rarer Overworld structures (~6x rarer, strictly spaced >= 320 blocks apart!)
+            int roll = rng.nextInt(3200);
             int rarity;
-            if (roll == 0) rarity = 4;          // LANDMARK: Stark Tower or S.H.I.E.L.D. Helicarrier
+            if (roll == 0) rarity = 4;          // LANDMARK: Mega Stark Tower / Cyber Citadel / Malibu Mansion / Helicarrier
             else if (roll == 1) rarity = 2;     // LEGENDARY: Stark Orbital Vault
             else if (roll <= 3) rarity = 1;     // RARE: Stark Research Lab
-            else if (roll <= 8) rarity = 0;     // COMMON: Stark Supply Outpost
+            else if (roll <= 6) rarity = 0;     // COMMON: Stark Supply Outpost
             else return;
 
-            if (QUEUE.size() < 64) {
-                QUEUE.add(new PendingBuild(world, new BlockPos(wx, wy, wz), rarity, seed));
+            if (QUEUE.size() < 64 && !isTooClose(wx, wz)) {
+                BlockPos pos = new BlockPos(wx, wy, wz);
+                PLACED_STRUCTURES.add(pos);
+                QUEUE.add(new PendingBuild(world, pos, rarity, seed));
             }
         });
 
