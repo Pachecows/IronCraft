@@ -61,6 +61,22 @@ public class JarvisChatHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
 
+        if (cmd.contains("war machine") || cmd.contains("rescue")) {
+            SuitPreset allyPreset = cmd.contains("rescue") ? SuitPreset.RESCUE : SuitPreset.WAR_MACHINE;
+            var ally = ModEntities.SENTRY_SUIT.create(world, SpawnReason.MOB_SUMMONED);
+            if (ally != null) {
+                Vec3d sp = player.getEntityPos().add(player.getRotationVec(1.0f).multiply(3.0)).add(0, 1.5, 0);
+                ally.refreshPositionAndAngles(sp.x, sp.y, sp.z, player.getYaw(), 0f);
+                ally.configure(player.getUuid(), null, SuitHelper.createPresetSuit(allyPreset));
+                ally.setCustomName(Text.literal("ALLY // " + allyPreset.getDisplayName()).formatted(Formatting.GOLD));
+                world.spawnEntity(ally);
+                ModSounds.playSuitDeploy(world, sp.x, sp.y, sp.z);
+                ServerPlayNetworking.send(player, new JarvisVoicePayload("house_party"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: " + allyPreset.getDisplayName() + " has joined your squad!").formatted(Formatting.GOLD), true);
+            }
+            return;
+        }
+
         if (cmd.contains("raid") || cmd.contains("invasion")) {
             BossRaidManager.startRaid(player);
             return;

@@ -72,6 +72,8 @@ public class IronCraftClient implements ClientModInitializer {
         BlockEntityRendererFactories.register(ModBlockEntities.VERONICA_LAUNCH_PAD, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.PARTICLE_ACCELERATOR, StarkMachineRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.STARK_HOLO_TABLE, StarkMachineRenderer::new);
+        BlockEntityRendererFactories.register(ModBlockEntities.GIANT_ARC_REACTOR, StarkMachineRenderer::new);
+        BlockEntityRendererFactories.register(ModBlockEntities.STARK_DEFENSE_TURRET, StarkMachineRenderer::new);
 
         EntityRendererRegistry.register(ModEntities.SENTRY_SUIT, IronSuitEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.IRON_MONGER, IronSuitEntityRenderer::new);

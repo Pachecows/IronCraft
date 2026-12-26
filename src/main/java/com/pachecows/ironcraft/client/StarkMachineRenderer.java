@@ -24,6 +24,8 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         public boolean formed;
         public boolean isVeronicaPad;
         public boolean isHoloTable;
+        public boolean isGiantReactor;
+        public boolean isTurret;
     }
 
     public StarkMachineRenderer(BlockEntityRendererFactory.Context ctx) {}
@@ -49,6 +51,20 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         } else if (bs.getBlock() instanceof com.pachecows.ironcraft.block.StarkHoloTableBlock) {
             state.isVeronicaPad = false;
             state.isHoloTable = true;
+            state.isGiantReactor = false;
+            state.isTurret = false;
+            state.formed = true;
+        } else if (bs.getBlock() instanceof com.pachecows.ironcraft.block.GiantArcReactorBlock) {
+            state.isVeronicaPad = false;
+            state.isHoloTable = false;
+            state.isGiantReactor = true;
+            state.isTurret = false;
+            state.formed = true;
+        } else if (bs.getBlock() instanceof com.pachecows.ironcraft.block.StarkTurretBlock) {
+            state.isVeronicaPad = false;
+            state.isHoloTable = false;
+            state.isGiantReactor = false;
+            state.isTurret = true;
             state.formed = true;
         }
     }
@@ -64,7 +80,30 @@ public class StarkMachineRenderer implements BlockEntityRenderer<StarkMachineBlo
         matrices.push();
         matrices.translate(0.5, 1.0, 0.5);
 
-        if (state.isHoloTable) {
+        if (state.isGiantReactor) {
+            // --- GIANT STARK INDUSTRIES MAIN PLANT ARC REACTOR (IRON MAN 1) ---
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin * 0.7f));
+            queue.submitCustom(matrices, IronSuitMesh.solidLayer(), (entry, vc) -> {
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 0f, 3.0f, 12.0f, 0x334155, light);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 3.0f, 18.0f, 9.5f, 0x64748B, light);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 18.0f, 21.0f, 12.0f, 0xD97706, light);
+            });
+            queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 4.0f, 17.0f, 10.2f, 0x38BDF8, full);
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 7.0f, 14.0f, 11.2f, 0xE0F2FE, full);
+            });
+        } else if (state.isTurret) {
+            // --- AUTOMATED STARK LASER DEFENSE TURRET ---
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin * 1.4f));
+            queue.submitCustom(matrices, IronSuitMesh.solidLayer(), (entry, vc) -> {
+                IronSuitMesh.octPrismY(entry, vc, 0f, 0f, 0f, 6.0f, 5.5f, 0x334155, light);
+                IronSuitMesh.box(entry, vc, -4.5f, 6.0f, -5.0f, 4.5f, 12.0f, 5.0f, 0xB21818, 255, light);
+                IronSuitMesh.box(entry, vc, -2.0f, 7.5f, -13.0f, 2.0f, 10.5f, -5.0f, 0x475569, 255, light);
+            });
+            queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {
+                IronSuitMesh.box(entry, vc, -1.2f, 8.2f, -14.0f, 1.2f, 9.8f, -12.5f, 0x38BDF8, 255, full);
+            });
+        } else if (state.isHoloTable) {
             // --- FLOATING 3D STARK HOLOGRAM COMMAND MAP ---
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(spin));
             queue.submitCustom(matrices, IronSuitMesh.emissiveLayer(), (entry, vc) -> {

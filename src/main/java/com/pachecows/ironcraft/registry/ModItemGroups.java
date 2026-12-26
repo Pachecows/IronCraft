@@ -37,6 +37,8 @@ public class ModItemGroups {
                 entries.add(ModBlocks.STARK_LIGHT_PANEL);
                 entries.add(ModBlocks.STARK_SUPERCHARGER);
                 entries.add(ModBlocks.STARK_HOLO_TABLE);
+                entries.add(ModBlocks.GIANT_ARC_REACTOR);
+                entries.add(ModBlocks.STARK_DEFENSE_TURRET);
                 entries.add(ModBlocks.PALLADIUM_ORE);
                 entries.add(ModBlocks.DEEPSLATE_PALLADIUM_ORE);
                 entries.add(ModBlocks.VIBRANIUM_ORE);
@@ -49,6 +51,8 @@ public class ModItemGroups {
                 entries.add(ModItems.NANO_GAUNTLET);
                 entries.add(ModItems.STARK_THREAT_BEACON);
                 entries.add(ModItems.SUIT_BRIEFCASE);
+                entries.add(ModItems.SUIT_BLUEPRINT_DISK);
+                entries.add(ModItems.SHIELD_CONTRACT);
                 entries.add(ModItems.IRON_MONGER_SUMMON);
                 entries.add(ModItems.ULTRON_PRIME_SUMMON);
                 entries.add(ModItems.WHIPLASH_SUMMON);

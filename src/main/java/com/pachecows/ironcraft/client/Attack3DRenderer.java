@@ -257,24 +257,50 @@ public class Attack3DRenderer {
             }
         }
 
-        // Render 3D Orbiting Veronica Satellite visibly in the sky when launched!
+        // Render Colossal Veronica Orbital Capital-Ship Satellite (White/Slate/Gold Battleship!) visibly in the sky when launched!
         if (JarvisHudOverlay.isVeronicaOnline() && client.player != null) {
             Vec3d pPos = client.player.getEntityPos();
             Vec3d base = JarvisHudOverlay.getVeronicaOrbitPos();
             double hoverX = pPos.x + Math.max(-24, Math.min(24, base.x - pPos.x));
             double hoverY = Math.max(pPos.y + 68.0, 155.0);
             double hoverZ = pPos.z + Math.max(-24, Math.min(24, base.z - pPos.z));
-            double orbitDrift = Math.sin(now * 0.0005) * 3.0;
+            double orbitDrift = Math.sin(now * 0.0004) * 3.5;
             Vec3d sat = new Vec3d(hoverX + orbitDrift, hoverY, hoverZ);
-            // Central Stark orbital satellite fuselage + glowing drop bay
-            draw3DCylinder(entry, vc, sat.add(0, -1.8, 0), sat.add(0, 2.2, 0), 2.4f, 1.8f, 200, 215, 230, 240);
-            draw3DSphere(entry, vc, sat.add(0, -2.0, 0), 1.6f, 245, 158, 11, 230);
-            // Giant glowing cyan solar wings
-            draw3DCylinder(entry, vc, sat.add(-14, 0, 0), sat.add(14, 0, 0), 1.4f, 1.4f, 56, 189, 248, 200);
-            draw3DRing(entry, vc, sat, new Vec3d(0, 1, 0), 5.5f, 0.35f, 56, 189, 248, 175);
+            renderVeronicaCapitalShip(entry, vc, sat);
         }
 
         matrices.pop();
+    }
+
+    /**
+     * Renders a colossal Space-Engineers-style White/Slate/Gold Orbital Battleship Carrier for Veronica!
+     */
+    private static void renderVeronicaCapitalShip(MatrixStack.Entry entry, VertexConsumer vc, Vec3d sat) {
+        // 1. Long tapered main armored fuselage (42 blocks long along Z: +20 bow to -22 stern!)
+        draw3DCylinder(entry, vc, sat.add(0, 0, -18), sat.add(0, 0, 12), 4.6f, 3.4f, 226, 232, 240, 245); // White hull
+        draw3DCylinder(entry, vc, sat.add(0, 0, 12), sat.add(0, -0.3, 22), 3.4f, 0.8f, 226, 232, 240, 245); // Pointed armored bow
+        // Dark-slate upper flight deck spine + gold hazard stripes
+        draw3DCylinder(entry, vc, sat.add(0, 2.5, -14), sat.add(0, 1.8, 17), 2.5f, 1.8f, 51, 65, 85, 250);
+        for (int z = -10; z <= 14; z += 6) {
+            draw3DCylinder(entry, vc, sat.add(-2.4, 3.0, z), sat.add(2.4, 3.0, z), 0.45f, 0.45f, 234, 179, 8, 245); // Gold stripes
+        }
+        // 2. Wide Mid-Ship Armored Hangar Wings (Left & Right)
+        draw3DCylinder(entry, vc, sat.add(-12.5, -0.4, -7), sat.add(12.5, -0.4, -7), 2.6f, 2.6f, 203, 213, 225, 240);
+        draw3DCylinder(entry, vc, sat.add(-15.5, -0.6, -9), sat.add(-10.0, -0.6, -2), 1.8f, 1.2f, 71, 85, 105, 240);
+        draw3DCylinder(entry, vc, sat.add(15.5, -0.6, -9), sat.add(10.0, -0.6, -2), 1.8f, 1.2f, 71, 85, 105, 240);
+        // 3. Elevated Rear Command Bridge Tower + Twin Radar Wings
+        draw3DCylinder(entry, vc, sat.add(0, 2.2, -14), sat.add(0, 8.2, -16), 2.8f, 2.1f, 226, 232, 240, 245);
+        draw3DCylinder(entry, vc, sat.add(-7.5, 6.8, -16), sat.add(7.5, 6.8, -16), 1.1f, 1.1f, 148, 163, 184, 245);
+        // Glowing cyan command bridge viewport
+        draw3DCylinder(entry, vc, sat.add(-2.2, 6.4, -14.2), sat.add(2.2, 6.4, -14.2), 0.75f, 0.75f, 56, 189, 248, 250);
+        // 4. Twin Glowing Cyan Ion Thruster Exhausts at Stern
+        draw3DSphere(entry, vc, sat.add(-3.2, 0.0, -19.5), 2.1f, 56, 189, 248, 235);
+        draw3DSphere(entry, vc, sat.add(3.2, 0.0, -19.5), 2.1f, 56, 189, 248, 235);
+        draw3DRing(entry, vc, sat.add(-3.2, 0.0, -21.0), new Vec3d(0, 0, 1), 2.6f, 0.35f, 224, 242, 254, 210);
+        draw3DRing(entry, vc, sat.add(3.2, 0.0, -21.0), new Vec3d(0, 0, 1), 2.6f, 0.35f, 224, 242, 254, 210);
+        // 5. Underslung Glowing Veronica Orbital Drop-Pod Bay + Beacon Ring
+        draw3DSphere(entry, vc, sat.add(0, -3.8, 2.0), 2.2f, 245, 158, 11, 235);
+        draw3DRing(entry, vc, sat.add(0, -4.2, 2.0), new Vec3d(0, 1, 0), 5.8f, 0.35f, 56, 189, 248, 195);
     }
 
     private static void renderGantryAnimation(MatrixStack.Entry entry, VertexConsumer vc, ActiveGantryVisual g, float p) {

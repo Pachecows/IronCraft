@@ -34,6 +34,18 @@ public class ModBlockEntities {
         FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.STARK_HOLO_TABLE, pos, state), ModBlocks.STARK_HOLO_TABLE).build()
     );
 
+    public static final BlockEntityType<StarkMachineBlockEntity> GIANT_ARC_REACTOR = Registry.register(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.of(IronCraft.MOD_ID, "giant_arc_reactor"),
+        FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.GIANT_ARC_REACTOR, pos, state), ModBlocks.GIANT_ARC_REACTOR).build()
+    );
+
+    public static final BlockEntityType<StarkMachineBlockEntity> STARK_DEFENSE_TURRET = Registry.register(
+        Registries.BLOCK_ENTITY_TYPE,
+        Identifier.of(IronCraft.MOD_ID, "stark_defense_turret"),
+        FabricBlockEntityTypeBuilder.create((pos, state) -> new StarkMachineBlockEntity(ModBlockEntities.STARK_DEFENSE_TURRET, pos, state), ModBlocks.STARK_DEFENSE_TURRET).build()
+    );
+
     public static void register() {
         // Static initializer registers block entities
     }

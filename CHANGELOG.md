@@ -6,6 +6,18 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [5.0.0] - 2026-12-26
+### Added
+- **Colossal Veronica Orbital Capital-Ship Satellite:** Upgraded Veronica in the sky to a massive 42-block white/slate/gold multi-deck orbital battleship carrier with armored hangar wings, elevated rear command bridge with cyan viewports, twin glowing ion thrusters, and underslung drop-pod bay.
+- **Cinematic Helmet Visor Boot-Up Sequence:** Equipping a Modular Helmet plays a metallic faceplate slam-down shutter animation followed by a `STARK OS v5.0` holographic calibration overlay.
+- **Giant Stark Industries Arc Reactor (`giant_arc_reactor`):** Custom 3D rotating main-plant reactor that wirelessly beams `+2,500 AE/s` to all players' personal Arc Reactors within 48 blocks.
+- **Automated Stark Laser Defense Turret (`stark_defense_turret`):** Custom 3D rotating turret that automatically fires 3D cyan Repulsor beams at hostile mobs & bosses within 28 blocks.
+- **Shareable Stark CAD Blueprint Disk (`suit_blueprint_disk`):** Save any custom suit's Alloy, Frame, RGB Paint & Name (`Shift + Right-Click`) and clone it onto another Modular Suit (`Right-Click`).
+- **S.H.I.E.L.D. Bounty Mission Contracts (`shield_contract`) & Recruitable Allies (`jarvis war machine` / `jarvis rescue`):** Deploy rogue villain bounties for Nanotech stipends and summon autonomous War Machine or Rescue AI allies to join your squad.
+- **Monumental Overworld Landmarks:** Naturally generating **Stark Tower Skyscrapers** (with roof Giant Arc Reactor & Defense Turrets) and floating **S.H.I.E.L.D. Sky-Helicarrier Flight Decks** at `Y = 142`.
+
+---
+
 ## [4.3.0] - 2026-12-26
 ### Added
 - **Massive Arsenal Expansion (+28 New Modular Upgrades — 101 Total Upgrades!):**

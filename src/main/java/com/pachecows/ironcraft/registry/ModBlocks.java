@@ -140,6 +140,16 @@ public class ModBlocks {
         AbstractBlock.Settings.create().strength(4.0f, 10.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 14)
     );
 
+    public static final Block GIANT_ARC_REACTOR = registerBlock("giant_arc_reactor",
+        com.pachecows.ironcraft.block.GiantArcReactorBlock::new,
+        AbstractBlock.Settings.create().strength(5.0f, 12.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 15)
+    );
+
+    public static final Block STARK_DEFENSE_TURRET = registerBlock("stark_defense_turret",
+        com.pachecows.ironcraft.block.StarkTurretBlock::new,
+        AbstractBlock.Settings.create().strength(4.5f, 10.0f).requiresTool().nonOpaque().sounds(BlockSoundGroup.METAL).luminance(s -> 12)
+    );
+
     public static final Block PALLADIUM_ORE = registerBlock("palladium_ore",
         Block::new,
         AbstractBlock.Settings.create().strength(3.0f, 3.0f).requiresTool().sounds(BlockSoundGroup.STONE)

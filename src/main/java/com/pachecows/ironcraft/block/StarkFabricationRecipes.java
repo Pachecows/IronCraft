@@ -188,6 +188,14 @@ public class StarkFabricationRecipes {
             List.of(new Ingredient(ModItems.VIBRANIUM_INGOT, 2), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.REDSTONE_BLOCK, 2))));
         r.add(new Recipe("item_nano_gauntlet", CAT_SUITS, "Endgame Mark LXXXV Nano-Gauntlet", ModItems.NANO_GAUNTLET, 1,
             List.of(new Ingredient(ModItems.URU_INGOT, 4), new Ingredient(ModItems.NANOTECH_CLUSTER, 6), new Ingredient(Items.NETHER_STAR, 2), new Ingredient(ModItems.MANDARIN_TEN_RINGS, 1))));
+        r.add(new Recipe("block_giant_arc", CAT_SUITS, "Giant Stark Industries Arc Reactor", ModBlocks.GIANT_ARC_REACTOR.asItem(), 1,
+            List.of(new Ingredient(ModItems.ARC_REACTOR_VIBRANIUM, 1), new Ingredient(ModItems.VIBRANIUM_INGOT, 6), new Ingredient(Items.BEACON, 1), new Ingredient(ModItems.STARK_CIRCUIT, 6))));
+        r.add(new Recipe("block_turret", CAT_SUITS, "Stark Laser Defense Turret", ModBlocks.STARK_DEFENSE_TURRET.asItem(), 1,
+            List.of(new Ingredient(ModItems.GOLD_TITANIUM_INGOT, 4), new Ingredient(ModItems.STARK_CIRCUIT, 4), new Ingredient(Items.DISPENSER, 1), new Ingredient(Items.REDSTONE_BLOCK, 1))));
+        r.add(new Recipe("item_bp_disk", CAT_SUITS, "Stark CAD Blueprint Disk", ModItems.SUIT_BLUEPRINT_DISK, 1,
+            List.of(new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.IRON_INGOT, 2), new Ingredient(Items.BLUE_DYE, 1))));
+        r.add(new Recipe("item_shield_contract", CAT_SUITS, "S.H.I.E.L.D. Bounty Contract", ModItems.SHIELD_CONTRACT, 1,
+            List.of(new Ingredient(ModItems.STARK_CIRCUIT, 2), new Ingredient(Items.PAPER, 2), new Ingredient(Items.GOLD_INGOT, 2))));
         r.add(new Recipe("mb_launch_casing", CAT_SUITS, "Launch Deck Plating (x4)", ModBlocks.LAUNCH_PAD_CASING.asItem(), 4,
             List.of(new Ingredient(Items.IRON_INGOT, 6), new Ingredient(ModItems.STARK_CIRCUIT, 1), new Ingredient(Items.YELLOW_DYE, 1))));
         r.add(new Recipe("mb_thruster_vent", CAT_SUITS, "Orbital Exhaust Vent (x4)", ModBlocks.ORBITAL_THRUSTER_VENT.asItem(), 4,

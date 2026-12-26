@@ -152,6 +152,10 @@ public class ModItems {
         s -> new com.pachecows.ironcraft.item.ThreatBeaconItem(s.rarity(Rarity.RARE)));
     public static final Item SUIT_BRIEFCASE = register("suit_briefcase",
         s -> new com.pachecows.ironcraft.item.SuitBriefcaseItem(s.rarity(Rarity.RARE)));
+    public static final Item SUIT_BLUEPRINT_DISK = register("suit_blueprint_disk",
+        s -> new com.pachecows.ironcraft.item.SuitBlueprintDiskItem(s.rarity(Rarity.UNCOMMON)));
+    public static final Item SHIELD_CONTRACT = register("shield_contract",
+        s -> new com.pachecows.ironcraft.item.ShieldContractItem(s.rarity(Rarity.RARE)));
 
     // Craftable Weapon Modules (12) & Tech Modules (14)
     public static final Map<SuitWeapon, Item> WEAPON_MODULES = new EnumMap<>(SuitWeapon.class);

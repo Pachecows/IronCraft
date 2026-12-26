@@ -38,10 +38,11 @@ public class StarkStructureGenerator {
 
             int roll = rng.nextInt(420);
             int rarity;
-            if (roll == 0) rarity = 2;          // ~1 in 420 chunks: LEGENDARY Stark Orbital Vault
-            else if (roll <= 2) rarity = 1;     // ~1 in 210 chunks: RARE Stark Research Lab
-            else if (roll <= 5) rarity = 3;     // ~1 in 140 chunks: VILLAIN BASE (A.I.M. / Ten Rings / Ultron Foundry)
-            else if (roll <= 10) rarity = 0;    // ~1 in 84 chunks: COMMON Stark Supply Outpost
+            if (roll == 0) rarity = 4;          // ~1 in 420 chunks: LANDMARK Stark Tower Skyscraper OR S.H.I.E.L.D. Sky-Helicarrier!
+            else if (roll == 1) rarity = 2;     // ~1 in 420 chunks: LEGENDARY Stark Orbital Vault
+            else if (roll <= 3) rarity = 1;     // ~1 in 210 chunks: RARE Stark Research Lab
+            else if (roll <= 6) rarity = 3;     // ~1 in 140 chunks: VILLAIN BASE (A.I.M. / Ten Rings / Ultron Foundry)
+            else if (roll <= 11) rarity = 0;    // ~1 in 84 chunks: COMMON Stark Supply Outpost
             else return;
 
             int wx = cp.getStartX() + 4;
@@ -50,7 +51,10 @@ public class StarkStructureGenerator {
             if (wy < 62 || wy > 140) return;
 
             BlockPos origin = new BlockPos(wx, wy, wz);
-            if (rarity == 3) {
+            if (rarity == 4) {
+                if (rng.nextBoolean()) world.getServer().execute(() -> buildStarkTower(world, origin, rng));
+                else world.getServer().execute(() -> buildShieldHelicarrier(world, origin.withY(142), rng));
+            } else if (rarity == 3) {
                 world.getServer().execute(() -> buildVillainBase(world, origin, rng.nextInt(3), rng));
             } else {
                 world.getServer().execute(() -> buildStructure(world, origin, rarity, rng));
@@ -240,5 +244,65 @@ public class StarkStructureGenerator {
             boss.refreshPositionAndAngles(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 0.5, 0f, 0f);
             world.spawnEntity(boss);
         }
+    }
+
+    /** Landmark 1: Stark Tower Skyscraper with Roof Landing Pad, Giant Arc Reactor & Defense Turrets! */
+    private static void buildStarkTower(ServerWorld world, BlockPos origin, Random rng) {
+        if (!world.isChunkLoaded(origin)) return;
+        BlockState wall = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState floor = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState glass = ModBlocks.STARK_REINFORCED_GLASS.getDefaultState();
+        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        BlockState air = Blocks.AIR.getDefaultState();
+
+        int half = 4, height = 18;
+        for (int dy = 0; dy <= height; dy++) {
+            for (int dx = -half; dx <= half; dx++) {
+                for (int dz = -half; dz <= half; dz++) {
+                    BlockPos p = origin.add(dx, dy, dz);
+                    boolean edge = Math.abs(dx) == half || Math.abs(dz) == half;
+                    if (dy == 0 || dy == 6 || dy == 12 || dy == height) {
+                        world.setBlockState(p, (dx == 0 && dz == 0) ? light : floor, 2);
+                    } else if (edge) {
+                        if (dy <= 3 && dz == -half && Math.abs(dx) <= 1) world.setBlockState(p, air, 2);
+                        else world.setBlockState(p, (Math.abs(dx) == half && Math.abs(dz) == half) ? wall : glass, 2);
+                    } else {
+                        world.setBlockState(p, air, 2);
+                    }
+                }
+            }
+        }
+        // Roof Giant Arc Reactor, Holo-Table, Defense Turrets & Legendary Vault Chest!
+        world.setBlockState(origin.add(0, height + 1, 0), ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
+        world.setBlockState(origin.add(-3, height + 1, -3), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(3, height + 1, 3), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(0, 1, 2), ModBlocks.STARK_HOLO_TABLE.getDefaultState(), 2);
+        BlockPos chestPos = origin.add(0, 1, 3);
+        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
+        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) fillLoot(chest, 2, rng);
+    }
+
+    /** Landmark 2: S.H.I.E.L.D. Sky-Helicarrier Floating Flight Deck (Y = 142)! */
+    private static void buildShieldHelicarrier(ServerWorld world, BlockPos origin, Random rng) {
+        if (!world.isChunkLoaded(origin)) return;
+        BlockState deck = ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        BlockState trim = ModBlocks.STARK_WALL_PANEL.getDefaultState();
+        BlockState light = ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -9; dz <= 9; dz++) {
+                boolean rim = Math.abs(dx) == 6 || Math.abs(dz) == 9;
+                world.setBlockState(origin.add(dx, 0, dz), rim ? trim : (dx == 0 ? light : deck), 2);
+            }
+        }
+        // 4 Corner glowing turbine rings + 2 Defense Turrets + Legendary Loot Chest!
+        int[][] corners = {{-6, -7}, {6, -7}, {-6, 7}, {6, 7}};
+        for (int[] c : corners) world.setBlockState(origin.add(c[0], 0, c[1]), light, 2);
+        world.setBlockState(origin.add(-4, 1, -6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(4, 1, 6), ModBlocks.STARK_DEFENSE_TURRET.getDefaultState(), 2);
+        world.setBlockState(origin.add(0, 1, 0), ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
+        BlockPos chestPos = origin.add(0, 1, 4);
+        world.setBlockState(chestPos, Blocks.CHEST.getDefaultState(), 2);
+        if (world.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) fillLoot(chest, 2, rng);
     }
 }

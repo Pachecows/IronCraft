@@ -34,6 +34,7 @@ public class JarvisHudOverlay {
     private static double veronicaX = 0, veronicaY = 170, veronicaZ = 0;
     private static String veronicaSuitName = "Mark XLIV (Hulkbuster)";
     private static boolean wasWearingSuit = false;
+    private static long bootStartMs = 0L;
     private static int lastLockedEntityId = -1;
 
     public static void updateVeronicaState(boolean launched, double x, double y, double z, String suitName) {
@@ -83,6 +84,7 @@ public class JarvisHudOverlay {
         }
         if (!wasWearingSuit) {
             wasWearingSuit = true;
+            bootStartMs = System.currentTimeMillis();
             JarvisVoiceManager.play("online");
         }
 
@@ -105,6 +107,10 @@ public class JarvisHudOverlay {
         float cdPct = activeOrd >= 0 ? getCooldownProgress(activeOrd) : 0f;
 
         if (wearingHelmet) {
+            long bootElapsed = System.currentTimeMillis() - bootStartMs;
+            if (bootElapsed < 1700L) {
+                renderHelmetBootSequence(ctx, tr, sw, sh, cyan, bootElapsed);
+            }
             if (player.getAbilities().flying && (suit.flightMode() == SuitData.FLIGHT_SUPERSONIC || player.isSprinting())) {
                 renderMachSpeedlines(ctx, sw, sh, suit.flightMode() == SuitData.FLIGHT_SUPERSONIC ? 0x88E0F2FE : cyanSoft);
             }
@@ -362,6 +368,28 @@ public class JarvisHudOverlay {
                 ctx.fill(px, py, px + 2, py + 2, col);
             }
             ctx.drawTextWithShadow(tr, labels[i], cx - tr.getWidth(labels[i]) / 2, y - 3, states[i] ? 0xFFFFFFFF : 0xFF64748B);
+        }
+    }
+
+    private static void renderHelmetBootSequence(DrawContext ctx, TextRenderer tr, int sw, int sh, int cyan, long elapsedMs) {
+        if (elapsedMs < 320L) {
+            // Metallic faceplate shutters slamming closed!
+            float p = elapsedMs / 320.0f;
+            int shutterH = (int) ((sh / 2.0f) * (1.0f - Math.abs(p - 0.5f) * 1.4f));
+            ctx.fill(0, 0, sw, Math.max(0, shutterH), 0xDD0B1220);
+            ctx.fill(0, sh - Math.max(0, shutterH), sw, sh, 0xDD0B1220);
+            ctx.fill(0, Math.max(0, shutterH) - 2, sw, Math.max(0, shutterH), cyan);
+            ctx.fill(0, sh - Math.max(0, shutterH), sw, sh - Math.max(0, shutterH) + 2, cyan);
+        } else {
+            // Stark OS v5.0 holographic boot telemetry!
+            float fade = 1.0f - ((elapsedMs - 320L) / 1380.0f);
+            int alpha = Math.max(0, Math.min(220, (int) (fade * 220)));
+            int col = (alpha << 24) | (cyan & 0x00FFFFFF);
+            int cx = sw / 2, cy = sh / 2 - 48;
+            String l1 = "STARK OS v5.0 // INITIALIZING HUD OPTICS...";
+            String l2 = elapsedMs > 700L ? "ARC CORE SYNC... [OK]   WEAPONS MATRIX... [ONLINE]" : "CALIBRATING FLIGHT STABILIZERS...";
+            ctx.drawTextWithShadow(tr, l1, cx - tr.getWidth(l1) / 2, cy, col);
+            ctx.drawTextWithShadow(tr, l2, cx - tr.getWidth(l2) / 2, cy + 12, (alpha << 24) | 0xE0F2FE);
         }
     }
 
