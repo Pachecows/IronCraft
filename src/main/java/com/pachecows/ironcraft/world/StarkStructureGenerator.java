@@ -103,13 +103,15 @@ public class StarkStructureGenerator {
             if (task == null || !task.world().isChunkLoaded(task.origin())) return;
             Random rng = new Random(task.seed() ^ 0x5A5A5A5AL);
             if (task.rarity() == 6) {
-                buildUltronEndMegaCitadel(task.world(), task.origin(), rng);
+                MegaBaseBuilder.queueUltronMegaCitadel(task.world(), task.origin(), rng);
             } else if (task.rarity() == 5) {
                 boolean ultraFar = Math.abs(task.origin().getX()) >= 10000 || Math.abs(task.origin().getZ()) >= 10000;
                 int bossPick = ultraFar ? rng.nextInt(6) : rng.nextInt(5);
-                buildBossMegaBase(task.world(), task.origin(), bossPick, rng);
+                MegaBaseBuilder.queueConcentricMegaCastle(task.world(), task.origin(), bossPick, rng);
             } else if (task.rarity() == 4) {
-                if (rng.nextBoolean()) buildStarkTower(task.world(), task.origin(), rng);
+                int landmark = rng.nextInt(3);
+                if (landmark == 0) MegaBaseBuilder.queueMegaStarkTower(task.world(), task.origin(), rng);
+                else if (landmark == 1) MegaBaseBuilder.queueCyberCitadel(task.world(), task.origin(), rng);
                 else buildShieldHelicarrier(task.world(), task.origin().withY(142), rng);
             } else {
                 buildStructure(task.world(), task.origin(), task.rarity(), rng);

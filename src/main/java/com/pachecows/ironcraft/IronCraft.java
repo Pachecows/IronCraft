@@ -34,6 +34,7 @@ public class IronCraft implements ModInitializer {
         ModItemGroups.register();
         ModWorldGen.register();
         StarkStructureGenerator.register();
+        com.pachecows.ironcraft.world.MegaBaseBuilder.register();
         ModNetworking.registerServer();
         SuitTickHandler.register();
         com.pachecows.ironcraft.suit.JarvisChatHandler.register();

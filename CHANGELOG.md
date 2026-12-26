@@ -6,6 +6,20 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.2.0] - 2026-12-26 — "COLOSSAL MEGA-BASES & CASTLES" EDITION
+### Added
+- **Progressive Multi-Thousand-Block Mega-Base Engine (`MegaBaseBuilder`):**
+  - Streams **350 blocks/tick** asynchronously so massive **14,000–24,000+ block castles and sci-fi mega-bases** assemble smoothly with **zero world-loading freeze or TPS stall**!
+- **4 Colossal Mega-Base Architectures (Inspired by Iconic Minecraft Castles & Hermitcraft Mega-Bases):**
+  - **Concentric Mega-Castle Fortress (55×55, ~15,000+ blocks):** Outer 10-block fortified curtain wall with walkable parapet & crenellations, 4 circular corner bastion towers with pointed roofs, twin-tower gatehouse & fortified approach bridge, inner 31×31 high curtain wall, and a commanding **36-block-tall Central Keep** with 4-floor Repulsor Elevators, Giant Arc Reactor, Defense Turrets, 3 Legendary Vault Chests & Boss!
+  - **Hermitcraft-Style Cyber-Citadel with Dual Floating Orbital Rings (57×57, 52m tall, ~18,000+ blocks):** Brutalist octagonal base citadel, 48-block tapering central cyber-spire, **two colossal counter-tilted floating orbital halo rings**, 4 cardinal docking bridge arms with Sky-Highway Boost Rings, 5-floor Elevators, DUM-E, Holo-Table, Forcefield Dome & Mark LXXXV Armor Stand!
+  - **Colossal 60-Block MCU Stark Tower Mega-Skyscraper (~14,000+ blocks):** True skyscraper scale with 5 elevator-linked floors, cantilevered Iron Man landing deck, asymmetric penthouse spire, DUM-E, Holo-Table, Giant Arc Reactor, Turrets & Sky Boost Ring!
+  - **Ultron Prime's 61×61 Floating End Mega-Castle Citadel (~22,000+ blocks):** Upgraded Ultron's 4 cardinal 500k End Citadels with an inverted obsidian pyramid keel, 61×61 obsidian-crimson curtain wall, 4 sweeping **44-block curved crimson spire buttresses**, and a **giant levitating crimson energy sphere** over the throne dais!
+- **On-Demand Mega-Base Builder Command:**
+  - Type `jarvis build castle`, `jarvis build citadel`, `jarvis build tower`, or `jarvis build ultron` in chat to watch any 15,000–22,000 block mega-build assemble live in front of you!
+
+---
+
 ## [7.1.0] - 2026-12-26 — "STARK GARAGE & SKY-HIGHWAY" EDITION
 ### Added
 - **Interactive Holographic Stark OS Field Manual (`stark_manual`):**

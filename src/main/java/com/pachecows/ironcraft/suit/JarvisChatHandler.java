@@ -61,6 +61,31 @@ public class JarvisChatHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
 
+        if (cmd.startsWith("build")) {
+            Vec3d fwd = player.getRotationVec(1.0f);
+            BlockPos target = player.getBlockPos().add((int) Math.round(fwd.x * 38), 0, (int) Math.round(fwd.z * 38));
+            java.util.Random rng = new java.util.Random(world.getTime() ^ player.getUuid().getMostSignificantBits());
+            int count;
+            String label;
+            if (cmd.contains("citadel") || cmd.contains("ring")) {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueCyberCitadel(world, target, rng);
+                label = "Hermitcraft Floating-Ring Cyber Citadel";
+            } else if (cmd.contains("tower") || cmd.contains("stark")) {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueMegaStarkTower(world, target, rng);
+                label = "60-Block MCU Stark Tower Mega-Skyscraper";
+            } else if (cmd.contains("ultron")) {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueUltronMegaCitadel(world, target, rng);
+                label = "Ultron Prime 61x61 Floating Mega-Citadel";
+            } else {
+                count = com.pachecows.ironcraft.world.MegaBaseBuilder.queueConcentricMegaCastle(world, target, -1, rng);
+                label = "Concentric Stark-Medieval Mega-Castle";
+            }
+            ServerPlayNetworking.send(player, new JarvisVoicePayload("online"));
+            player.sendMessage(Text.literal("J.A.R.V.I.S.: Assembling " + label + " (" + String.format("%,d", count)
+                + " blocks) at (" + target.getX() + ", " + target.getY() + ", " + target.getZ() + ")!").formatted(Formatting.AQUA), false);
+            return;
+        }
+
         if (cmd.contains("clean slate") || cmd.contains("self destruct")) {
             ServerPlayNetworking.send(player, new JarvisVoicePayload("clean_slate"));
             var enemies = world.getEntitiesByClass(LivingEntity.class, Box.of(player.getEntityPos(), 48, 32, 48),
