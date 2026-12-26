@@ -40,6 +40,103 @@ public class SuitTickHandler {
     private static final Set<UUID> FAST_DIVE_FLAG = new HashSet<>();
     private static final Map<UUID, net.minecraft.registry.RegistryKey<net.minecraft.world.World>> LAST_DIMENSION = new HashMap<>();
     private static final Map<UUID, Long> BOOST_RING_COOLDOWNS = new HashMap<>();
+    private static final Map<UUID, Long> ORBIT_TRANSITION_COOLDOWNS = new HashMap<>();
+    private static final Set<net.minecraft.util.math.BlockPos> BUILT_ORBIT_PADS = new HashSet<>();
+
+    public static final net.minecraft.registry.RegistryKey<net.minecraft.world.World> LOW_ORBIT_WORLD =
+        net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.WORLD,
+            net.minecraft.util.Identifier.of(com.pachecows.ironcraft.IronCraft.MOD_ID, "low_orbit"));
+
+    private static boolean isSpaceCapable(ServerPlayerEntity player, SuitData suit, ReactorData reactor) {
+        if (suit == null || reactor == null || reactor.energy() <= 0) return false;
+        // Must wear a complete sealed 4-piece Modular Iron Man Suit!
+        if (!SuitHelper.isWearingHelmet(player) || !SuitHelper.isWearingBoots(player)
+            || SuitHelper.getChestplate(player).isEmpty()
+            || !(player.getEquippedStack(EquipmentSlot.LEGS).getItem() instanceof ModularArmorItem)) {
+            return false;
+        }
+        if (suit.hasAbility(SuitAbility.LIFE_SUPPORT)) return true;
+        SuitAlloy alloy = suit.getAlloy();
+        if (alloy == SuitAlloy.NANOTECH || alloy == SuitAlloy.VIBRANIUM_STEEL
+            || alloy == SuitAlloy.SYMBIOTE_ENDO || alloy == SuitAlloy.URU_ENCHANTED || alloy == SuitAlloy.MYSTERIUM) {
+            return true;
+        }
+        String n = suit.suitName().toLowerCase(java.util.Locale.ROOT);
+        return n.contains("starboost") || n.contains("space") || n.contains("xxxix");
+    }
+
+    private static void handleSpaceAndOrbit(ServerPlayerEntity player, SuitData suit, ReactorData reactor, boolean creative, long time) {
+        if (!(player.getEntityWorld() instanceof ServerWorld world)) return;
+        var dim = world.getRegistryKey();
+        boolean inOrbit = dim.equals(LOW_ORBIT_WORLD);
+        boolean inHighAlt = dim.equals(net.minecraft.world.World.OVERWORLD) && player.getY() >= 260.0;
+
+        // 1. Lethal Vacuum / Hypoxia for players NOT wearing a space-capable suit!
+        if (!creative && (inOrbit || inHighAlt) && time % 20 == 0) {
+            if (!isSpaceCapable(player, suit, reactor)) {
+                player.setFrozenTicks(180);
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 60, 1, true, false, true));
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 60, 0, true, false, false));
+                player.damage(world, world.getDamageSources().freeze(), 4.0f);
+                world.spawnParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 1.0, player.getZ(), 14, 0.4, 0.6, 0.4, 0.04);
+                player.sendMessage(Text.literal("WARNING: EXTREME VACUUM & HYPOXIA! Equip a Space-Capable Suit (Life Support / Nanotech / Starboost)!").formatted(Formatting.RED), true);
+            }
+        }
+
+        // 2. Zero-G Space Physics while in Low Earth Orbit
+        if (inOrbit) {
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 35, 0, true, false, false));
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.JUMP_BOOST, 35, 2, true, false, false));
+        }
+
+        // 3. Seamless Atmospheric Ascent (Overworld Y >= 450 -> Low Earth Orbit!)
+        long nextAllowed = ORBIT_TRANSITION_COOLDOWNS.getOrDefault(player.getUuid(), 0L);
+        if (dim.equals(net.minecraft.world.World.OVERWORLD) && player.getY() >= 450.0 && time >= nextAllowed) {
+            ServerWorld orbitWorld = world.getServer().getWorld(LOW_ORBIT_WORLD);
+            if (orbitWorld != null) {
+                ORBIT_TRANSITION_COOLDOWNS.put(player.getUuid(), time + 100L);
+                double tx = player.getX(), tz = player.getZ();
+                int bx = (int) Math.floor(tx), bz = (int) Math.floor(tz);
+                net.minecraft.util.math.BlockPos padOrigin = new net.minecraft.util.math.BlockPos((bx / 64) * 64, 120, (bz / 64) * 64);
+                if (BUILT_ORBIT_PADS.add(padOrigin) && orbitWorld.getBlockState(padOrigin).isAir()) {
+                    buildOrbitalPlatform(orbitWorld, padOrigin);
+                }
+                player.teleport(orbitWorld, padOrigin.getX() + 0.5, padOrigin.getY() + 3.0, padOrigin.getZ() + 0.5,
+                    java.util.Set.of(), player.getYaw(), player.getPitch(), false);
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+                    new com.pachecows.ironcraft.network.JarvisVoicePayload("stratosphere"));
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Kármán Line crossed — Welcome to LOW EARTH ORBIT! Descend below Y=40 to re-enter Earth.").formatted(Formatting.AQUA), false);
+            }
+        }
+
+        // 4. Re-Entry back to Earth (Low Earth Orbit Y <= 40 -> Overworld Y = 340!)
+        if (inOrbit && player.getY() <= 40.0 && time >= nextAllowed) {
+            ServerWorld overworld = world.getServer().getWorld(net.minecraft.world.World.OVERWORLD);
+            if (overworld != null) {
+                ORBIT_TRANSITION_COOLDOWNS.put(player.getUuid(), time + 100L);
+                player.teleport(overworld, player.getX(), 340.0, player.getZ(),
+                    java.util.Set.of(), player.getYaw(), player.getPitch(), false);
+                overworld.spawnParticles(ParticleTypes.FLAME, player.getX(), 340.0, player.getZ(), 45, 1.0, 1.0, 1.0, 0.15);
+                player.sendMessage(Text.literal("J.A.R.V.I.S.: Atmospheric Re-Entry complete — Welcome back to Earth!").formatted(Formatting.GOLD), true);
+            }
+        }
+    }
+
+    private static void buildOrbitalPlatform(ServerWorld orbit, net.minecraft.util.math.BlockPos origin) {
+        var dark = com.pachecows.ironcraft.registry.ModBlocks.STARK_TITANIUM_CASING.getDefaultState();
+        var floor = com.pachecows.ironcraft.registry.ModBlocks.STARK_FLOOR_TILE.getDefaultState();
+        var light = com.pachecows.ironcraft.registry.ModBlocks.STARK_LIGHT_PANEL.getDefaultState();
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -6; dz <= 6; dz++) {
+                if (Math.abs(dx) + Math.abs(dz) > 9) continue;
+                boolean rim = Math.abs(dx) == 6 || Math.abs(dz) == 6 || Math.abs(dx) + Math.abs(dz) == 9;
+                orbit.setBlockState(origin.add(dx, 0, dz), rim ? dark : ((dx == 0 || dz == 0) ? light : floor), 2);
+            }
+        }
+        orbit.setBlockState(origin.add(0, 1, -4), com.pachecows.ironcraft.registry.ModBlocks.GIANT_ARC_REACTOR.getDefaultState(), 2);
+        orbit.setBlockState(origin.add(3, 1, -4), com.pachecows.ironcraft.registry.ModBlocks.STARK_SUPERCHARGER.getDefaultState(), 2);
+        orbit.setBlockState(origin.add(-3, 1, -4), com.pachecows.ironcraft.registry.ModBlocks.STARK_HOLO_TABLE.getDefaultState(), 2);
+    }
 
     public static void clearPalladiumToxicity(UUID playerId) {
         PALLADIUM_TOXICITY.remove(playerId);
@@ -64,6 +161,9 @@ public class SuitTickHandler {
         SuitData suit = SuitHelper.getSuitData(player);
         ReactorData reactor = SuitHelper.getReactorData(player);
         boolean creative = player.getAbilities().creativeMode || player.isSpectator();
+
+        // Low Earth Orbit Dimension Transition & Vacuum Lethality (applies to ALL players, suit or no suit!)
+        handleSpaceAndOrbit(player, suit, reactor, creative, time);
 
         if (suit == null || reactor == null) {
             // Even without armor, a player's personal implanted Arc Reactor recharges passively!

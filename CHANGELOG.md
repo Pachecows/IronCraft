@@ -6,6 +6,16 @@ This project adheres to [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR
 
 ---
 
+## [7.5.0] - 2026-12-26 — "LOW EARTH ORBIT SPACE DIMENSION" EDITION
+### Added
+- **Custom Low Earth Orbit / Space Dimension (`ironcraft:low_orbit`):**
+  - Fly above **`Y = 450`** in the Overworld to seamlessly cross the Kármán Line into **Low Earth Orbit** — a pitch-black starry space dimension with Zero-G physics (`Slow Falling` + `Jump Boost III`) and an auto-generated **Orbital Stark Docking Platform** (with Giant Arc Reactor, Supercharger & Holo-Table)!
+  - Descend below **`Y = 40`** in Low Earth Orbit to smoothly re-enter Earth's Overworld at `Y = 340` with fiery re-entry plasma particles!
+- **Lethal Space Vacuum & Stratosphere Hypoxia:**
+  - Any Survival player above **`Y = 260`** in the Overworld or anywhere in **Low Earth Orbit** who is **NOT wearing a complete, powered, space-capable Iron Man suit** (full 4-piece Modular Suit with powered Arc Reactor + *Life Support* module, space-grade alloy like *Nanotech / Vibranium-Steel / Symbiote / Uru / Mysterium*, or *Starboost*) now rapidly freezes and suffocates (`2 hearts/sec` freeze/vacuum damage + Wither II + Nausea)!
+
+---
+
 ## [7.4.0] - 2026-12-26
 ### Added
 - **3D Space-Engineers-Style Auto Cargo Rocket Liftoff Animation (`VeronicaLaunchPadBlock` + `Attack3DRenderer`):**
